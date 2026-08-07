@@ -1,0 +1,22 @@
+{#
+  @file
+  Template for the video + departamentos region.
+#}
+<div>
+  <div class="section-title">Multimedia</div>
+  <div class="video-placeholder" onclick="window.open('https://www.youtube.com/channel/UC-BvWC0CNN-7RTq0vw11pww','_blank')">
+    <div class="play-btn">▶</div>
+    <span>Ver canal del Municipio de Loja</span>
+  </div>
+</div>
+<div>
+  <div class="section-title">Departamentos</div>
+  <div class="deptos-grid">
+    {% if content %}
+      {% for item in content %}
+        {{ item }}
+      {% endfor %}
+    {% endif %}
+  </div>
+  <a href="#" class="more-link" style="margin-top:12px; display:inline-block; font-size:11px; padding:5px 14px;">Más departamentos</a>
+</div>

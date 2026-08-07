@@ -1,0 +1,13 @@
+{#
+  @file
+  Template for the trámites region.
+#}
+<div class="tramites-title">Guía de<br>Trámites</div>
+<div class="tramites-grid">
+  {% if content %}
+    {% for item in content %}
+      {{ item }}
+    {% endfor %}
+  {% endif %}
+</div>
+<a href="#" class="tramites-more">Más<br>Trámites →</a>

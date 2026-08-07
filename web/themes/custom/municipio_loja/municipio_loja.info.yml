@@ -1,0 +1,26 @@
+name: 'Municipio de Loja'
+type: theme
+description: 'Tema personalizado para el Gobierno Autónomo Descentralizado Municipal de Loja'
+core_version_requirement: ^8.8 || ^9 || ^10 || ^11
+base theme: false
+
+libraries:
+  - municipio_loja/global-styles
+
+regions:
+  topbar: 'Barra superior'
+  header: 'Header'
+  primary_menu: 'Menú principal'
+  hero: 'Hero slider'
+  stats: 'Contadores de gestión'
+  services: 'Servicios municipales'
+  content: 'Contenido principal'
+  sidebar: 'Sidebar'
+  transparencia: 'Transparencia'
+  video_deptos: 'Video + Departamentos'
+  footer_first: 'Footer - Logo + Info'
+  footer_second: 'Footer - Municipio'
+  footer_third: 'Footer - Servicios'
+  footer_fourth: 'Footer - Transparencia'
+  footer_fifth: 'Footer - Contacto'
+  footer_empresas: 'Footer - Empresas públicas'

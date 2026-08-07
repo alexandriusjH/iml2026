@@ -1,0 +1,7 @@
+global-styles:
+  version: 1.0
+  css:
+    base:
+      css/style.css: {}
+  js:
+    js/script.js: {}
