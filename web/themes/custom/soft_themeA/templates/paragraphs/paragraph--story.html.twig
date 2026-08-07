@@ -1,0 +1,18 @@
+{% set title = content.field_title|render %}
+{% set items = content.field_items|render %}
+
+<div class="para-story">
+
+  {% if title %}
+    <div class="story-header">
+      <h2>{{ title }}</h2>
+    </div>
+  {% endif %}
+
+  {% if items %}
+    <div class="story-items">
+      {{ items }}
+    </div>
+  {% endif %}
+
+</div>

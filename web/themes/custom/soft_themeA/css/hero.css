@@ -1,0 +1,215 @@
+/* ============================================ */
+/* MODULE: HERO SLIDER                          */
+/* ============================================ */
+
+.hero-slider{
+    height:420px;
+    position:relative;
+    overflow:hidden;
+    background:#1d1d1f;
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:.8s ease;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ============================================ */
+/* BACKGROUND                                   */
+/* ============================================ */
+
+.slide-bg{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+}
+
+.slide-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.15));
+}
+
+/* ============================================ */
+/* CONTENT                                      */
+/* ============================================ */
+
+.slide-content{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    width:100%;
+    margin:auto;
+    padding:0 30px;
+    color:#fff;
+    animation:slideText .8s ease;
+}
+
+@keyframes slideText{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.slide-content .tag{
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    color:#fff;
+    font-size:11px;
+    font-weight:600;
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:16px;
+    letter-spacing:.5px;
+}
+
+.slide-content h2{
+    font-size:38px;
+    font-weight:700;
+    line-height:1.15;
+    max-width:550px;
+    margin-bottom:14px;
+    letter-spacing:-.5px;
+    color:#fff;
+}
+
+.slide-content p{
+    font-size:15px;
+    max-width:480px;
+    opacity:.85;
+    line-height:1.6;
+}
+
+/* ============================================ */
+/* HERO STATS                                   */
+/* ============================================ */
+
+.hero-stats{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+    display:flex;
+    gap:8px;
+    background:rgba(0,0,0,.25);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-radius:16px;
+    padding:14px 20px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.hero-stat{
+    text-align:center;
+    padding:0 20px;
+    color:#fff;
+    border-right:1px solid rgba(255,255,255,.12);
+}
+
+.hero-stat:last-child{
+    border-right:none;
+}
+
+.hero-stat .num{
+    font-size:24px;
+    font-weight:700;
+    display:block;
+    line-height:1.2;
+}
+
+.hero-stat .label{
+    font-size:11px;
+    opacity:.75;
+}
+
+/* ============================================ */
+/* DOTS                                         */
+/* ============================================ */
+
+.slider-dots{
+    position:absolute;
+    bottom:105px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:6px;
+    z-index:10;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    border-radius:10px;
+    background:rgba(255,255,255,.35);
+    cursor:pointer;
+    transition:.4s;
+}
+
+.dot.active{
+    background:#fff;
+    width:26px;
+    border-radius:4px;
+}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+
+@media(max-width:768px){
+    .hero-slider{
+        height:320px;
+    }
+
+    .slide-content{
+        padding:0 20px;
+    }
+
+    .slide-content h2{
+        font-size:26px;
+    }
+
+    .slide-content p{
+        font-size:14px;
+    }
+
+    .hero-stats{
+        display:none;
+    }
+
+    .slider-dots{
+        bottom:20px;
+    }
+}
+
+@media(max-width:480px){
+    .hero-slider{
+        height:280px;
+    }
+
+    .slide-content h2{
+        font-size:22px;
+    }
+
+    .slide-content .tag{
+        font-size:10px;
+    }
+}

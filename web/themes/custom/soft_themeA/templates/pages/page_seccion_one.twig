@@ -1,0 +1,26 @@
+{#
+  Región: Section One
+  Servicios en línea editables desde Drupal.
+  El tema controla la apariencia y comportamiento del carrusel.
+#}
+
+{% if page.seccion_one %}
+
+<div class="block block--servicios-en-linea">
+
+  <div class="stats-section">
+    <div class="container">
+      <div class="services-title">
+        <h2>
+          {{ 'Servicios en Línea'|t }}
+        </h2>
+      </div>
+      <div class="servicios-carousel owl-carousel owl-theme">
+        {{ page.seccion_one }}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endif %}

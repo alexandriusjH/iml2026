@@ -1,0 +1,99 @@
+<?php
+
+/**
+ * @file
+ * Theme preprocess functions for soft_themeA theme.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function soft_themeA_preprocess_page(&$variables) {
+
+  $site_config = \Drupal::config('system.site');
+
+  $variables['current_year'] = date('Y');
+  $variables['site_name'] = $site_config->get('name');
+  $variables['site_slogan'] = $site_config->get('slogan');
+  $variables['site_logo'] = theme_get_setting('logo.url');
+
+  /*
+   * Redes sociales.
+   * Estas variables podrán pasar posteriormente
+   * a configuración del tema desde Drupal.
+   */
+  $variables['facebook_url'] = '';
+  $variables['instagram_url'] = '';
+  $variables['youtube_url'] = '';
+  $variables['twitter_url'] = '';
+}
+
+/**
+ * Obtiene el valor de un campo de forma segura.
+ */
+function soft_themeA_get_field_value($entity, $field_name) {
+
+  if (!$entity->hasField($field_name) || $entity->get($field_name)->isEmpty()) {
+    return '';
+  }
+
+  $field = $entity->get($field_name);
+  $item = $field->first();
+  $type = $field->getFieldDefinition()->getType();
+
+  if ($type === 'link') {
+    return $item->uri ?? '';
+  }
+
+  if (isset($item->value)) {
+    return $item->value;
+  }
+
+  if (isset($item->target_id)) {
+    return $item->target_id;
+  }
+
+  return '';
+}
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function soft_themeA_preprocess_block(&$variables) {
+
+  $block_id = $variables['elements']['#id'] ?? NULL;
+
+  if ($block_id) {
+    $variables['block_machine_name'] = $block_id;
+  }
+
+  $entity = $variables['content']['#block_content'] ?? NULL;
+
+  if (!$entity) {
+    return;
+  }
+
+  $field_map = [
+    'field_title' => 'title',
+    'field_subtitle' => 'subtitle',
+    'field_description' => 'description',
+    'field_descripcion_corta' => 'description_short',
+    'field_icon' => 'icon',
+    'field_url' => 'url',
+    'field_button_text' => 'button_text',
+    'field_color' => 'color',
+    'field_gradient' => 'gradient',
+    'field_value' => 'value',
+    'field_pct' => 'pct',
+    'field_action_icon' => 'action_icon',
+    'field_action_text' => 'action_text',
+  ];
+
+  foreach ($field_map as $field => $variable) {
+    $value = soft_themeA_get_field_value($entity, $field);
+
+    if ($value !== '') {
+      $variables[$variable] = $value;
+    }
+  }
+}

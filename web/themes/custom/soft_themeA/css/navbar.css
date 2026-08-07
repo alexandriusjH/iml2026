@@ -1,0 +1,198 @@
+/* ============================================ */
+/* MODULE: NAVIGATION                           */
+/* ============================================ */
+
+.block--navigation nav{
+    background:rgba(0,0,0,.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    transition:background .3s ease,box-shadow .3s ease;
+}
+
+.block--navigation nav.scrolled{
+    background:rgba(0,0,0,.95);
+    box-shadow:0 4px 30px rgba(0,0,0,.3);
+}
+
+/* ============================================ */
+/* NAV INNER                                    */
+/* ============================================ */
+
+.nav-inner{
+    max-width:1100px;
+    margin:auto;
+    padding:0 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+
+/* ============================================ */
+/* MENU DRUPAL                                  */
+/* ============================================ */
+
+.nav-inner .menu{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    margin:0;
+    padding:0;
+}
+
+.nav-inner .menu-item{
+    position:relative;
+}
+
+.nav-inner .menu-item>a{
+    display:block;
+    padding:9px 14px;
+    color:rgba(255,255,255,.85);
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.2px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:.2s ease;
+}
+
+.nav-inner .menu-item>a:hover,
+.nav-inner .menu-item--active-trail>a,
+.nav-inner .is-active{
+    background:rgba(255,255,255,.12);
+    color:#fff;
+}
+
+/* ============================================ */
+/* SUBMENU DRUPAL                               */
+/* ============================================ */
+
+.nav-inner .menu-item--expanded>.menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    min-width:200px;
+    padding:10px;
+    background:rgba(0,0,0,.95);
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    z-index:1100;
+}
+
+.nav-inner .menu-item--expanded:hover>.menu,
+.nav-inner .menu-item--expanded:focus-within>.menu{
+    display:block;
+}
+
+.nav-inner .menu-item--expanded>.menu .menu-item{
+    width:100%;
+}
+
+.nav-inner .menu-item--expanded>.menu a{
+    width:100%;
+}
+
+/* ============================================ */
+/* LOGIN                                        */
+/* ============================================ */
+
+.nav-login{
+    list-style:none;
+    margin:0 0 0 8px;
+    padding:0;
+}
+
+.nav-login li a{
+    display:block;
+    padding:6px 14px;
+    color:rgba(255,255,255,.85);
+    font-size:12px;
+    font-weight:500;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:8px;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.nav-login li a:hover{
+    background:rgba(255,255,255,.1);
+    color:#fff;
+    border-color:rgba(255,255,255,.4);
+}
+
+/* ============================================ */
+/* NAV TOGGLE (Mobile)                          */
+/* ============================================ */
+
+.nav-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    padding:6px;
+    line-height:1;
+}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+
+@media(max-width:768px){
+
+.nav-toggle{
+    display:block;
+}
+
+.nav-inner{
+    flex-wrap:wrap;
+    justify-content:space-between;
+}
+
+.nav-inner .menu{
+    display:none;
+    flex-direction:column;
+    width:100%;
+    padding:8px 0;
+}
+
+.nav-inner .menu.is-active{
+    display:flex;
+}
+
+.nav-inner .menu-item{
+    width:100%;
+}
+
+.nav-inner .menu-item>a{
+    width:100%;
+    text-align:center;
+}
+
+.nav-inner .menu-item--expanded>.menu{
+    position:static;
+    width:100%;
+    box-shadow:none;
+    margin-top:4px;
+}
+
+.nav-login{
+    display:none;
+    width:100%;
+    text-align:center;
+    margin:8px 0 0;
+}
+
+.nav-login.is-active{
+    display:block;
+}
+}

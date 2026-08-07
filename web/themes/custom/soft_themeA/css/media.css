@@ -1,0 +1,42 @@
+/* ============================================ */
+/* MODULE: VIDEO SECTION                        */
+/* ============================================ */
+
+.video-section{
+  background:#f5f5f7;
+  padding:48px 0;
+}
+
+.video-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 15px;
+}
+
+.video-inner .row{
+  align-items:center;
+}
+
+/* ============================================ */
+/* DEPARTAMENTOS                                */
+/* ============================================ */
+
+.deptos-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+
+@media(max-width:768px){
+  .video-inner .row{
+    display:block;
+  }
+
+  .deptos-grid{
+    grid-template-columns:1fr;
+  }
+}

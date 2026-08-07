@@ -1,0 +1,14 @@
+{#
+  Noticias Home
+  Cada fila de la View se renderiza como un item del carrusel.
+#}
+
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+
+{% for row in rows %}
+  <div{{ row.attributes.addClass('item') }}>
+    {{ row.content }}
+  </div>
+{% endfor %}

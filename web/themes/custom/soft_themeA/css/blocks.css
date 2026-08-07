@@ -1,0 +1,64 @@
+/* ============================================ */
+/* MODULE: BLOCK COMPONENTS                     */
+/* ============================================ */
+
+.block--servicios-en-linea,
+.block--servicios-municipales,
+.block--empresas,
+.block--transparencia {
+  position:relative;
+}
+
+.block--banner {
+  position:relative;
+}
+
+.section-four-inner {
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 15px;
+}
+
+.sub-block--convocatorias .section-title {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:18px;
+  font-weight:700;
+  color:#1d1d1f;
+  margin-bottom:18px;
+}
+
+.sub-block--convocatorias .section-title::before {
+  content:'';
+  width:4px;
+  height:20px;
+  background:#0071e3;
+  border-radius:5px;
+}
+
+.transparencia-card-wrapper {
+  display:block;
+}
+
+.hero-section {
+  position:relative;
+}
+
+.multimedia-section {
+  position:relative;
+}
+
+.multimedia-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+}
+
+.block--hero {
+  position:relative;
+}
+
+.block--divider {
+  position:relative;
+}

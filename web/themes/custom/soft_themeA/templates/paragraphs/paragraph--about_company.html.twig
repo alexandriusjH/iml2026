@@ -1,0 +1,35 @@
+{% set title = content.field_title|render %}
+{% set subtitle = content.field_sub_title|render %}
+{% set body = content.field_content|render %}
+{% set link = content.field_link|render %}
+{% set images = content.field_images|render %}
+
+<div class="para-about-company">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+
+      {% if title %}
+        <h2>{{ title }}</h2>
+      {% endif %}
+
+      {% if subtitle %}
+        <p class="about-subtitle">{{ subtitle }}</p>
+      {% endif %}
+
+      {% if body %}
+        <div class="about-text">{{ body }}</div>
+      {% endif %}
+
+      {% if link %}
+        <div class="about-link">{{ link }}</div>
+      {% endif %}
+
+    </div>
+
+    <div class="col-md-6">
+      {% if images %}
+        <div class="about-images">{{ images }}</div>
+      {% endif %}
+    </div>
+  </div>
+</div>

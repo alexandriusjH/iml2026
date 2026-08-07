@@ -1,0 +1,19 @@
+<div class="para-heading">
+  <div class="row align-items-center">
+
+    {% if content.field_image %}
+      <div class="col-auto">
+        {{ content.field_image }}
+      </div>
+    {% endif %}
+
+    <div class="col">
+      {% if content.field_title %}
+        <h2 class="heading-title">
+          {{ content.field_title }}
+        </h2>
+      {% endif %}
+    </div>
+
+  </div>
+</div>

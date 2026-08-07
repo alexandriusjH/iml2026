@@ -1,0 +1,28 @@
+name: 'Soft Theme A'
+type: theme
+description: 'Tema personalizado para el Gobierno Autónomo Descentralizado Municipal de Loja — versión moderna con Bootstrap 5'
+core_version_requirement: ^10.2
+base theme: false
+
+libraries:
+  - soft_themeA/bootstrap
+  - soft_themeA/global-styles
+  - soft_themeA/hero-script
+  - soft_themeA/owl-carousel
+  - soft_themeA/carousel-init
+
+regions:
+  topbar: 'Header'
+  navbar: 'Navbar'
+  primary_menu: 'Primary Menu'
+  hero: 'Hero'
+  seccion_one: 'Section One'
+  seccion_two: 'Section Two'
+  content: 'Content'
+  sidebar: 'Sidebar'
+  news: 'News'
+  seccion_three: 'Section Three'
+  seccion_four: 'Section Four'
+  seccion_five: 'Section Five'
+  multimedia: 'Multimedia'
+  footer: 'Footer'

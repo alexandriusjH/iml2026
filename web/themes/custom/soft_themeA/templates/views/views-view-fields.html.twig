@@ -1,0 +1,10 @@
+{#
+ * @file
+ * Template general para los campos de una View.
+ * Todo el contenido es administrado desde Drupal.
+#}
+
+{% for field in fields %}
+  {{ field.separator }}
+  {{ field.content }}
+{% endfor %}

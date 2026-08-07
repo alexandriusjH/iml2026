@@ -1,0 +1,54 @@
+{# ============================================ #}
+{# PAGE TEMPLATE                               #}
+{# ============================================ #}
+
+{{ messages }}
+{{ page_top }}
+
+{# Header #}
+{% include '@soft_themeA/pages/page_header.twig' %}
+
+{# Navigation #}
+{% include '@soft_themeA/pages/page_navbar.twig' %}
+
+{# Hero Slider #}
+{% include '@soft_themeA/pages/page_hero.twig' %}
+
+<main id="main-content" role="main">
+
+{# Servicios principales #}
+{% include '@soft_themeA/pages/page_seccion_one.twig' %}
+
+{# Divider #}
+<div class="section-divider"></div>
+
+{# Servicios municipales #}
+{% include '@soft_themeA/pages/page_seccion_two.twig' %}
+
+{# Divider #}
+<div class="section-divider"></div>
+
+{# Contenido principal + Sidebar #}
+{% include '@soft_themeA/pages/page_content.twig' %}
+
+{# Noticias y Convocatorias #}
+{% include '@soft_themeA/pages/page_news.twig' %}
+
+{# Transparencia #}
+{% include '@soft_themeA/pages/page_seccion_three.twig' %}
+
+{# Empresas Municipales #}
+{% include '@soft_themeA/pages/page_seccion_four.twig' %}
+
+{# Información Institucional #}
+{% include '@soft_themeA/pages/page_seccion_five.twig' %}
+
+{# Multimedia #}
+{% include '@soft_themeA/pages/page_multimedia.twig' %}
+
+</main>
+
+{# Footer #}
+{% include '@soft_themeA/pages/page_footer.twig' %}
+
+{{ page_bottom }}

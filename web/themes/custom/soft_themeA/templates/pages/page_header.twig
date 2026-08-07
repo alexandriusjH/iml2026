@@ -1,0 +1,63 @@
+<div class="topbar">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-auto logo-area">
+        <a href="{{ path('<front>') }}" title="Inicio">
+          <div class="logo-shield">
+            {% if site_logo %}
+              <img src="{{ site_logo }}" alt="{{ site_name }}">
+            {% endif %}
+          </div>
+          <div class="logo-text">
+            <h1>{{ site_name }}</h1>
+            {% if site_slogan %}
+              <span>{{ site_slogan }}</span>
+            {% endif %}
+          </div>
+        </a>
+      </div>
+
+      <div class="col header-right">
+        <div class="d-flex align-items-center justify-content-end gap-3">
+
+          <div class="social-icons">
+            {% if twitter_url %}
+              <a href="{{ twitter_url }}" class="s-tw" title="Twitter / X" target="_blank" rel="noopener">
+                <i class="bi bi-twitter-x"></i>
+              </a>
+            {% endif %}
+
+            {% if facebook_url %}
+              <a href="{{ facebook_url }}" class="s-fb" title="Facebook" target="_blank" rel="noopener">
+                <i class="bi bi-facebook"></i>
+              </a>
+            {% endif %}
+
+            {% if instagram_url %}
+              <a href="{{ instagram_url }}" class="s-ig" title="Instagram" target="_blank" rel="noopener">
+                <i class="bi bi-instagram"></i>
+              </a>
+            {% endif %}
+
+            {% if youtube_url %}
+              <a href="{{ youtube_url }}" class="s-yt" title="YouTube" target="_blank" rel="noopener">
+                <i class="bi bi-youtube"></i>
+              </a>
+            {% endif %}
+          </div>
+
+          <div class="header-search">
+            <form action="{{ path('search.view_node_search') }}" method="get" aria-label="Buscar">
+              <label for="header-search-input" class="visually-hidden">Buscar</label>
+              <input type="search" id="header-search-input" name="keys" placeholder="Buscar..." aria-label="Buscar">
+              <button type="submit" aria-label="Buscar">
+                <i class="bi bi-search"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

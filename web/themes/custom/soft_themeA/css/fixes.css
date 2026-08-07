@@ -1,0 +1,79 @@
+/* ============================================ */
+/* FIX: BLOCK WRAPPERS DRUPAL                   */
+/* ============================================ */
+
+.transparencia-grid > .block,
+.footer-contactos > .block {
+  margin:0;
+  padding:0;
+  background:none;
+  border:none;
+  box-shadow:none;
+}
+
+
+/* ============================================ */
+/* OWLCAROUSEL NAVIGATION                       */
+/* ============================================ */
+
+.owl-nav {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:100%;
+  pointer-events:none;
+}
+
+.owl-nav .owl-prev,
+.owl-nav .owl-next {
+
+  position:absolute;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+
+  background:rgba(0,0,0,.5)!important;
+  color:#fff!important;
+
+  font-size:18px;
+  line-height:36px;
+  text-align:center;
+
+  pointer-events:all;
+  transition:.3s;
+
+  padding:0!important;
+}
+
+.owl-nav .owl-prev:hover,
+.owl-nav .owl-next:hover {
+  background:rgba(0,0,0,.8)!important;
+}
+
+.owl-nav .owl-prev {
+  left:-8px;
+}
+
+.owl-nav .owl-next {
+  right:-8px;
+}
+
+
+/* ============================================ */
+/* OWL CAROUSEL CONTAINERS                     */
+/* ============================================ */
+
+.stats-section,
+.services-section,
+.empresas-section {
+  position:relative;
+  overflow:visible;
+}
+
+.servicios-carousel,
+.servicios-municipales-carousel,
+.empresas-carousel,
+.news-carousel {
+  position:relative;
+  overflow:visible;
+}

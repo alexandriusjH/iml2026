@@ -1,0 +1,65 @@
+bootstrap:
+  version: 5.3.3
+  css:
+    theme:
+      /libraries/bootstrap/css/bootstrap.min.css: { minified: true }
+      /libraries/bootstrap/css/bootstrap-icons.min.css: { minified: true }
+  js:
+    /libraries/bootstrap/js/bootstrap.bundle.min.js: { minified: true }
+
+global-styles:
+  version: 1.6
+  css:
+    theme:
+      css/base.css: {}
+      css/header.css: {}
+      css/navbar.css: {}
+      css/hero.css: {}
+      css/sections.css: {}
+      css/noticias.css: {}
+      css/sidebar.css: {}
+      css/transparencia.css: {}
+      css/empresas.css: {}
+      css/media.css: {}
+      css/budget.css: {}
+      css/info.css: {}
+      css/footer.css: {}
+      css/divider.css: {}
+      css/responsive.css: {}
+      css/fixes.css: {}
+      css/paragraphs.css: {}
+      css/owlcarousel.css: {}
+  dependencies:
+    - soft_themeA/bootstrap
+
+
+owl-carousel:
+  version: 2.3.4
+  css:
+    theme:
+      /libraries/owlcarousel/owl.carousel.min.css: { minified: true }
+      /libraries/owlcarousel/owl.theme.default.min.css: { minified: true }
+  js:
+    /libraries/owlcarousel/owl.carousel.min.js: { minified: true }
+  dependencies:
+    - core/jquery
+
+
+hero-script:
+  version: 1.0
+  js:
+    js/script.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+
+carousel-init:
+  version: 1.0
+  js:
+    js/owl-init.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
+    - soft_themeA/owl-carousel

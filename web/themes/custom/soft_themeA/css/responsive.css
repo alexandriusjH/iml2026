@@ -1,0 +1,49 @@
+/* ============================================ */
+/* MODULE: RESPONSIVE                           */
+/* ============================================ */
+
+@media(max-width:768px){
+
+  .video-inner,
+  .info-inner {
+    grid-template-columns:1fr;
+  }
+
+  .logo-area {
+    justify-content:center;
+  }
+
+  .header-right {
+    align-items:center;
+    margin-top:10px;
+  }
+
+  .transparencia-grid,
+  .budget-grid,
+  .footer-contactos {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .step-list {
+    gap:12px;
+  }
+
+  .owl-nav .owl-prev {
+    left:0;
+  }
+
+  .owl-nav .owl-next {
+    right:0;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .transparencia-grid,
+  .budget-grid,
+  .footer-contactos {
+    grid-template-columns:1fr;
+  }
+
+}

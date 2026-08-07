@@ -1,0 +1,802 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for soft_themeA.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function soft_themeA_install() {
+  _soft_themeA_create_block_content();
+  _soft_themeA_create_menu_links();
+}
+
+/**
+ * Create default block_content entities for the theme.
+ *
+ * Each card/item is its own block so admins can add/remove them
+ * independently via the block layout UI (lego-piece approach).
+ */
+function _soft_themeA_create_block_content() {
+  // Combined blocks (structural — kept as single blocks).
+  $combined = [
+    'soft_themea_hero' => [
+      'label' => 'Hero slider slides',
+      'region' => 'hero',
+      'weight' => 0,
+      'body' => _soft_themea_hero_html(),
+    ],
+    'soft_themea_convocatorias' => [
+      'label' => 'Convocatorias sidebar',
+      'region' => 'sidebar',
+      'weight' => 0,
+      'body' => _soft_themea_convocatorias_html(),
+      'visibility' => ['request_path' => ['id' => 'request_path', 'negate' => FALSE, 'pages' => '<front>']],
+    ],
+    'soft_themea_footer_logo' => [
+      'label' => 'Logo + Redes Footer',
+      'region' => 'footer',
+      'weight' => 10,
+      'body' => _soft_themea_footer_logo_html(),
+    ],
+    'soft_themea_multimedia' => [
+      'label' => 'Multimedia + Departamentos',
+      'region' => 'multimedia',
+      'weight' => 0,
+      'body' => _soft_themea_multimedia_html(),
+    ],
+    'soft_themea_topbar' => [
+      'label' => 'Topbar: Logo + Social + Search',
+      'region' => 'topbar',
+      'weight' => 0,
+      'body' => _soft_themea_topbar_html(),
+    ],
+    'soft_themea_footer_municipio' => [
+      'label' => 'Footer: Municipio links',
+      'region' => 'footer',
+      'weight' => 11,
+      'body' => _soft_themea_footer_municipio_html(),
+    ],
+    'soft_themea_footer_servicios' => [
+      'label' => 'Footer: Servicios links',
+      'region' => 'footer',
+      'weight' => 12,
+      'body' => _soft_themea_footer_servicios_html(),
+    ],
+    'soft_themea_footer_transparencia' => [
+      'label' => 'Footer: Transparencia links',
+      'region' => 'footer',
+      'weight' => 13,
+      'body' => _soft_themea_footer_transparencia_html(),
+    ],
+    'soft_themea_transparencia_sub' => [
+      'label' => 'Transparencia subsecciones',
+      'region' => 'seccion_three',
+      'weight' => 10,
+      'body' => _soft_themea_transparencia_sub_html(),
+    ],
+  ];
+  foreach ($combined as $machine_name => $data) {
+    _soft_themea_create_block($machine_name, $data);
+  }
+
+  // Place the Main Navigation menu block in primary_menu region.
+  _soft_themea_place_main_navigation();
+
+  // Individual-item blocks (lego pieces — each can be toggled independently).
+  foreach (_soft_themea_sel_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_sel_' . $n, [
+      'label' => 'Servicio en línea: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_one',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_sm_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_sm_' . $n, [
+      'label' => 'Servicio municipal: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_two',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_trans_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_trans_' . $n, [
+      'label' => 'Transparencia: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_three',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_emp_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_emp_' . $n, [
+      'label' => 'Empresa: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_four',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_fc_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_fc_' . $n, [
+      'label' => 'Contacto: ' . _soft_themea_extract_label($html),
+      'region' => 'footer',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_news_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_news_' . $n, [
+      'label' => 'Noticia: ' . _soft_themea_extract_label($html),
+      'region' => 'news',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+}
+
+/**
+ * Create the main menu links for the theme.
+ */
+function _soft_themeA_create_menu_links() {
+  $menu = \Drupal\menu_link_content\Entity\MenuLinkContent::loadMultiple();
+  // Only create if menu is empty.
+  $main_menu = \Drupal::entityTypeManager()->getStorage('menu')->load('main');
+  if (!$main_menu) {
+    return;
+  }
+  $links = \Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']);
+  if (count($links) > 0) {
+    return;
+  }
+
+  $menu_items = [
+    ['title' => 'Inicio', 'url' => '<front>', 'weight' => 0],
+    ['title' => 'Municipio de Loja', 'url' => 'internal:/municipio-de-loja', 'weight' => 1, 'children' => [
+      ['title' => 'Misión y Visión', 'url' => 'internal:/mision-y-vision', 'weight' => 0],
+      ['title' => 'Autoridades', 'url' => 'internal:/autoridades', 'weight' => 1],
+      ['title' => 'Organización Municipal', 'url' => 'internal:/organizacion-municipal', 'weight' => 2],
+      ['title' => 'Empresas Públicas', 'url' => 'internal:/empresas-publicas', 'weight' => 3],
+      ['title' => 'Directorio', 'url' => 'internal:/directorio', 'weight' => 4],
+      ['title' => 'Código de Ética', 'url' => 'internal:/codigo-de-etica', 'weight' => 5],
+    ]],
+    ['title' => 'Servicios', 'url' => 'internal:/servicios', 'weight' => 2, 'children' => [
+      ['title' => 'Guía de Trámites', 'url' => 'internal:/guia-de-tramites', 'weight' => 0],
+      ['title' => 'Servicios en Línea', 'url' => 'internal:/servicios-en-linea', 'weight' => 1],
+      ['title' => 'Pago de Impuestos', 'url' => 'internal:/pago-de-impuestos', 'weight' => 2],
+      ['title' => 'Matriculación', 'url' => 'internal:/matriculacion', 'weight' => 3],
+      ['title' => 'Radio Municipal', 'url' => 'internal:/radio-municipal', 'weight' => 4],
+      ['title' => 'Canal Sur', 'url' => 'internal:/canal-sur', 'weight' => 5],
+    ]],
+    ['title' => 'Transparencia', 'url' => 'internal:/transparencia', 'weight' => 3, 'children' => [
+      ['title' => 'Rendición de Cuentas', 'url' => 'internal:/rendicion-de-cuentas', 'weight' => 0],
+      ['title' => 'LOTAIP 2026', 'url' => 'internal:/lotaip-2026', 'weight' => 1],
+      ['title' => 'LOTAIP 2025', 'url' => 'internal:/lotaip-2025', 'weight' => 2],
+      ['title' => 'Ejecución Presupuestaria', 'url' => 'internal:/ejecucion-presupuestaria', 'weight' => 3],
+      ['title' => 'Solicitar Información', 'url' => 'internal:/solicitar-informacion', 'weight' => 4],
+    ]],
+    ['title' => 'Noticias', 'url' => 'internal:/noticias', 'weight' => 4],
+    ['title' => 'Contacto', 'url' => 'internal:/contacto', 'weight' => 5],
+    ['title' => 'Empresas Públicas', 'url' => 'internal:/empresas-publicas', 'weight' => 6, 'children' => [
+      ['title' => 'UMAPAL', 'url' => 'internal:/umapal', 'weight' => 0],
+      ['title' => 'EMAC', 'url' => 'internal:/emac', 'weight' => 1],
+      ['title' => 'CASMUL', 'url' => 'internal:/casmul', 'weight' => 2],
+      ['title' => 'Radio Municipal', 'url' => 'internal:/radio-municipal', 'weight' => 3],
+      ['title' => 'Canal Sur', 'url' => 'internal:/canal-sur', 'weight' => 4],
+      ['title' => 'Terminal', 'url' => 'internal:/terminal', 'weight' => 5],
+      ['title' => 'Mercados', 'url' => 'internal:/mercados', 'weight' => 6],
+      ['title' => 'Bomberos', 'url' => 'internal:/bomberos', 'weight' => 7],
+    ]],
+    ['title' => 'Convocatorias', 'url' => 'internal:/convocatorias', 'weight' => 7],
+  ];
+
+  foreach ($menu_items as $item) {
+    $link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
+      'menu_name' => 'main',
+      'title' => $item['title'],
+      'link' => ['uri' => 'route:' . $item['url']],
+      'weight' => $item['weight'],
+    ]);
+    $link->save();
+
+    if (!empty($item['children'])) {
+      $parent_id = $link->getPluginId();
+      foreach ($item['children'] as $child) {
+        $child_link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
+          'menu_name' => 'main',
+          'title' => $child['title'],
+          'link' => ['uri' => 'route:' . $child['url']],
+          'weight' => $child['weight'],
+          'parent' => 'menu_link_content:' . $parent_id,
+        ]);
+        $child_link->save();
+      }
+    }
+  }
+}
+
+/**
+ * Extract a short label from item HTML for the block info field.
+ */
+function _soft_themea_extract_label($html) {
+  // Try to grab the first meaningful text snippet.
+  if (preg_match('@<span[^>]*class="stat-number[^"]*"[^>]*>(.+?)</span>@s', $html, $m)) return trim($m[1]);
+  if (preg_match('@<span[^>]*class="card-label[^"]*"[^>]*>(.+?)</span>@s', $html, $m)) return trim($m[1]);
+  if (preg_match('@<span[^>]*class="fcc-label[^"]*"[^>]*>(.+?)</span>@s', $html, $m)) return trim($m[1]);
+  if (preg_match('@<span[^>]*class="empresa-logo[^"]*"[^>]*><span>(.+?)</span>@s', $html, $m)) return trim($m[1]);
+  if (preg_match('@<h3>(.+?)</h3>@s', $html, $m)) return trim($m[1]);
+  return 'Item';
+}
+
+/**
+ * Create a single block_content entity and place it in a region.
+ */
+function _soft_themea_create_block($machine_name, $data) {
+  $block = \Drupal\block_content\Entity\BlockContent::create([
+    'type' => 'basic',
+    'info' => $data['label'],
+    'body' => [
+      'value' => $data['body'],
+      'format' => 'full_html',
+    ],
+  ]);
+  $block->save();
+
+  $block_placement = \Drupal\block\Entity\Block::create([
+    'id' => $machine_name,
+    'plugin' => 'block_content:' . $block->uuid(),
+    'theme' => 'soft_themeA',
+    'region' => $data['region'],
+    'weight' => $data['weight'] ?? 0,
+    'settings' => [
+      'id' => 'block_content:' . $block->uuid(),
+      'label' => $data['label'],
+      'label_display' => FALSE,
+      'provider' => 'block_content',
+      'status' => TRUE,
+      'info' => '',
+      'view_mode' => 'full',
+    ],
+    'visibility' => $data['visibility'] ?? [],
+  ]);
+  $block_placement->save();
+}
+
+// ---------------------------------------------------------------------------
+// Individual item HTML helpers
+// ---------------------------------------------------------------------------
+
+function _soft_themea_sel_items() {
+  $items = [
+    ['💻', 'Servicios Electrónicos', 'Trámites en línea disponibles 24/7'],
+    ['💰', 'Pague sus Impuestos', 'Impuestos prediales y municipales'],
+    ['📄', 'Documentos Digitales', 'Certificados y documentos en línea'],
+    ['🚦', 'Infracciones', 'Consulta y pago de infracciones'],
+    ['📜', 'Ordenanzas', 'Consulta de ordenanzas vigentes'],
+    ['📊', 'Sistema Información Local', 'Datos e indicadores del cantón'],
+  ];
+  $out = [];
+  foreach ($items as $item) {
+    $out[] = '<div class="stat-item">
+      <span class="stat-icon" style="font-size:36px;">' . $item[0] . '</span>
+      <span class="stat-number" style="font-size:16px; font-weight:600; margin-top:4px;">' . $item[1] . '</span>
+      <span class="stat-label" style="font-size:12px; opacity:0.7;">' . $item[2] . '</span>
+    </div>';
+  }
+  return $out;
+}
+
+function _soft_themea_sm_items() {
+  $items = [
+    ['🏢', 'Umapal', ['Corte y reposición de agua', 'Facturación', 'Conexiones nuevas', 'Denuncias de fugas', 'Alcantarillado'], 'serv-blue'],
+    ['📋', 'Avalúos y Catastros', ['Certificados de avalúo', 'Catastro urbano', 'Catastro rural', 'Actualización de datos', 'Planos prediales'], 'serv-green'],
+    ['🏛️', 'Centro Histórico', ['Permisos de intervención', 'Restauración de fachadas', 'Uso de espacio público', 'Inventario patrimonial'], 'serv-orange'],
+    ['🧹', 'Comisaría de Higiene', ['Control sanitario', 'Inspecciones', 'Denuncias ciudadanas', 'Permisos de funcionamiento'], 'serv-purple'],
+    ['🧼', 'Higiene', ['Recolección de desechos', 'Limpieza de espacios públicos', 'Saneamiento ambiental', 'Campañas de salud'], 'serv-red'],
+    ['ℹ️', 'Información General', ['Consultas ciudadanas', 'Guía de trámites', 'Orientación al usuario', 'Recepción de documentos'], 'serv-teal'],
+    ['💻', 'Informática', ['Soporte técnico', 'Sistemas informáticos', 'Infraestructura tecnológica', 'Seguridad digital'], 'serv-pink'],
+    ['📐', 'Regulación y Control Urbano', ['Permisos de construcción', 'Control de obras', 'Planificación urbana', 'Líneas de fábrica'], 'serv-dark'],
+    ['💰', 'Rentas Municipales', ['Pago de impuestos', 'Tasas municipales', 'Recaudación', 'Facilidades de pago'], 'serv-blue'],
+    ['📁', 'Dirección Administrativa', ['Talento humano', 'Compras públicas', 'Archivo general', 'Gestión documental'], 'serv-green'],
+    ['❓', 'Preguntas y Respuestas', ['Preguntas frecuentes', 'Asistencia en línea', 'Canales de contacto', 'Sugerencias'], 'serv-orange'],
+  ];
+  $out = [];
+  foreach ($items as $item) {
+    $html = '<div class="servicio-municipal-item">
+      <div class="sm-front">
+        <div class="service-icon ' . $item[3] . '">' . $item[0] . '</div>
+        <span>' . $item[1] . '</span>
+      </div>
+      <div class="sm-overlay">';
+    foreach ($item[2] as $line) {
+      $html .= '<span>' . $line . '</span>';
+    }
+    $html .= '</div></div>';
+    $out[] = $html;
+  }
+  return $out;
+}
+
+function _soft_themea_trans_items() {
+  $cards = [
+    ['Rendición de Cuentas', 'rendicion', 'Conoce la gestión municipal y participa en el proceso de rendición de cuentas 2025-2026.'],
+    ['LOTAIP 2026', 'lotaip', 'Accede a la información pública actualizada según la Ley Orgánica de Transparencia.'],
+    ['Ejecución Presupuestaria', 'presupuesto', 'Consulta la ejecución presupuestaria del GAD Municipal de Loja con datos actualizados.'],
+    ['Solicitar Información', 'solicitar', 'Ejerce tu derecho a acceder a la información pública del GAD Municipal de Loja.'],
+  ];
+  $out = [];
+  foreach ($cards as $card) {
+    $out[] = '<div style="text-align:center;">
+      <a href="#" class="ih-card" style="display:block;">
+        <div class="ih-card-image">
+          <img src="https://picsum.photos/seed/' . $card[1] . '/560/560" alt="' . $card[0] . '">
+          <span class="card-label">' . $card[0] . '</span>
+        </div>
+        <div class="ih-card-overlay">
+          <h3>' . $card[0] . '</h3>
+          <div class="ih-card-divider"></div>
+          <p>' . $card[2] . '</p>
+        </div>
+      </a>
+      <a href="#" class="ih-action">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+        ' . $card[0] . '
+      </a>
+    </div>';
+  }
+  return $out;
+}
+
+function _soft_themea_emp_items() {
+  $items = [
+    ['UMAPAL', '#0071e3', '#5ac8fa'],
+    ['EMAC', '#af52de', '#bf5af2'],
+    ['CASMUL', '#ff9500', '#ff9f0a'],
+    ['Radio Municipal', '#34c759', '#30d158'],
+    ['Canal Sur', '#ff3b30', '#ff453a'],
+    ['Terminal', '#5ac8fa', '#64d2ff'],
+    ['Mercados', '#30d158', '#34c759'],
+    ['Bomberos', '#bf5af2', '#af52de'],
+  ];
+  $out = [];
+  foreach ($items as $item) {
+    $out[] = '<div class="item"><a href="#" class="empresa-logo" style="background:linear-gradient(135deg,' . $item[1] . ',' . $item[2] . ')"><span>' . $item[0] . '</span></a></div>';
+  }
+  return $out;
+}
+
+function _soft_themea_fc_items() {
+  $items = [
+    ['📍', 'Dirección', 'Bolívar y José Antonio Eguiguren'],
+    ['📞', 'Teléfono', '(593) 72570407'],
+    ['📠', 'Fax', '(593) 72570407'],
+    ['📧', 'Email', 'info@loja.gob.ec'],
+    ['🕐', 'Horario', 'Lun-Vie 8:00-16:45'],
+    ['📬', 'Casilla Postal', 'Loja - Ecuador'],
+  ];
+  $out = [];
+  foreach ($items as $i => $item) {
+    $out[] = '<div class="fcc-card fcc-item-' . ($i + 1) . '">
+      <div class="fcc-icon">' . $item[0] . '</div>
+      <div class="fcc-label">' . $item[1] . '</div>
+      <div class="fcc-value">' . $item[2] . '</div>
+    </div>';
+  }
+  return $out;
+}
+
+function _soft_themea_news_items() {
+  $items = [
+    ['Obras', 'Umapal realiza limpieza de pozos y sumideros de la ciudad', 'Trabajos de mantenimiento en los sistemas de alcantarillado para prevenir inundaciones en época invernal.', 'umapal', 'Lunes, 22 de Junio, 2026'],
+    ['Comercio', 'Empieza trazado de puestos para comerciantes en El Cisne', 'Se organiza el espacio público para mejorar la experiencia de comerciantes y visitantes en el sector.', 'comerciantes', 'Jueves, 19 de Junio, 2026'],
+    ['Cultura', 'Teatro Bolívar será sede del Congreso de Seguridad Inteligente', 'El emblemático teatro acogerá a expertos nacionales e internacionales en seguridad ciudadana.', 'teatro', 'Martes, 17 de Junio, 2026'],
+    ['Ambiente', 'Municipio de Loja implementa nuevas áreas verdes en el sector norte', 'Se habilitarán parques y zonas recreativas para fomentar el deporte y la convivencia ciudadana.', 'areasverdes', 'Sábado, 14 de Junio, 2026'],
+    ['Gestión', 'Sesión ordinaria del Concejo Municipal aprueba nuevas ordenanzas', 'El Concejo aprobó por unanimidad disposiciones para el desarrollo urbano y la transparencia institucional.', 'sesion', 'Miércoles, 11 de Junio, 2026'],
+  ];
+  $out = [];
+  foreach ($items as $item) {
+    $out[] = '<div class="qnews-card">
+      <div class="qnews-img" style="background-image: url(\'https://picsum.photos/seed/' . $item[3] . '/600/400\');">
+        <span class="qnews-tag">' . $item[0] . '</span>
+      </div>
+      <div class="qnews-body">
+        <div class="qnews-date">' . $item[4] . '</div>
+        <div class="qnews-title">' . $item[1] . '</div>
+        <div class="qnews-excerpt">' . $item[2] . '</div>
+      </div>
+    </div>';
+  }
+  return $out;
+}
+
+// ---------------------------------------------------------------------------
+// Combined mega-block HTML helpers (kept for sections with structural markup)
+// ---------------------------------------------------------------------------
+
+function _soft_themea_hero_html() {
+  $slides = [
+    [
+      'bg' => 'linear-gradient(135deg, #1a3a52 0%, #2471a3 60%, #1abc9c 100%)',
+      'tag' => 'Comunicado',
+      'title' => 'VIVEM 2025 — Vivir en el Municipio',
+      'desc' => 'El Municipio de Loja trabaja por el bienestar de todos sus ciudadanos con programas de desarrollo social y urbano.',
+    ],
+    [
+      'bg' => 'linear-gradient(135deg, #1a5226 0%, #27ae60 60%, #2ecc71 100%)',
+      'tag' => 'Fauna Urbana',
+      'title' => 'Denuncias sobre Fauna Urbana 2026',
+      'desc' => 'Reporta casos de fauna urbana en tu sector. El municipio atiende tus denuncias para mantener una ciudad más segura.',
+    ],
+    [
+      'bg' => 'linear-gradient(135deg, #4a1a52 0%, #8e44ad 60%, #3498db 100%)',
+      'tag' => 'CASMUL',
+      'title' => 'Centro de Apoyo Social Municipal de Loja',
+      'desc' => 'Servicios de atención prioritaria para grupos vulnerables de nuestra ciudad.',
+    ],
+    [
+      'bg' => 'linear-gradient(135deg, #52341a 0%, #e67e22 60%, #f39c12 100%)',
+      'tag' => 'Tributación',
+      'title' => 'Patente Municipal 2026',
+      'desc' => 'Recuerde renovar su patente municipal. Realice el pago en línea desde la comodidad de su hogar.',
+    ],
+  ];
+  $html = '';
+  foreach ($slides as $i => $s) {
+    $active = $i === 0 ? ' active' : '';
+    $html .= '<div class="slide' . $active . '" id="slide' . ($i + 1) . '">
+      <div class="slide-bg" style="background: ' . $s['bg'] . ';"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="tag">' . $s['tag'] . '</span>
+        <h2>' . $s['title'] . '</h2>
+        <p>' . $s['desc'] . '</p>
+      </div>
+    </div>';
+  }
+  // Slider dots
+  $html .= '<div class="slider-dots">';
+  foreach ($slides as $i => $s) {
+    $active = $i === 0 ? ' active' : '';
+    $html .= '<span class="dot' . $active . '" data-slide-index="' . $i . '"></span>';
+  }
+  $html .= '</div>';
+  // Hero stats
+  $html .= '<div class="hero-stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">320+</span>
+          <span class="stat-label">Km</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">15</span>
+          <span class="stat-label">Parroquias</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">12K</span>
+          <span class="stat-label">Trámites</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Presupuesto</span>
+        </div>
+      </div>
+    </div>
+  </div>';
+  return $html;
+}
+
+function _soft_themea_noticias_html() {
+  return '';
+}
+
+function _soft_themea_convocatorias_html() {
+  $items = [
+    'Invitación a la ciudadanía para emitir opiniones — deliberación pública 2025',
+    'Obras de protección para el río Malacatos sector puente Bolívar',
+    'Convocatoria a proceso de selección de 20 profesionales del derecho para gestión coactiva',
+    'Proceso de contratación de servicios técnicos especializados para el GAD Municipal',
+  ];
+  $html = '<div class="section-title">Convocatorias</div>
+  <ul class="conv-list">';
+  foreach ($items as $item) {
+    $html .= '<li>' . $item . '</li>';
+  }
+  $html .= '</ul>
+  <a href="#" class="more-link" style="font-size:11px; padding:5px 14px;">+ Convocatorias</a>';
+  return $html;
+}
+
+function _soft_themea_footer_logo_html() {
+  return '<div class="footer-col footer-col--wide">
+    <div class="footer-logo">
+      <div class="footer-logo-header">
+        <div class="footer-logo-shield">⚜</div>
+        <div class="footer-name">Municipio de Loja</div>
+      </div>
+      <p class="footer-desc">El GAD Municipal de Loja es un organismo de gobierno local, encargado de promover el desarrollo sustentable del cantón utilizando la Planificación Estratégica como herramienta de gestión.</p>
+      <div class="footer-social">
+        <a href="#" class="s-tw" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" class="s-fb" title="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="s-ig" title="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="s-yt" title="YouTube"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+  </div>';
+}
+
+function _soft_themea_transparencia_sub_html() {
+  return '<div class="sub-block sub-block--ejecucion-presupuestaria transp-sub">
+    <div class="services-title">
+      <h2>Ejecución Presupuestaria</h2>
+    </div>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-icon">💰</div>
+        <div class="budget-label">Presupuesto Inicial</div>
+        <div class="budget-value">$ 95,420,000</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">📈</div>
+        <div class="budget-label">Presupuesto Codificado</div>
+        <div class="budget-value">$ 112,680,000</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">✅</div>
+        <div class="budget-label">Devengado</div>
+        <div class="budget-value">$ 87,340,000</div>
+        <div class="budget-pct">76.5%</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-icon">📊</div>
+        <div class="budget-label">Pagado</div>
+        <div class="budget-value">$ 82,150,000</div>
+        <div class="budget-pct">72.1%</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:20px;">
+      <a href="#" class="ih-action">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
+        </svg>
+        Ver detalle completo
+      </a>
+    </div>
+  </div>
+  <div class="sub-block sub-block--solicitar-informacion transp-sub">
+    <div class="info-inner">
+      <div class="info-text">
+        <div class="section-title" style="justify-content:flex-start;">¿Cómo solicitar información?</div>
+        <p>Ejerce tu derecho a acceder a la información pública que posee el GAD Municipal de Loja, de conformidad con la Ley Orgánica de Transparencia y Acceso a la Información Pública (LOTAIP).</p>
+        <ul class="info-list">
+          <li>📋 Responde en máximo 10 días hábiles</li>
+          <li>🔒 Protección de datos personales</li>
+          <li>📄 Sin costo para el ciudadano</li>
+          <li>📬 Notificación por correo electrónico</li>
+        </ul>
+        <a href="#" class="ih-action">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          Ir al formulario
+        </a>
+      </div>
+      <div class="info-steps">
+        <div class="section-title" style="justify-content:flex-start;">Pasos</div>
+        <div class="step-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Ingresa tus datos</strong>
+              <p>Nombre, cédula y correo electrónico</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Describe la información</strong>
+              <p>Detalla clara y precisamente lo que necesitas</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>Recibe respuesta</strong>
+              <p>Te notificaremos por correo electrónico</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>';
+}
+
+function _soft_themea_topbar_html() {
+  return '<div class="social-icons">
+    <a href="#" class="s-tw" title="Twitter">𝕏</a>
+    <a href="#" class="s-fb" title="Facebook">f</a>
+    <a href="#" class="s-ig" title="Instagram">◉</a>
+    <a href="#" class="s-yt" title="YouTube">▶</a>
+  </div>
+  <div class="header-search">
+    <input type="text" placeholder="Buscar...">
+    <button>🔍</button>
+  </div>';
+}
+
+function _soft_themea_footer_municipio_html() {
+  return '<div class="footer-col">
+    <div class="footer-h">Municipio</div>
+    <ul class="footer-links">
+      <li><a href="#">Misión y Visión</a></li>
+      <li><a href="#">Autoridades</a></li>
+      <li><a href="#">Organización Municipal</a></li>
+      <li><a href="#">Empresas Públicas</a></li>
+      <li><a href="#">Directorio</a></li>
+      <li><a href="#">Código de Ética</a></li>
+    </ul>
+  </div>';
+}
+
+function _soft_themea_footer_servicios_html() {
+  return '<div class="footer-col">
+    <div class="footer-h">Servicios</div>
+    <ul class="footer-links">
+      <li><a href="#">Guía de Trámites</a></li>
+      <li><a href="#">Servicios en Línea</a></li>
+      <li><a href="#">Pago de Impuestos</a></li>
+      <li><a href="#">Matriculación</a></li>
+      <li><a href="#">Radio Municipal</a></li>
+      <li><a href="#">Canal Sur</a></li>
+    </ul>
+  </div>';
+}
+
+function _soft_themea_footer_transparencia_html() {
+  return '<div class="footer-col">
+    <div class="footer-h">Transparencia</div>
+    <ul class="footer-links">
+      <li><a href="#">Rendición de Cuentas</a></li>
+      <li><a href="#">LOTAIP 2026</a></li>
+      <li><a href="#">LOTAIP 2025</a></li>
+      <li><a href="#">Ejecución Presupuestaria</a></li>
+      <li><a href="#">Solicitar Información</a></li>
+    </ul>
+  </div>';
+}
+
+function _soft_themea_place_main_navigation() {
+  // The 'main' menu is created by standard installation profile.
+  // Place its block in the primary_menu region.
+  if (\Drupal::entityTypeManager()->getStorage('menu')->load('main')) {
+    $block = \Drupal\block\Entity\Block::create([
+      'id' => 'soft_themea_main_navigation',
+      'plugin' => 'system_menu_block:main',
+      'theme' => 'soft_themeA',
+      'region' => 'primary_menu',
+      'weight' => 0,
+      'settings' => [
+        'id' => 'system_menu_block:main',
+        'label' => 'Menú principal',
+        'label_display' => FALSE,
+        'provider' => 'system',
+        'level' => 1,
+        'depth' => 3,
+        'expand_all_items' => FALSE,
+      ],
+      'visibility' => [],
+    ]);
+    $block->save();
+  }
+}
+
+function _soft_themea_multimedia_html() {
+  $deptos = ['Adquisiciones', 'Alcaldía', 'Archivo Central', 'Auditoría Interna', 'Avalúos y Catastros', 'Biblioteca', 'Bienes y Patrimonio', 'Bolsa Global'];
+  // Multimedia video section
+  $html = '<div>
+    <div class="section-title">Multimedia</div>
+    <div class="video-placeholder" onclick="window.open(\'https://www.youtube.com/channel/UC-BvWC0CNN-7RTq0vw11pww\',\'_blank\')">
+      <div class="play-btn">▶</div>
+      <span>Ver canal del Municipio de Loja</span>
+    </div>
+  </div>
+  <div>
+    <div class="section-title">Departamentos</div>
+    <div class="deptos-grid">';
+  foreach ($deptos as $d) {
+    $html .= '<div class="depto-item">' . $d . '</div>';
+  }
+  $html .= '</div>
+    <a href="#" class="more-link" style="margin-top:12px; display:inline-block; font-size:11px; padding:5px 14px;">Más departamentos</a>
+  </div>';
+  return $html;
+}
+
+/**
+ * Rebuild blocks on an already-installed site.
+ *
+ * Run via: drush php:eval "module_load_include('install', 'soft_themeA'); _soft_themea_rebuild_blocks();"
+ *
+ * Deletes old combined-section blocks and creates individual lego-piece blocks
+ * so each service / card / logo can be independently toggled.
+ */
+function _soft_themea_rebuild_blocks() {
+  $old = [
+    'soft_themea_servicios_en_linea',
+    'soft_themea_servicios_municipales',
+    'soft_themea_transparencia',
+    'soft_themea_empresas',
+    'soft_themea_footer_contactos',
+  ];
+  $block_storage = \Drupal::entityTypeManager()->getStorage('block');
+  $bc_storage = \Drupal::entityTypeManager()->getStorage('block_content');
+  foreach ($old as $id) {
+    $placement = $block_storage->load($id);
+    if ($placement) {
+      // Extract block_content UUID from the plugin ID.
+      $plugin = $placement->getPluginId(); // e.g. 'block_content:uuid-here'
+      $bc_uuid = str_replace('block_content:', '', $plugin);
+      $placement->delete();
+      // Delete the underlying block_content.
+      $bc = $bc_storage->loadByProperties(['uuid' => $bc_uuid]);
+      if ($bc && $bc_entity = reset($bc)) {
+        $bc_entity->delete();
+      }
+    }
+  }
+
+  // Now create new individual-item blocks.
+  foreach (_soft_themea_sel_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_sel_' . $n, [
+      'label' => 'Servicio en línea: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_one',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_sm_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_sm_' . $n, [
+      'label' => 'Servicio municipal: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_two',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_trans_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_trans_' . $n, [
+      'label' => 'Transparencia: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_three',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_emp_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_emp_' . $n, [
+      'label' => 'Empresa: ' . _soft_themea_extract_label($html),
+      'region' => 'seccion_four',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  foreach (_soft_themea_fc_items() as $i => $html) {
+    $n = str_pad($i + 1, 2, '0', STR_PAD_LEFT);
+    _soft_themea_create_block('soft_themea_fc_' . $n, [
+      'label' => 'Contacto: ' . _soft_themea_extract_label($html),
+      'region' => 'footer',
+      'weight' => $i,
+      'body' => $html,
+    ]);
+  }
+  \Drupal::messenger()->addMessage('Blocks rebuilt: old combined blocks replaced with individual lego-piece blocks.');
+}

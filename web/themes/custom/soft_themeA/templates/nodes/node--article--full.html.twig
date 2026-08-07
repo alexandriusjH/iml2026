@@ -1,0 +1,59 @@
+{% set image = content.field_image|render %}
+{% set components = content.field_components|render %}
+{% set body = content.body|render %}
+{% set tags = content.field_tags|render %}
+{% set links = content.links|render %}
+{% set comments = content.comment|render %}
+
+<article{{ attributes.addClass('node-article') }}>
+  {% if image %}
+    <div class="article-hero">
+      {{ image }}
+    </div>
+  {% endif %}
+
+  {% if date or author_name %}
+    <div class="article-meta">
+      {% if date %}
+        <span class="article-date">{{ date }}</span>
+      {% endif %}
+      {% if author_name %}
+        <span class="article-author">{{ author_name }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if label %}
+    <h1 class="article-title">{{ label }}</h1>
+  {% endif %}
+
+  {% if components %}
+    <div class="article-components">
+      {{ components }}
+    </div>
+  {% endif %}
+
+  {% if body %}
+    <div class="article-body">
+      {{ body }}
+    </div>
+  {% endif %}
+
+  {% if tags %}
+    <div class="article-tags">
+      {{ tags }}
+    </div>
+  {% endif %}
+
+  {% if links %}
+    <div class="article-links">
+      {{ links }}
+    </div>
+  {% endif %}
+
+  {% if comments %}
+    <div class="article-comments">
+      {{ comments }}
+    </div>
+  {% endif %}
+</article>

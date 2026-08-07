@@ -1,0 +1,6 @@
+{# Block template: render body directly for all block_content types #}
+{% if content.body is defined and content.body|render %}
+  {{ content.body }}
+{% else %}
+  {{ content }}
+{% endif %}

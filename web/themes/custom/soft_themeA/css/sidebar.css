@@ -1,0 +1,78 @@
+/* ============================================ */
+/* MODULE: SIDEBAR                              */
+/* ============================================ */
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    gap:32px;
+}
+
+.sidebar .block{
+    width:100%;
+}
+
+/* ============================================ */
+/* BLOCK TITLE                                  */
+/* ============================================ */
+
+.sidebar .block-title{
+    font-size:18px;
+    font-weight:700;
+    color:#1d1d1f;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.sidebar .block-title::before{
+    content:'';
+    width:4px;
+    height:20px;
+    background:#0071e3;
+    border-radius:5px;
+}
+
+/* ============================================ */
+/* LISTAS SIDEBAR                               */
+/* ============================================ */
+
+.sidebar ul{
+    padding:0;
+    margin:0;
+    list-style:none;
+}
+
+.sidebar li{
+    padding:8px 0;
+    border-bottom:1px solid rgba(0,0,0,.06);
+    font-size:13px;
+    color:#86868b;
+}
+
+.sidebar li a{
+    color:#1d1d1f;
+    text-decoration:none;
+    transition:.2s;
+}
+
+.sidebar li a:hover{
+    color:#0071e3;
+}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+
+@media(max-width:768px){
+    .sidebar{
+        gap:20px;
+    }
+}
+
+@media(max-width:480px){
+    .sidebar .block-title{
+        font-size:16px;
+    }
+}

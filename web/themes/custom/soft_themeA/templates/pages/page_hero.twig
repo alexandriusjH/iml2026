@@ -1,0 +1,19 @@
+{#
+  Región: Hero
+  Contenido editable desde Drupal.
+  Puede contener bloques, vistas o carrusel.
+#}
+
+{% if page.hero %}
+
+<section class="block block--hero">
+
+  <div class="hero-section">
+    <div class="hero-slider">
+      {{ page.hero }}
+    </div>
+  </div>
+
+</section>
+
+{% endif %}

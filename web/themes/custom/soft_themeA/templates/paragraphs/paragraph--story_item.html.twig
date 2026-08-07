@@ -1,0 +1,51 @@
+{% set image = content.field_image|render %}
+{% set subtitle = content.field_sub_title|render %}
+{% set title = content.field_title|render %}
+{% set body = content.field_body|render %}
+
+{% if image %}
+<div class="para-story-item">
+  <div class="row align-items-center">
+    <div class="col-md-5">
+      <div class="story-image">
+        {{ image }}
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <div class="story-content">
+        {% if subtitle %}
+          <span class="story-subtitle">{{ subtitle }}</span>
+        {% endif %}
+
+        {% if title %}
+          <h3>{{ title }}</h3>
+        {% endif %}
+
+        {% if body %}
+          <div class="story-body">{{ body }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% else %}
+
+<div class="para-story-item para-story-item--no-image">
+  <div class="story-content">
+    {% if subtitle %}
+      <span class="story-subtitle">{{ subtitle }}</span>
+    {% endif %}
+
+    {% if title %}
+      <h3>{{ title }}</h3>
+    {% endif %}
+
+    {% if body %}
+      <div class="story-body">{{ body }}</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endif %}

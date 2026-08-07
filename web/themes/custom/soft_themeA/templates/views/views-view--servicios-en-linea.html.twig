@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Bootstrap card grid template for Servicios En Linea view.
+ */
+#}
+{{ header }}
+<div{{ attributes.addClass(['views-element-container']) }}>
+  {% if rows %}
+    {{ rows }}
+  {% endif %}
+  {% if empty %}
+    <div class="alert alert-info">{{ empty }}</div>
+  {% endif %}
+</div>
+{{ footer }}

@@ -1,0 +1,17 @@
+<div class="budget-card">
+  {% if icon %}
+    <div class="budget-icon">{{ icon }}</div>
+  {% endif %}
+
+  {% if title %}
+    <div class="budget-label">{{ title }}</div>
+  {% endif %}
+
+  {% if value %}
+    <div class="budget-value">{{ value }}</div>
+  {% endif %}
+
+  {% if pct %}
+    <div class="budget-pct">{{ pct }}</div>
+  {% endif %}
+</div>

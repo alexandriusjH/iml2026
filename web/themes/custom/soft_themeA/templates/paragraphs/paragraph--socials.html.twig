@@ -1,0 +1,15 @@
+{% set icon = content.field_icon|render %}
+{% set url = content.field_url|render|striptags|trim %}
+
+{% if icon %}
+<div class="para-socials">
+  <a href="{{ url }}"
+      class="social-link social-{{ icon|striptags|trim }}"
+      target="_blank"
+      rel="noopener noreferrer">
+
+    {{ icon }}
+
+  </a>
+</div>
+{% endif %}

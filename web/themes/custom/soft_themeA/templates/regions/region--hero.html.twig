@@ -1,0 +1,28 @@
+<div class="block block--banner">
+  <div class="hero-slider">
+    {% for slide in hero_slides %}
+      <div class="slide{% if loop.first %} active{% endif %}" id="slide{{ loop.index }}">
+        <div class="slide-bg" style="background: {{ slide.gradient }};"></div>
+        <div class="slide-overlay"></div>
+        <div class="slide-content">
+          <span class="tag">{{ slide.tag }}</span>
+          <h2>{{ slide.title }}</h2>
+          <p>{{ slide.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+    <div class="slider-dots">
+      {% for slide in hero_slides %}
+        <div class="dot{% if loop.first %} active{% endif %}" data-slide-index="{{ loop.index0 }}"></div>
+      {% endfor %}
+    </div>
+    <div class="hero-stats">
+      {% for stat in hero_stats %}
+        <div class="hero-stat">
+          <span class="num">{{ stat.num }}</span>
+          <span class="label">{{ stat.label }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

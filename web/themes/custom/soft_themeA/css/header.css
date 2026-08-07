@@ -1,0 +1,204 @@
+/* ============================================ */
+/* MODULE: TOP BAR                              */
+/* ============================================ */
+
+.topbar{
+  background:url('../images/lojafondo.png') center/cover no-repeat;
+  position:relative;
+  z-index:1;
+  height:80px;
+  display:flex;
+  align-items:center;
+}
+
+.topbar::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.44);
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+  z-index:0;
+}
+
+.topbar .container{
+  position:relative;
+  z-index:1;
+}
+
+.logo-area{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  color:inherit;
+  text-decoration:none;
+}
+
+.logo-area:hover{
+  color:inherit;
+}
+
+.logo-shield{
+  width:56px;
+  height:56px;
+  background:url('../images/escudo-loja.jpg') center/cover no-repeat;
+  border-radius:14px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+
+.logo-shield img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.logo-text h1{
+  font-size:22px;
+  color:#fff;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-.3px;
+  margin:0;
+}
+
+.logo-text span{
+  font-size:12px;
+  color:rgba(255,255,255,.65);
+  display:block;
+}
+
+/* ============================================ */
+/* HEADER RIGHT                                 */
+/* ============================================ */
+
+.header-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+}
+
+.header-search{
+  display:flex;
+  align-items:center;
+}
+
+.header-search form{
+  display:flex;
+}
+
+.header-search input{
+  width:200px;
+  padding:8px 14px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:10px 0 0 10px;
+  outline:none;
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  font-size:13px;
+  transition:.3s;
+}
+
+.header-search input::placeholder{
+  color:rgba(255,255,255,.45);
+}
+
+.header-search input:focus{
+  background:rgba(255,255,255,.18);
+  border-color:rgba(255,255,255,.45);
+}
+
+.header-search button{
+  padding:8px 14px;
+  border:1px solid rgba(255,255,255,.25);
+  border-left:none;
+  border-radius:0 10px 10px 0;
+  background:rgba(255,255,255,.15);
+  color:#fff;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.header-search button i{
+  font-size:14px;
+}
+
+.header-search button:hover{
+  background:rgba(255,255,255,.25);
+}
+
+/* ============================================ */
+/* SOCIAL ICONS                                 */
+/* ============================================ */
+
+.social-icons{
+  display:flex;
+  gap:8px;
+}
+
+.social-icons a{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:15px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.social-icons a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  color:#fff;
+}
+
+.s-tw{background:#1da1f2;}
+.s-fb{background:#1877f2;}
+.s-ig{background:#e1306c;}
+.s-yt{background:#ff0000;}
+
+/* ============================================ */
+/* RESPONSIVE                                   */
+/* ============================================ */
+
+@media(max-width:768px){
+  .topbar{
+    height:auto;
+    padding:15px 0;
+  }
+
+  .logo-area{
+    justify-content:center;
+  }
+
+  .header-right{
+    margin-top:15px;
+    justify-content:center;
+  }
+
+  .header-search input{
+    width:150px;
+  }
+}
+
+@media(max-width:480px){
+  .logo-shield{
+    width:48px;
+    height:48px;
+  }
+
+  .logo-text h1{
+    font-size:18px;
+  }
+
+  .logo-text span{
+    font-size:10px;
+  }
+
+  .header-search input{
+    width:130px;
+  }
+}

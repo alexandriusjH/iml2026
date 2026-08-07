@@ -1,0 +1,24 @@
+{#
+  Región: Section Two
+  Servicios Municipales editables desde Drupal.
+  El tema controla diseño y comportamiento del carrusel.
+#}
+
+{% if page.seccion_two %}
+
+<div class="block block--servicios-municipales">
+
+  <div class="services-section">
+    <div class="container">
+      <div class="services-title">
+        <h2>
+          {{ 'Servicios Municipales'|t }}
+        </h2>
+      </div>
+      <div class="servicios-municipales-carousel owl-carousel owl-theme">
+        {{ page.seccion_two }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
