@@ -1,0 +1,129 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for soft_themeA.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function soft_themeA_install() {
+  // Create menu links.
+  _soft_themeA_create_menu_links();
+
+  // Place the Main Navigation menu block in primary_menu region.
+  _soft_themea_place_main_navigation();
+}
+
+// ---------------------------------------------------------------------------
+// Menu links
+// ---------------------------------------------------------------------------
+
+/**
+ * Create default menu links for the theme.
+ */
+function _soft_themeA_create_menu_links() {
+  $main_menu = \Drupal::entityTypeManager()->getStorage('menu')->load('main');
+  if (!$main_menu) {
+    return;
+  }
+  $links = \Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'main']);
+  if (count($links) > 0) {
+    return;
+  }
+
+  $menu_items = [
+    ['title' => 'Inicio', 'url' => '<front>', 'weight' => 0],
+    ['title' => 'Municipio de Loja', 'url' => 'internal:/municipio-de-loja', 'weight' => 1, 'children' => [
+      ['title' => 'Misión y Visión', 'url' => 'internal:/mision-y-vision', 'weight' => 0],
+      ['title' => 'Autoridades', 'url' => 'internal:/autoridades', 'weight' => 1],
+      ['title' => 'Organización Municipal', 'url' => 'internal:/organizacion-municipal', 'weight' => 2],
+      ['title' => 'Empresas Públicas', 'url' => 'internal:/empresas-publicas', 'weight' => 3],
+      ['title' => 'Directorio', 'url' => 'internal:/directorio', 'weight' => 4],
+      ['title' => 'Código de Ética', 'url' => 'internal:/codigo-de-etica', 'weight' => 5],
+    ]],
+    ['title' => 'Servicios', 'url' => 'internal:/servicios', 'weight' => 2, 'children' => [
+      ['title' => 'Guía de Trámites', 'url' => 'internal:/guia-de-tramites', 'weight' => 0],
+      ['title' => 'Servicios en Línea', 'url' => 'internal:/servicios-en-linea', 'weight' => 1],
+      ['title' => 'Pago de Impuestos', 'url' => 'internal:/pago-de-impuestos', 'weight' => 2],
+      ['title' => 'Matriculación', 'url' => 'internal:/matriculacion', 'weight' => 3],
+      ['title' => 'Radio Municipal', 'url' => 'internal:/radio-municipal', 'weight' => 4],
+      ['title' => 'Canal Sur', 'url' => 'internal:/canal-sur', 'weight' => 5],
+    ]],
+    ['title' => 'Transparencia', 'url' => 'internal:/transparencia', 'weight' => 3, 'children' => [
+      ['title' => 'Rendición de Cuentas', 'url' => 'internal:/rendicion-de-cuentas', 'weight' => 0],
+      ['title' => 'LOTAIP 2026', 'url' => 'internal:/lotaip-2026', 'weight' => 1],
+      ['title' => 'LOTAIP 2025', 'url' => 'internal:/lotaip-2025', 'weight' => 2],
+      ['title' => 'Ejecución Presupuestaria', 'url' => 'internal:/ejecucion-presupuestaria', 'weight' => 3],
+      ['title' => 'Solicitar Información', 'url' => 'internal:/solicitar-informacion', 'weight' => 4],
+    ]],
+    ['title' => 'Noticias', 'url' => 'internal:/noticias', 'weight' => 4],
+    ['title' => 'Contacto', 'url' => 'internal:/contacto', 'weight' => 5],
+    ['title' => 'Empresas Públicas', 'url' => 'internal:/empresas-publicas', 'weight' => 6, 'children' => [
+      ['title' => 'UMAPAL', 'url' => 'internal:/umapal', 'weight' => 0],
+      ['title' => 'EMAC', 'url' => 'internal:/emac', 'weight' => 1],
+      ['title' => 'CASMUL', 'url' => 'internal:/casmul', 'weight' => 2],
+      ['title' => 'Radio Municipal', 'url' => 'internal:/radio-municipal', 'weight' => 3],
+      ['title' => 'Canal Sur', 'url' => 'internal:/canal-sur', 'weight' => 4],
+      ['title' => 'Terminal', 'url' => 'internal:/terminal', 'weight' => 5],
+      ['title' => 'Mercados', 'url' => 'internal:/mercados', 'weight' => 6],
+      ['title' => 'Bomberos', 'url' => 'internal:/bomberos', 'weight' => 7],
+    ]],
+    ['title' => 'Convocatorias', 'url' => 'internal:/convocatorias', 'weight' => 7],
+  ];
+
+  foreach ($menu_items as $item) {
+    $link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
+      'menu_name' => 'main',
+      'title' => $item['title'],
+      'link' => ['uri' => 'route:' . $item['url']],
+      'weight' => $item['weight'],
+    ]);
+    $link->save();
+
+    if (!empty($item['children'])) {
+      $parent_id = $link->getPluginId();
+      foreach ($item['children'] as $child) {
+        $child_link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
+          'menu_name' => 'main',
+          'title' => $child['title'],
+          'link' => ['uri' => 'route:' . $child['url']],
+          'weight' => $child['weight'],
+          'parent' => 'menu_link_content:' . $parent_id,
+        ]);
+        $child_link->save();
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Block placement
+// ---------------------------------------------------------------------------
+
+/**
+ * Place the Main Navigation menu block in primary_menu region.
+ */
+function _soft_themea_place_main_navigation() {
+  if (\Drupal::entityTypeManager()->getStorage('menu')->load('main')) {
+    $block = \Drupal\block\Entity\Block::create([
+      'id' => 'soft_themea_main_navigation',
+      'plugin' => 'system_menu_block:main',
+      'theme' => 'soft_themeA',
+      'region' => 'primary_menu',
+      'weight' => 0,
+      'settings' => [
+        'id' => 'system_menu_block:main',
+        'label' => 'Menú principal',
+        'label_display' => FALSE,
+        'provider' => 'system',
+        'level' => 1,
+        'depth' => 3,
+        'expand_all_items' => FALSE,
+      ],
+      'visibility' => [],
+    ]);
+    $block->save();
+  }
+}
