@@ -244,7 +244,7 @@ function _soft_themea_create_block($machine_name, $data) {
     'info' => $data['label'],
     'body' => [
       'value' => $data['body'],
-      'format' => 'full_html',
+      'format' => 'basic_html',
     ],
   ]);
   $block->save();
@@ -336,7 +336,7 @@ function _soft_themea_trans_items() {
     $out[] = '<div style="text-align:center;">
       <a href="#" class="ih-card" style="display:block;">
         <div class="ih-card-image">
-          <img src="https://picsum.photos/seed/' . $card[1] . '/560/560" alt="' . $card[0] . '">
+          <img src="https://picsum.photos/seed/' . $card[1] . '/560/560" alt="' . $card[0] . '" loading="lazy">
           <span class="card-label">' . $card[0] . '</span>
         </div>
         <div class="ih-card-overlay">

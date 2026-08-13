@@ -5,6 +5,9 @@
 {{ messages }}
 {{ page_top }}
 
+{# Skip navigation link for accessibility #}
+<a href="#main-content" class="skip-link visually-hidden">{{ 'Saltar al contenido principal'|t }}</a>
+
 {# Header #}
 {% include '@soft_themeA/pages/page_header.twig' %}
 
@@ -14,19 +17,19 @@
 {# Hero Slider #}
 {% include '@soft_themeA/pages/page_hero.twig' %}
 
-<main id="main-content" role="main">
+<main id="main-content" role="main" aria-label="{{ 'Contenido principal'|t }}">
 
 {# Servicios principales #}
 {% include '@soft_themeA/pages/page_seccion_one.twig' %}
 
 {# Divider #}
-<div class="section-divider"></div>
+<div class="section-divider" aria-hidden="true"></div>
 
 {# Servicios municipales #}
 {% include '@soft_themeA/pages/page_seccion_two.twig' %}
 
 {# Divider #}
-<div class="section-divider"></div>
+<div class="section-divider" aria-hidden="true"></div>
 
 {# Contenido principal + Sidebar #}
 {% include '@soft_themeA/pages/page_content.twig' %}

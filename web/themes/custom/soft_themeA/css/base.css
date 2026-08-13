@@ -49,6 +49,49 @@ a:hover{
 color:#0071e3;
 }
 
+/* ============================================ */
+/* ACCESSIBILITY: FOCUS INDICATORS              */
+/* ============================================ */
+
+:focus-visible{
+outline:3px solid #0071e3;
+outline-offset:2px;
+border-radius:4px;
+}
+
+.skip-link{
+position:absolute;
+top:-100%;
+left:0;
+background:#0071e3;
+color:#fff;
+padding:12px 24px;
+z-index:10000;
+font-weight:600;
+text-decoration:none;
+transition:top .2s;
+}
+
+.skip-link:focus{
+top:0;
+}
+
+/* ============================================ */
+/* VISUALLY HIDDEN (Screen Reader Only)         */
+/* ============================================ */
+
+.visually-hidden{
+position:absolute;
+width:1px;
+height:1px;
+padding:0;
+margin:-1px;
+overflow:hidden;
+clip:rect(0,0,0,0);
+white-space:nowrap;
+border:0;
+}
+
 
 /* ============================================ */
 /* MEDIA                                       */
