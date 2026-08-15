@@ -1,14 +1,7 @@
-{% set image = content.field_image|render %}
-{% set components = content.field_components|render %}
-{% set body = content.body|render %}
-{% set tags = content.field_tags|render %}
-{% set links = content.links|render %}
-{% set comments = content.comment|render %}
-
 <article{{ attributes.addClass('node-article') }}>
-  {% if image %}
+  {% if content.field_image %}
     <div class="article-hero">
-      {{ image }}
+      {{ content.field_image }}
     </div>
   {% endif %}
 
@@ -27,33 +20,33 @@
     <h1 class="article-title">{{ label }}</h1>
   {% endif %}
 
-  {% if components %}
+  {% if content.field_components %}
     <div class="article-components">
-      {{ components }}
+      {{ content.field_components }}
     </div>
   {% endif %}
 
-  {% if body %}
+  {% if content.body %}
     <div class="article-body">
-      {{ body }}
+      {{ content.body }}
     </div>
   {% endif %}
 
-  {% if tags %}
+  {% if content.field_tags %}
     <div class="article-tags">
-      {{ tags }}
+      {{ content.field_tags }}
     </div>
   {% endif %}
 
-  {% if links %}
+  {% if content.links %}
     <div class="article-links">
-      {{ links }}
+      {{ content.links }}
     </div>
   {% endif %}
 
-  {% if comments %}
+  {% if content.comment %}
     <div class="article-comments">
-      {{ comments }}
+      {{ content.comment }}
     </div>
   {% endif %}
 </article>

@@ -3,5 +3,5 @@
   <div class="owl-carousel news-carousel owl-theme">
     {{ content }}
   </div>
-  <a href="/noticias" class="more-link">{{ 'Más noticias'|t }}</a>
+  <a href="{{ path('entity.view.canonical', {'view': 'noticias'}) }}" class="more-link">{{ 'Más noticias'|t }}</a>
 </div>

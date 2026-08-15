@@ -4,6 +4,7 @@
   var currentSlide = 0;
   var slides = document.querySelectorAll('.slide');
   var dots = document.querySelectorAll('.dot');
+  var interval;
 
   if (!slides.length || !dots.length) return;
 
@@ -15,7 +16,19 @@
     dots[currentSlide].classList.add('active');
   }
 
-  setInterval(function () {
-    goSlide((currentSlide + 1) % slides.length);
-  }, 4500);
+  function startSlider() {
+    interval = setInterval(function () {
+      goSlide((currentSlide + 1) % slides.length);
+    }, 4500);
+  }
+
+  dots.forEach(function (dot, index) {
+    dot.addEventListener('click', function () {
+      clearInterval(interval);
+      goSlide(index);
+      startSlider();
+    });
+  });
+
+  startSlider();
 })();

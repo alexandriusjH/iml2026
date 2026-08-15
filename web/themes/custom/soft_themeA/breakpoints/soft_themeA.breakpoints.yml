@@ -1,7 +1,7 @@
 soft_themeA.small:
   label: Small
   mediaQuery: '(min-width: 0px)'
-  weight: 3
+  weight: 1
   multipliers:
     - 1x
     - 2x
@@ -15,7 +15,7 @@ soft_themeA.medium:
 soft_themeA.large:
   label: Large
   mediaQuery: '(min-width: 1100px)'
-  weight: 1
+  weight: 3
   multipliers:
     - 1x
     - 2x

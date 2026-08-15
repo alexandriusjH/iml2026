@@ -2,12 +2,6 @@ soft_themeA.settings:
   type: theme_settings
   label: 'Soft Theme A settings'
   mapping:
-    slider_autoplay:
-      type: boolean
-      label: 'Autoplay hero slider'
-    slider_interval:
-      type: integer
-      label: 'Slider interval in milliseconds'
     social_twitter_url:
       type: uri
       label: 'Twitter URL'
@@ -20,42 +14,27 @@ soft_themeA.settings:
     social_youtube_url:
       type: uri
       label: 'YouTube URL'
-    hero_stat_1_num:
+    hero_stat_1_number:
       type: string
       label: 'Hero stat 1 number'
     hero_stat_1_label:
       type: label
       label: 'Hero stat 1 label'
-    hero_stat_2_num:
+    hero_stat_2_number:
       type: string
       label: 'Hero stat 2 number'
     hero_stat_2_label:
       type: label
       label: 'Hero stat 2 label'
-    hero_stat_3_num:
+    hero_stat_3_number:
       type: string
       label: 'Hero stat 3 number'
     hero_stat_3_label:
       type: label
       label: 'Hero stat 3 label'
-    hero_stat_4_num:
+    hero_stat_4_number:
       type: string
       label: 'Hero stat 4 number'
     hero_stat_4_label:
       type: label
       label: 'Hero stat 4 label'
-    direccion:
-      type: string
-      label: 'Dirección'
-    telefono:
-      type: string
-      label: 'Teléfono'
-    email:
-      type: email
-      label: 'Email'
-    horario:
-      type: string
-      label: 'Horario de atención'
-    copyright_text:
-      type: text
-      label: 'Copyright text'

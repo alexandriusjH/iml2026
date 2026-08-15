@@ -1,0 +1,158 @@
+{# ============================================ #}
+{# PAGE TEMPLATE - Municipio de Loja            #}
+{# ============================================ #}
+
+{{ messages }}
+{{ page_top }}
+
+{# Skip navigation link for accessibility #}
+<a href="#main-content" class="skip-link visually-hidden">Saltar al contenido principal</a>
+
+{# Header / Topbar #}
+{% if page.topbar %}
+  <header class="topbar">
+    <div class="inner">
+      {{ page.topbar }}
+    </div>
+  </header>
+{% endif %}
+
+{# Navigation #}
+{% if page.primary_menu %}
+  <nav aria-label="Menú principal">
+    <div class="nav-inner">
+      {{ page.primary_menu }}
+    </div>
+  </nav>
+{% endif %}
+
+{# Hero Slider #}
+{% if page.hero %}
+  <section class="hero-slider" aria-label="Banner principal">
+    {{ page.hero }}
+  </section>
+{% endif %}
+
+{# Stats Counter #}
+{% if page.stats %}
+  <section class="stats-section">
+    <div class="stats-grid">
+      {{ page.stats }}
+    </div>
+  </section>
+{% endif %}
+
+{# Servicios Municipales #}
+{% if page.services %}
+  <section class="services-section">
+    <div class="services-title">
+      <h2>Servicios Municipales</h2>
+    </div>
+    <div class="services-grid">
+      {{ page.services }}
+    </div>
+  </section>
+{% endif %}
+
+{# Guía de Trámites #}
+{% if page.tramites %}
+  <section class="tramites-section">
+    <div class="container">
+      {{ page.tramites }}
+    </div>
+  </section>
+{% endif %}
+
+<main id="main-content" role="main" aria-label="Contenido principal">
+
+{# Contenido principal + Sidebar #}
+{% if page.content or page.sidebar %}
+  <section class="content-section">
+    <div class="content-grid">
+      {% if page.content %}
+        <div class="content-main">
+          {{ page.content }}
+        </div>
+      {% endif %}
+      {% if page.sidebar %}
+        <aside class="sidebar">
+          {{ page.sidebar }}
+        </aside>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+
+{# Transparencia #}
+{% if page.transparencia %}
+  <section class="transparencia-section">
+    <div class="transparencia-grid">
+      {{ page.transparencia }}
+    </div>
+  </section>
+{% endif %}
+
+</main>
+
+{# Video + Departamentos #}
+{% if page.video_deptos %}
+  <section class="video-section">
+    <div class="video-inner">
+      {{ page.video_deptos }}
+    </div>
+  </section>
+{% endif %}
+
+{# Footer #}
+<footer role="contentinfo">
+  <div class="footer-inner">
+    {% if page.footer_first or page.footer_second or page.footer_third or page.footer_fourth or page.footer_fifth %}
+      <div class="footer-grid">
+        {% if page.footer_first %}
+          <div class="footer-logo">
+            {{ page.footer_first }}
+          </div>
+        {% endif %}
+        {% if page.footer_second %}
+          <div>
+            <h3 class="footer-h">Municipio</h3>
+            {{ page.footer_second }}
+          </div>
+        {% endif %}
+        {% if page.footer_third %}
+          <div>
+            <h3 class="footer-h">Servicios</h3>
+            {{ page.footer_third }}
+          </div>
+        {% endif %}
+        {% if page.footer_fourth %}
+          <div>
+            <h3 class="footer-h">Transparencia</h3>
+            {{ page.footer_fourth }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+    {% if page.footer_fifth %}
+      <div class="footer-contact-bar">
+        {{ page.footer_fifth }}
+      </div>
+    {% endif %}
+  </div>
+  <div class="footer-bottom-bar">
+    <div class="footer-bottom">
+      &copy; {{ "now"|date("Y") }} Gobierno Autónomo Descentralizado Municipal de Loja. Todos los derechos reservados.
+    </div>
+  </div>
+</footer>
+
+{# Empresas Públicas #}
+{% if page.footer_empresas %}
+  <section class="empresas-section">
+    <div class="empresas-inner">
+      {{ page.footer_empresas }}
+    </div>
+  </section>
+{% endif %}
+
+{{ page_bottom }}

@@ -25,6 +25,42 @@ function soft_themeA_preprocess_page(&$variables) {
   $variables['instagram_url'] = theme_get_setting('social_instagram_url') ?: '#';
   $variables['youtube_url'] = theme_get_setting('social_youtube_url') ?: '#';
   $variables['twitter_url'] = theme_get_setting('social_twitter_url') ?: '#';
+
+  // Hero slides desde configuración del tema.
+  $variables['hero_slides'] = [
+    [
+      'gradient' => 'linear-gradient(135deg, #1a5276, #2e86c1)',
+      'tag' => 'Gobierno Municipal',
+      'title' => 'Municipio de Loja',
+      'description' => 'Servicios al ciudadano de manera eficiente y transparente.',
+    ],
+    [
+      'gradient' => 'linear-gradient(135deg, #1e8449, #27ae60)',
+      'tag' => 'Servicios',
+      'title' => 'Servicios en Línea',
+      'description' => 'Acceda a los trámites y servicios municipales desde cualquier lugar.',
+    ],
+    [
+      'gradient' => 'linear-gradient(135deg, #d35400, #e67e22)',
+      'tag' => 'Transparencia',
+      'title' => 'Gobierno Abierto',
+      'description' => 'Información pública accesible para todos los ciudadanos.',
+    ],
+    [
+      'gradient' => 'linear-gradient(135deg, #6c3483, #8e44ad)',
+      'tag' => 'Participación',
+      'title' => 'Ciudadanía Activa',
+      'description' => 'Su opinión construye un mejor Municipio de Loja.',
+    ],
+  ];
+
+  // Hero stats desde configuración del tema.
+  $variables['hero_stats'] = [
+    ['num' => theme_get_setting('hero_stat_1_number') ?: '150K', 'label' => theme_get_setting('hero_stat_1_label') ?: 'Ciudadanos'],
+    ['num' => theme_get_setting('hero_stat_2_number') ?: '50+', 'label' => theme_get_setting('hero_stat_2_label') ?: 'Servicios'],
+    ['num' => theme_get_setting('hero_stat_3_number') ?: '24/7', 'label' => theme_get_setting('hero_stat_3_label') ?: 'En Línea'],
+    ['num' => theme_get_setting('hero_stat_4_number') ?: '98%', 'label' => theme_get_setting('hero_stat_4_label') ?: 'Satisfacción'],
+  ];
 }
 
 /**

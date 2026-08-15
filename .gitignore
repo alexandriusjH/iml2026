@@ -1,6 +1,5 @@
 # Composer
 /vendor/
-composer.lock
 
 # Drupal core actualizado via composer
 /web/core/

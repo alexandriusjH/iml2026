@@ -60,16 +60,6 @@ function _soft_themeA_create_menu_links() {
     ]],
     ['title' => 'Noticias', 'url' => 'internal:/noticias', 'weight' => 4],
     ['title' => 'Contacto', 'url' => 'internal:/contacto', 'weight' => 5],
-    ['title' => 'Empresas Públicas', 'url' => 'internal:/empresas-publicas', 'weight' => 6, 'children' => [
-      ['title' => 'UMAPAL', 'url' => 'internal:/umapal', 'weight' => 0],
-      ['title' => 'EMAC', 'url' => 'internal:/emac', 'weight' => 1],
-      ['title' => 'CASMUL', 'url' => 'internal:/casmul', 'weight' => 2],
-      ['title' => 'Radio Municipal', 'url' => 'internal:/radio-municipal', 'weight' => 3],
-      ['title' => 'Canal Sur', 'url' => 'internal:/canal-sur', 'weight' => 4],
-      ['title' => 'Terminal', 'url' => 'internal:/terminal', 'weight' => 5],
-      ['title' => 'Mercados', 'url' => 'internal:/mercados', 'weight' => 6],
-      ['title' => 'Bomberos', 'url' => 'internal:/bomberos', 'weight' => 7],
-    ]],
     ['title' => 'Convocatorias', 'url' => 'internal:/convocatorias', 'weight' => 7],
   ];
 
@@ -120,7 +110,6 @@ function _soft_themea_place_main_navigation() {
         'provider' => 'system',
         'level' => 1,
         'depth' => 3,
-        'expand_all_items' => FALSE,
       ],
       'visibility' => [],
     ]);
