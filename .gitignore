@@ -1,0 +1,38 @@
+# Composer
+/vendor/
+composer.lock
+
+# Drupal core actualizado via composer
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/profiles/contrib/
+
+# Configuración local (credenciales)
+/web/sites/default/settings.local.php
+
+# Archivos generados
+/web/sites/default/files/
+/web/sites/default/private/
+*.sql
+*.sql.gz
+
+# Node modules
+node_modules/
+bower_components/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deprecado
+*.bak
+*.old
+*.orig
