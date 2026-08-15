@@ -1,0 +1,12 @@
+name: 'A DevSoft'
+type: theme
+description: 'Tema base para desarrollo interno'
+core_version_requirement: ^10.2
+base theme: false
+
+libraries:
+  - a-devsoft/global-styles
+
+regions:
+  content: 'Content'
+  sidebar: 'Sidebar'
