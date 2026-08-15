@@ -29,6 +29,7 @@ global-styles:
       css/fixes.css: {}
       css/paragraphs.css: {}
       css/owlcarousel.css: {}
+      css/blocks.css: {}
   dependencies:
     - soft_themeA/bootstrap
 

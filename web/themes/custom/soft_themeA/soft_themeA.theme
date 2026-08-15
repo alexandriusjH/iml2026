@@ -19,13 +19,12 @@ function soft_themeA_preprocess_page(&$variables) {
 
   /*
    * Redes sociales.
-   * Estas variables podrán pasar posteriormente
-   * a configuración del tema desde Drupal.
+   * Lee las URLs desde la configuración del tema.
    */
-  $variables['facebook_url'] = '';
-  $variables['instagram_url'] = '';
-  $variables['youtube_url'] = '';
-  $variables['twitter_url'] = '';
+  $variables['facebook_url'] = theme_get_setting('social_facebook_url') ?: '#';
+  $variables['instagram_url'] = theme_get_setting('social_instagram_url') ?: '#';
+  $variables['youtube_url'] = theme_get_setting('social_youtube_url') ?: '#';
+  $variables['twitter_url'] = theme_get_setting('social_twitter_url') ?: '#';
 }
 
 /**

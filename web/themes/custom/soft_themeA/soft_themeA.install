@@ -77,7 +77,7 @@ function _soft_themeA_create_menu_links() {
     $link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
       'menu_name' => 'main',
       'title' => $item['title'],
-      'link' => ['uri' => 'route:' . $item['url']],
+      'link' => ['uri' => $item['url']],
       'weight' => $item['weight'],
     ]);
     $link->save();
@@ -88,7 +88,7 @@ function _soft_themeA_create_menu_links() {
         $child_link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
           'menu_name' => 'main',
           'title' => $child['title'],
-          'link' => ['uri' => 'route:' . $child['url']],
+          'link' => ['uri' => $child['url']],
           'weight' => $child['weight'],
           'parent' => 'menu_link_content:' . $parent_id,
         ]);
