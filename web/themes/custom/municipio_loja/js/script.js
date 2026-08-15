@@ -1,11 +1,11 @@
 (function () {
   'use strict';
 
-  let currentSlide = 0;
-  const slides = document.querySelectorAll('.slide');
-  const dots = document.querySelectorAll('.dot');
+  var currentSlide = 0;
+  var slides = document.querySelectorAll('.slide');
+  var dots = document.querySelectorAll('.dot');
 
-  if (!slides.length) return;
+  if (!slides.length || !dots.length) return;
 
   function goSlide(n) {
     slides[currentSlide].classList.remove('active');

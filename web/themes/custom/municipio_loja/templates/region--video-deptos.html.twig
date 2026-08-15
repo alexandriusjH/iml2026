@@ -4,19 +4,15 @@
 #}
 <div>
   <div class="section-title">Multimedia</div>
-  <div class="video-placeholder" onclick="window.open('https://www.youtube.com/channel/UC-BvWC0CNN-7RTq0vw11pww','_blank')">
-    <div class="play-btn">▶</div>
+  <a href="https://www.youtube.com/channel/UC-BvWC0CNN-7RTq0vw11pww" target="_blank" rel="noopener noreferrer" class="video-placeholder">
+    <div class="play-btn" aria-hidden="true">&#9654;</div>
     <span>Ver canal del Municipio de Loja</span>
-  </div>
+  </a>
 </div>
 <div>
   <div class="section-title">Departamentos</div>
   <div class="deptos-grid">
-    {% if content %}
-      {% for item in content %}
-        {{ item }}
-      {% endfor %}
-    {% endif %}
+    {{ content }}
   </div>
-  <a href="#" class="more-link" style="margin-top:12px; display:inline-block; font-size:11px; padding:5px 14px;">Más departamentos</a>
+  <a href="#" class="more-link" style="margin-top:12px; display:inline-block; font-size:11px; padding:5px 14px;">Mas departamentos</a>
 </div>
