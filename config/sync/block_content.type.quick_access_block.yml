@@ -1,0 +1,8 @@
+uuid: 313ff491-62f5-4c54-af79-e8d2896dbe26
+langcode: en
+status: true
+dependencies: {  }
+id: quick_access_block
+label: 'Accesos rápidos'
+revision: true
+description: 'Bloque editable de accesos rápidos de la portada Korix Loja.'

@@ -1,0 +1,120 @@
+uuid: 073466ae-6d9f-4c0a-8acd-dec239d20e24
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.korix_authority.field_korix_authority_role
+    - field.field.node.korix_authority.field_korix_description
+    - field.field.node.korix_authority.field_korix_email
+    - field.field.node.korix_authority.field_korix_image
+    - field.field.node.korix_authority.field_korix_office_link
+    - field.field.node.korix_authority.field_korix_order
+    - field.field.node.korix_authority.field_korix_period
+    - field.field.node.korix_authority.field_korix_phone
+    - field.field.node.korix_authority.field_korix_position
+    - field.field.node.korix_authority.field_korix_profile_link
+    - field.field.node.korix_authority.field_korix_schedule
+    - node.type.korix_authority
+  module:
+    - link
+    - text
+    - user
+id: node.korix_authority.default
+targetEntityType: node
+bundle: korix_authority
+mode: default
+content:
+  field_korix_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_korix_email:
+    type: email_mailto
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_korix_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_korix_office_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_korix_order:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_korix_period:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_korix_phone:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_korix_position:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_profile_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_korix_schedule:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_korix_authority_role: true

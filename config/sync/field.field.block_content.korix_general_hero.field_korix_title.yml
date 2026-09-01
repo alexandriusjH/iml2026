@@ -1,0 +1,19 @@
+uuid: 64d19cf4-2664-4381-ba77-20e330fffa0d
+langcode: es
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_general_hero
+    - field.storage.block_content.field_korix_title
+id: block_content.korix_general_hero.field_korix_title
+field_name: field_korix_title
+entity_type: block_content
+bundle: korix_general_hero
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

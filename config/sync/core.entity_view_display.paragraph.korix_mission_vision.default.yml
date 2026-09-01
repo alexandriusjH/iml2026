@@ -1,0 +1,65 @@
+uuid: f1f5fd0f-7baa-4196-816b-9d7ee87f6333
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.korix_mission_vision.field_korix_intro
+    - field.field.paragraph.korix_mission_vision.field_korix_intro_title
+    - field.field.paragraph.korix_mission_vision.field_korix_mission_body
+    - field.field.paragraph.korix_mission_vision.field_korix_mission_title
+    - field.field.paragraph.korix_mission_vision.field_korix_vision_body
+    - field.field.paragraph.korix_mission_vision.field_korix_vision_title
+    - paragraphs.paragraphs_type.korix_mission_vision
+  module:
+    - text
+id: paragraph.korix_mission_vision.default
+targetEntityType: paragraph
+bundle: korix_mission_vision
+mode: default
+content:
+  field_korix_intro:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_intro_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_korix_mission_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_korix_mission_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_korix_vision_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_korix_vision_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden: {  }

@@ -1,0 +1,180 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Tarjeta de noticia para nodos Article.
+ *
+ * Drupal administra:
+ * - título
+ * - imagen
+ * - body
+ * - fecha
+ *
+ * Korix controla la presentación.
+ */
+#}
+
+
+{% set noticia_url =
+  path(
+    'entity.node.canonical',
+    {'node': node.id}
+  )
+%}
+
+{% set noticia_title =
+  node.label
+%}
+
+
+<article
+  {{ attributes.addClass(
+    'noticia-card'
+  ) }}
+>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+
+  {# ==========================================================
+     IMAGEN
+     ========================================================== #}
+
+  <a
+    href="{{ noticia_url }}"
+    class="noticia-card__media"
+    aria-label="{{ noticia_title }}"
+  >
+
+    {% if node.field_image is not empty %}
+
+      {% set image_uri =
+        node.field_image.entity.fileuri
+      %}
+
+      {% set image_url =
+        file_url(image_uri)
+      %}
+
+      <img
+        src="{{ image_url }}"
+        alt="{{ node.field_image.alt|default(noticia_title) }}"
+        class="noticia-card__image"
+        loading="lazy"
+      >
+
+    {% else %}
+
+      <div
+        class="
+          noticia-card__image
+          noticia-card__image--placeholder
+        "
+        aria-hidden="true"
+      ></div>
+
+    {% endif %}
+
+  </a>
+
+
+  {# ==========================================================
+     CONTENIDO
+     ========================================================== #}
+
+  <div class="noticia-card__content">
+
+
+    {# FECHA #}
+
+    <div class="noticia-card__meta">
+
+      <time
+        datetime="{{ node.created.value|date('c') }}"
+      >
+        {{ node.created.value|date('d M Y') }}
+      </time>
+
+    </div>
+
+
+    {# TÍTULO #}
+
+    <h3 class="noticia-card__title">
+
+      <a href="{{ noticia_url }}">
+        {{ noticia_title }}
+      </a>
+
+    </h3>
+
+
+    {# RESUMEN #}
+
+    {% if node.body is not empty %}
+
+      {% set noticia_text =
+        node.body.summary
+          ? node.body.summary
+          : node.body.value
+      %}
+
+      {% set noticia_clean =
+        noticia_text|striptags|trim
+      %}
+
+      <p class="noticia-card__description">
+
+        {{ noticia_clean|slice(0, 150) }}
+
+        {% if noticia_clean|length > 150 %}
+          …
+        {% endif %}
+
+      </p>
+
+    {% endif %}
+
+
+    {# ENLACE #}
+
+    <a
+      href="{{ noticia_url }}"
+      class="noticia-card__link"
+    >
+
+      <span>
+        {{ 'Leer noticia'|t }}
+      </span>
+
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+
+        <line
+          x1="5"
+          y1="12"
+          x2="19"
+          y2="12"
+        />
+
+        <polyline
+          points="12 5 19 12 12 19"
+        />
+
+      </svg>
+
+    </a>
+
+  </div>
+
+</article>

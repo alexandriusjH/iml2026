@@ -1,0 +1,25 @@
+uuid: 21ae124f-c53f-4eff-8d74-6e058e7d02f4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_department_category
+    - taxonomy.vocabulary.departamentos
+    - taxonomy.vocabulary.department_categories
+id: taxonomy_term.departamentos.field_korix_department_category
+field_name: field_korix_department_category
+entity_type: taxonomy_term
+bundle: departamentos
+label: Categoría
+description: 'Seleccione la categoría a la que pertenece el departamento.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      department_categories: department_categories
+    auto_create: false
+field_type: entity_reference

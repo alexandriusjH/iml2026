@@ -1,0 +1,14 @@
+uuid: e435de2b-fa26-4738-9b8a-92d71f445e2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.vivem
+  module:
+    - user
+id: user_remove_role_action.vivem
+label: 'Remove the vivem role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: vivem

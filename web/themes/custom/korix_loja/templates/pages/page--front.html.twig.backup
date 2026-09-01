@@ -1,0 +1,660 @@
+{#
+/**
+ * @file
+ * Korix Loja - Front Page.
+ *
+ * Nueva portada institucional del Municipio de Loja.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+
+{# ============================================================
+   HEADER
+   ============================================================ #}
+
+{% include '@korix_loja/pages/page_header.twig' %}
+
+
+{# ============================================================
+   HERO
+   Región Drupal original: highlighted
+
+   El contenido del Hero se administra mediante
+   un bloque Drupal colocado en esta región.
+   ============================================================ #}
+
+{% if page.highlighted %}
+
+  <section
+    class="korix-highlighted"
+    aria-label="{{ 'Información destacada'|t }}"
+  >
+
+    {{ page.highlighted }}
+
+  </section>
+
+{% endif %}
+
+
+{# ============================================================
+   QUICK ACCESS CARDS
+   ============================================================ #}
+
+<section class="korix-quick-access" aria-label="{{ 'Accesos rápidos'|t }}">
+  <div class="korix-container">
+    <div class="quick-access-grid">
+
+      <a href="/transparencia" class="quick-access-card">
+        <div class="quick-access-card__icon quick-access-card__icon--blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="quick-access-card__text">
+          <h3 class="quick-access-card__title">Transparencia</h3>
+          <p class="quick-access-card__desc">Información clara y accesible</p>
+        </div>
+        <svg class="quick-access-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      <a href="/servicios" class="quick-access-card">
+        <div class="quick-access-card__icon quick-access-card__icon--green">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="quick-access-card__text">
+          <h3 class="quick-access-card__title">Servicios en línea</h3>
+          <p class="quick-access-card__desc">Trámites rápidos y seguros</p>
+        </div>
+        <svg class="quick-access-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      <a href="/participacion" class="quick-access-card">
+        <div class="quick-access-card__icon quick-access-card__icon--purple">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="quick-access-card__text">
+          <h3 class="quick-access-card__title">Participación ciudadana</h3>
+          <p class="quick-access-card__desc">Tu opinión construye Loja</p>
+        </div>
+        <svg class="quick-access-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+      <a href="/noticias" class="quick-access-card">
+        <div class="quick-access-card__icon quick-access-card__icon--orange">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9.5a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 12h10"/></svg>
+        </div>
+        <div class="quick-access-card__text">
+          <h3 class="quick-access-card__title">Noticias y eventos</h3>
+          <p class="quick-access-card__desc">Entérate de lo último</p>
+        </div>
+        <svg class="quick-access-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+{# ============================================================
+   SERVICIOS EN LÍNEA
+   ============================================================ #}
+
+<section class="korix-section korix-servicios" aria-label="{{ 'Servicios en línea'|t }}">
+  <div class="korix-container">
+
+    <div class="korix-section__header">
+      <h2 class="korix-section__title">
+        <span class="korix-section__title-bar"></span>
+        Servicios en línea
+      </h2>
+      <a href="/servicios" class="korix-section__link">
+        Ver todos los servicios
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <div class="servicios-grid" data-carousel="servicios">
+      <a href="/servicios/pago-impuestos" class="servicio-card">
+        <div class="servicio-card__icon servicio-card__icon--blue">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3 class="servicio-card__title">Pago de impuestos</h3>
+        <p class="servicio-card__desc">Realiza el pago de tus impuestos municipales en línea.</p>
+      </a>
+      <a href="/servicios/consulta-valores" class="servicio-card">
+        <div class="servicio-card__icon servicio-card__icon--teal">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3 class="servicio-card__title">Consulta de valores</h3>
+        <p class="servicio-card__desc">Consulta y verifica valores pendientes de pago.</p>
+      </a>
+      <a href="/servicios/tramites" class="servicio-card">
+        <div class="servicio-card__icon servicio-card__icon--indigo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="servicio-card__title">Trámites en línea</h3>
+        <p class="servicio-card__desc">Realiza tus trámites de forma rápida y segura.</p>
+      </a>
+      <a href="/servicios/permisos" class="servicio-card">
+        <div class="servicio-card__icon servicio-card__icon--purple">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+        </div>
+        <h3 class="servicio-card__title">Permisos y licencias</h3>
+        <p class="servicio-card__desc">Solicita y consulta permisos y licencias municipales.</p>
+      </a>
+      <a href="/servicios/turnos" class="servicio-card">
+        <div class="servicio-card__icon servicio-card__icon--dark">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 class="servicio-card__title">Turnos en línea</h3>
+        <p class="servicio-card__desc">Agenda tu turno para atención en oficinas.</p>
+      </a>
+    </div>
+
+    <div class="korix-carousel-dots" data-carousel-dots="servicios">
+      <span class="korix-dot is-active"></span>
+      <span class="korix-dot"></span>
+      <span class="korix-dot"></span>
+      <span class="korix-dot"></span>
+      <span class="korix-dot"></span>
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   GUÍA DE TRÁMITES
+   ============================================================ #}
+
+<section class="korix-section korix-tramites" aria-label="{{ 'Guía de trámites'|t }}">
+  <div class="korix-container">
+
+    <div class="korix-tramites__header">
+      <div class="korix-tramites__intro">
+        <h2 class="korix-section__title">
+          <span class="korix-section__title-bar"></span>
+          Guía de trámites más consultados
+        </h2>
+        <p class="korix-tramites__subtitle">Accede a la información y requisitos de los trámites más solicitados.</p>
+        <a href="/tramites" class="korix-btn korix-btn--outline">
+          Ver todos los trámites
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+      <div class="korix-tramites__grid">
+        <a href="/tramites/permiso-funcionamiento" class="tramite-card">
+          <div class="tramite-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="tramite-card__title">Permiso de funcionamiento</span>
+        </a>
+        <a href="/tramites/linea-fabrica" class="tramite-card">
+          <div class="tramite-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg>
+          </div>
+          <span class="tramite-card__title">Línea de fábrica</span>
+        </a>
+        <a href="/tramites/patente-municipal" class="tramite-card">
+          <div class="tramite-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <span class="tramite-card__title">Patente municipal</span>
+        </a>
+        <a href="/tramites/permiso-construccion" class="tramite-card">
+          <div class="tramite-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="16" rx="2"/><path d="M1 10h22"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </div>
+          <span class="tramite-card__title">Permiso de construcción</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   NOTICIAS Y EVENTOS
+   ============================================================ #}
+
+<section class="korix-section korix-noticias" aria-label="{{ 'Noticias y eventos'|t }}">
+  <div class="korix-container">
+
+    <div class="korix-section__header">
+      <h2 class="korix-section__title">
+        <span class="korix-section__title-bar"></span>
+        Noticias y eventos
+      </h2>
+      <a href="/noticias" class="korix-section__link">
+        Ver todas las noticias
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <div class="noticias-layout">
+
+      {# Noticia destacada #}
+      <article class="noticia-featured">
+        <div class="noticia-featured__img" style="background-image: url('https://images.unsplash.com/photo-1577495508326-19a1b3cf65b7?w=600&h=400&fit=crop');">
+          <span class="noticia-featured__badge">Destacada</span>
+        </div>
+        <div class="noticia-featured__body">
+          <span class="noticia-featured__date">17 de mayo de 2026</span>
+          <h3 class="noticia-featured__title">Municipio de Loja continúa con trabajos de mejoramiento vial</h3>
+          <p class="noticia-featured__excerpt">Se intervienen varias calles de la ciudad para mejorar la movilidad y seguridad de los ciudadanos.</p>
+          <a href="#" class="noticia-featured__link">
+            Leer más
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </article>
+
+      {# Lista de noticias #}
+      <div class="noticias-list">
+        <article class="noticia-item">
+          <div class="noticia-item__img" style="background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=120&h=80&fit=crop');"></div>
+          <div class="noticia-item__body">
+            <span class="noticia-item__date">16 de mayo de 2026</span>
+            <h4 class="noticia-item__title">Inician talleres de emprendimiento para jóvenes lojanos</h4>
+          </div>
+        </article>
+        <article class="noticia-item">
+          <div class="noticia-item__img" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=120&h=80&fit=crop');"></div>
+          <div class="noticia-item__body">
+            <span class="noticia-item__date">15 de mayo de 2026</span>
+            <h4 class="noticia-item__title">Campaña de reforestación "Loja verde"</h4>
+          </div>
+        </article>
+        <article class="noticia-item">
+          <div class="noticia-item__img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=120&h=80&fit=crop');"></div>
+          <div class="noticia-item__body">
+            <span class="noticia-item__date">14 de mayo de 2026</span>
+            <h4 class="noticia-item__title">Se aprobó el presupuesto participativo 2026</h4>
+          </div>
+        </article>
+      </div>
+
+      {# CTA Suscribirme #}
+      <aside class="noticias-cta">
+        <h3 class="noticias-cta__title">Entérate de todo lo que sucede en Loja</h3>
+        <p class="noticias-cta__desc">Eventos, obras, campañas y noticias al día.</p>
+        <a href="/suscripcion" class="korix-btn korix-btn--primary">
+          Suscribirme
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </aside>
+
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   DEPARTAMENTOS
+   ============================================================ #}
+
+<section class="korix-section korix-departamentos" aria-label="{{ 'Departamentos'|t }}">
+  <div class="korix-container">
+
+    <div class="korix-section__header">
+      <h2 class="korix-section__title">
+        <span class="korix-section__title-bar"></span>
+        Nuestros departamentos
+      </h2>
+      <div class="korix-search">
+        <input
+          type="search"
+          class="korix-search__input"
+          placeholder="Buscar departamento..."
+          aria-label="Buscar departamento"
+        >
+        <svg class="korix-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+    </div>
+
+    <div class="departamentos-grid">
+      <a href="/departamentos/alcaldia" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="depto-card__name">Alcaldía</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/administracion" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <span class="depto-card__name">Administración Financiera</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/avaluos" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <span class="depto-card__name">Avalúos y Catastros</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/obras" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/></svg>
+        </div>
+        <span class="depto-card__name">Obras Públicas</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/ambiente" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <span class="depto-card__name">Ambiente</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/desarrollo" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span class="depto-card__name">Desarrollo Social</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/cultura" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <span class="depto-card__name">Cultura, Turismo y Deportes</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/movilidad" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <span class="depto-card__name">Movilidad, Tránsito y Transporte</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/planificacion" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <span class="depto-card__name">Planificación</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a href="/departamentos/tecnologia" class="depto-card">
+        <div class="depto-card__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <span class="depto-card__name">Tecnologías de la Información</span>
+        <svg class="depto-card__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+
+    <div class="korix-section__footer">
+      <a href="/departamentos" class="korix-section__link">
+        Ver todos los departamentos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   CONOCE LOJA / MULTIMEDIA
+   ============================================================ #}
+
+<section class="korix-section korix-multimedia" aria-label="{{ 'Conoce Loja'|t }}">
+  <div class="korix-container">
+
+    <h2 class="korix-section__title">
+      <span class="korix-section__title-bar"></span>
+      Conoce Loja
+    </h2>
+
+    <div class="multimedia-grid">
+
+      <a href="#" class="media-card media-card--video">
+        <div class="media-card__play">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div class="media-card__overlay">
+          <span class="media-card__label">Loja, ciudad para vivir</span>
+          <span class="media-card__duration">02:45</span>
+        </div>
+      </a>
+
+      <a href="/galeria" class="media-card media-card--gallery">
+        <div class="media-card__bg" style="background-image: url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=400&h=300&fit=crop');"></div>
+        <div class="media-card__overlay">
+          <h3 class="media-card__title">Galería de fotos</h3>
+          <p class="media-card__desc">Explora nuestra ciudad en imágenes.</p>
+          <svg class="media-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </a>
+
+      <a href="/eventos" class="media-card media-card--events">
+        <div class="media-card__bg" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=300&fit=crop');"></div>
+        <div class="media-card__overlay">
+          <h3 class="media-card__title">Eventos</h3>
+          <p class="media-card__desc">Conoce los próximos eventos en Loja.</p>
+          <svg class="media-card__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   EMPRESAS MUNICIPALES
+   ============================================================ #}
+
+<section class="korix-section korix-empresas" aria-label="{{ 'Empresas municipales'|t }}">
+  <div class="korix-container">
+
+    <h2 class="korix-section__title">
+      <span class="korix-section__title-bar"></span>
+      Empresas municipales
+    </h2>
+
+    <div class="empresas-carousel" data-carousel="empresas">
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">EMAC<br><small>EP - LOJA</small></span>
+      </div>
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">VIVEM<br><small>EP</small></span>
+      </div>
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">Registro de<br>la Propiedad</span>
+      </div>
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">UTPL</span>
+      </div>
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">Loja<br>Turismo</span>
+      </div>
+      <div class="empresa-logo">
+        <span class="empresa-logo__text">CATS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+{# ============================================================
+   MAIN CONTENT (Drupal regions)
+   ============================================================ #}
+
+<main
+  id="main-content"
+  class="site-main"
+  role="main"
+>
+  {% if page.content %}
+    <div class="content-region korix-container">
+      {{ page.content }}
+    </div>
+  {% endif %}
+</main>
+
+
+{# ============================================================
+   FOOTER
+   ============================================================ #}
+
+<footer
+  id="site-footer"
+  class="site-footer korix-footer"
+  role="contentinfo"
+>
+
+  <div class="korix-footer__main">
+    <div class="korix-container">
+
+      <div class="korix-footer__grid">
+
+        {# Logo + Info #}
+        <div class="korix-footer__brand">
+          <div class="korix-footer__logo-row">
+            <div class="korix-footer__shield">
+              <img
+                src="{{ site_logo }}"
+                alt="{{ 'Escudo de Loja'|t }}"
+                width="44"
+                height="44"
+              >
+            </div>
+            <span class="korix-footer__name">Municipio de Loja</span>
+          </div>
+          <p class="korix-footer__desc">Trabajamos cada día por una ciudad moderna, transparente y cercana a su gente.</p>
+          <div class="korix-footer__social">
+            {% if facebook_url %}
+              <a href="{{ facebook_url }}" class="korix-footer__social-link korix-footer__social-link--fb" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            {% endif %}
+            {% if instagram_url %}
+              <a href="{{ instagram_url }}" class="korix-footer__social-link korix-footer__social-link--ig" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </a>
+            {% endif %}
+            {% if youtube_url %}
+              <a href="{{ youtube_url }}" class="korix-footer__social-link korix-footer__social-link--yt" aria-label="YouTube" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"/></svg>
+              </a>
+            {% endif %}
+            {% if twitter_url %}
+              <a href="{{ twitter_url }}" class="korix-footer__social-link korix-footer__social-link--tw" aria-label="X / Twitter" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            {% endif %}
+            <a href="#" class="korix-footer__social-link korix-footer__social-link--tt" aria-label="TikTok" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.51a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 10.86 4.46V13a8.28 8.28 0 0 0 5.58 2.15v-3.44a4.85 4.85 0 0 1-3.58-1.42V6.69h3.58z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        {# Columna Municipio #}
+        <div class="korix-footer__col">
+          <h3 class="korix-footer__heading">Municipio</h3>
+          <ul class="korix-footer__links">
+            <li><a href="/municipio/mision">Misión y Visión</a></li>
+            <li><a href="/municipio/alcaldia">Alcaldía</a></li>
+            <li><a href="/municipio/concejo">Concejo Cantonal</a></li>
+            <li><a href="/municipio/dependencias">Dependencias</a></li>
+            <li><a href="/municipio/ordenanzas">Ordenanzas</a></li>
+          </ul>
+        </div>
+
+        {# Columna Servicios #}
+        <div class="korix-footer__col">
+          <h3 class="korix-footer__heading">Servicios</h3>
+          <ul class="korix-footer__links">
+            <li><a href="/servicios">Servicios en línea</a></li>
+            <li><a href="/tramites">Guía de trámites</a></li>
+            <li><a href="/servicios/pago">Pagos en línea</a></li>
+            <li><a href="/servicios/permisos">Permisos y licencias</a></li>
+            <li><a href="/servicios/turnos">Turnos en línea</a></li>
+          </ul>
+        </div>
+
+        {# Columna Transparencia #}
+        <div class="korix-footer__col">
+          <h3 class="korix-footer__heading">Transparencia</h3>
+          <ul class="korix-footer__links">
+            <li><a href="/transparencia/informacion">Información financiera</a></li>
+            <li><a href="/transparencia/rendicion">Rendición de cuentas</a></li>
+            <li><a href="/transparencia/compras">Compras públicas</a></li>
+            <li><a href="/transparencia/planes">Planes y programas</a></li>
+            <li><a href="/transparencia/datos">Datos abiertos</a></li>
+          </ul>
+        </div>
+
+        {# Columna Contacto #}
+        <div class="korix-footer__col korix-footer__col--contact">
+          <h3 class="korix-footer__heading">Contacto</h3>
+          <ul class="korix-footer__contact-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Bolívar entre José Antonio y Eloy Gumucio, Bernardo Valdivieso. Loja - Ecuador</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>07 258 04 50</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>info@loja.gob.ec</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Lunes a Viernes: 08h00 - 17h00</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  {# Footer bottom #}
+  <div class="korix-footer__bottom">
+    <div class="korix-container">
+      <div class="korix-footer__bottom-inner">
+        <span class="korix-footer__copyright">
+          &copy; {{ current_year }} Municipio de Loja. Todos los derechos reservados.
+        </span>
+        <div class="korix-footer__legal">
+          <a href="/politica-privacidad">Política de privacidad</a>
+          <a href="/terminos">Términos y condiciones</a>
+          <a href="/mapa-sitio">Mapa del sitio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+
+{# Scroll to top #}
+<button
+  type="button"
+  class="korix-scroll-top"
+  aria-label="{{ 'Volver arriba'|t }}"
+  data-scroll-top
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>

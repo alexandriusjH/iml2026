@@ -1,0 +1,21 @@
+uuid: a8df3f4a-9fd7-4b87-a86e-6b0acf972adf
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hilite_strong
+    - paragraphs.paragraphs_type.blog_latest
+_core:
+  default_config_hash: LYP5PmUY9Knr5TLIRtT1tYJXB7boF0ORppOaDQgr4cg
+id: paragraph.blog_latest.field_hilite_strong
+field_name: field_hilite_strong
+entity_type: paragraph
+bundle: blog_latest
+label: 'Hilite strong'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

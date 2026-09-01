@@ -1,0 +1,16 @@
+{#
+Región: Content
+Contenido general editable desde Drupal.
+Puede contener bloques, vistas, páginas o contenido personalizado.
+#}
+
+{% if page.content %}
+
+<div class="block block--content">
+    <div class="content-section">
+        <div class="container">
+        {{ page.content }}
+        </div>
+    </div>
+</div>
+{% endif %}

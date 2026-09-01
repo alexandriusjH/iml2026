@@ -1,0 +1,19 @@
+uuid: 633e1dea-2f4a-43af-9448-0798ec6e26f5
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_korix_value_description
+field_name: field_korix_value_description
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

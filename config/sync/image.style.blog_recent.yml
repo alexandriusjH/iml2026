@@ -1,0 +1,17 @@
+uuid: 7c576e19-2984-4b85-8b05-b0d48f986b62
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: f-oIDrBKcz4pwjvGCUJ3myvdKyJfpiSlq6gITm-39Fs
+name: blog_recent
+label: 'Blog recent (160x120)'
+effects:
+  374c88cb-f33c-4599-8d07-7c7f136f2d83:
+    uuid: 374c88cb-f33c-4599-8d07-7c7f136f2d83
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 160
+      height: 120
+      anchor: center-center

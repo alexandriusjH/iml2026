@@ -1,0 +1,9 @@
+uuid: 970ea57c-7e22-4e3c-8203-72e2df5f3f2c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Categorías de departamentos'
+vid: department_categories
+description: 'Categorías para agrupar los departamentos municipales en el directorio.'
+weight: 0
+new_revision: false

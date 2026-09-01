@@ -1,0 +1,19 @@
+uuid: 4dd5c9a2-644b-45f0-894a-39595c46bd8a
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_schedule
+id: block_content.footer.field_schedule
+field_name: field_schedule
+entity_type: block_content
+bundle: footer
+label: Horario
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

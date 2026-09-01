@@ -1,0 +1,45 @@
+{% set images = content.field_images|render %}
+{% set title = content.field_title|render %}
+{% set subtitle = content.field_sub_title|render %}
+{% set hilite_strong = content.field_hilite_strong|render %}
+{% set hilite_black = content.field_hilite_black|render %}
+{% set body = content.field_content|render %}
+{% set link = content.field_link|render %}
+
+<div class="para-about-welcome">
+  <div class="row align-items-center">
+
+    <div class="col-md-6">
+      {% if images %}
+        <div class="welcome-images">{{ images }}</div>
+      {% endif %}
+    </div>
+
+    <div class="col-md-6">
+      {% if title %}
+        <h2>{{ title }}</h2>
+      {% endif %}
+
+      {% if subtitle %}
+        <p class="welcome-subtitle">{{ subtitle }}</p>
+      {% endif %}
+
+      {% if hilite_strong %}
+        <p class="welcome-hilite-strong">{{ hilite_strong }}</p>
+      {% endif %}
+
+      {% if hilite_black %}
+        <p class="welcome-hilite-black">{{ hilite_black }}</p>
+      {% endif %}
+
+      {% if body %}
+        <div class="welcome-text">{{ body }}</div>
+      {% endif %}
+
+      {% if link %}
+        <div class="welcome-link">{{ link }}</div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>

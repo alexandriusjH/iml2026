@@ -1,0 +1,120 @@
+uuid: 2fc06cea-87cf-4f4d-b951-8057f05144b5
+langcode: en
+status: closed
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_15614
+title: 'Mercado Centro Comercial - Bloque 1 / Plata Baja'
+description: null
+categories: {  }
+elements: |-
+  datos_personales:
+    '#type': processed_text
+    '#format': full_html
+    '#text': '<h2>Datos Personales</h2>'
+  nombresapellidos:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos'
+    '#description': 'Nombres y Apellidos del aspirante'
+    '#required': true
+  cedula:
+    '#type': textfield
+    '#title': Cédula/RUC
+    '#description': 'Cedula o Ruc del aspirante'
+    '#required': true
+  correo:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  telefono:
+    '#type': textfield
+    '#title': Telefono
+  detalles_de_puesto:
+    '#type': processed_text
+    '#format': full_html
+    '#text': '<h2>Detalles del Puesto</h2>'
+  giropuesto:
+    '#type': select
+    '#options':
+      61: 'ABARROTES (61)'
+      57: 'MAIZ MOLIDO (57)'
+      26: 'PROVIDENCIA (26)'
+      32: 'PROVIDENCIA (32)'
+      40: 'PROVIDENCIA (40)'
+      17: 'VERDURAS (17)'
+      29: 'VERDURAS (29)'
+    '#title': 'Giro de Venta/Nro Puesto'
+    '#description': 'Elija el número de puesto'
+    '#required': true
+  codigo:
+    '#type': hidden
+    '#title': Código
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<h2>La inscripci&oacute;n se ha realizado con &eacute;xito</h2>\r\n<ul>\r\n\t<li><strong>Giro de venta:</strong> [submission:values:giropuesto]</li>\r\n\t<li><strong>C&oacute;digo:</strong> <a title=\"Inserte este comodín en su formulario\">[node:nid]-[submission:serial]</a></li>\r\n</ul>\r\n<p>!Gracias por inscribirse para el sorteo!</p>\r\n<p><strong>Nota:</strong> Recuerde que se la primera inscripci&oacute;n ser&aacute; el &uacute;nico registro a tomarse en consideraci&oacute;n para el sorteo de puestos de mercado.</p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: 'iramirez@loja.gob.ec,jmorillo@loja.gob.ec'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements:
+        datos_personales: datos_personales
+        detalles_de_puesto: detalles_de_puesto
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

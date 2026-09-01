@@ -1,0 +1,21 @@
+uuid: 4dbe5459-a16b-4e71-a0e2-7218e10b13b3
+langcode: es
+status: true
+dependencies:
+  module:
+    - google_map_field
+    - paragraphs
+_core:
+  default_config_hash: slpe9kC-VmysuquQuhbh1P2skrLcK_HhXi4YGY-K0Bg
+id: paragraph.field_map
+field_name: field_map
+entity_type: paragraph
+type: google_map_field
+settings: {  }
+module: google_map_field
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

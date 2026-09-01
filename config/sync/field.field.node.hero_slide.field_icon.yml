@@ -1,0 +1,19 @@
+uuid: 2fba3cc8-906c-41c1-939c-1377c1727c18
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_icon
+    - node.type.hero_slide
+id: node.hero_slide.field_icon
+field_name: field_icon
+entity_type: node
+bundle: hero_slide
+label: 'Tag / Icono'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

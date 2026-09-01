@@ -1,0 +1,51 @@
+{{ attach_library('korix_loja/quick-access-carousel') }}
+
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Bloque Accesos rápidos.
+ *
+ * Placement:
+ *   korix_loja_quick_access
+ *
+ * Región Drupal:
+ *   content
+ *
+ * Drupal administra los elementos.
+ * Korix controla únicamente su presentación.
+ */
+#}
+
+<div{{ attributes.addClass('korix-quick-access-block') }}>
+
+  {#
+    Mantiene los enlaces contextuales de Drupal
+    y el lápiz de edición.
+  #}
+
+  {{ title_prefix }}
+
+  {% if label %}
+    <h2{{ title_attributes.addClass('visually-hidden') }}>
+      {{ label }}
+    </h2>
+  {% endif %}
+
+  {{ title_suffix }}
+
+
+  <section
+    class="korix-quick-access"
+    aria-label="{{ 'Accesos rápidos'|t }}"
+  >
+
+    <div class="quick-access-grid">
+
+      {{ content.field_quick_access_items }}
+
+    </div>
+
+  </section>
+
+</div>

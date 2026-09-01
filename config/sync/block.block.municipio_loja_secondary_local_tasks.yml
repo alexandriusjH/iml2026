@@ -1,0 +1,22 @@
+uuid: 66ae3bbc-1ceb-438d-98ee-7e0b3d8edb90
+langcode: en
+status: true
+dependencies:
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: g0KrmO6Vo3voIFOpz-z7ECuRyHh1CPEOWoKVByrZi74
+id: municipio_loja_secondary_local_tasks
+theme: municipio_loja
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

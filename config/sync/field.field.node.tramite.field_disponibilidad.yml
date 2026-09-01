@@ -1,0 +1,21 @@
+uuid: c23cf535-f940-45b0-8b85-9c05d89b0dc2
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_disponibilidad
+    - node.type.tramite
+  module:
+    - options
+id: node.tramite.field_disponibilidad
+field_name: field_disponibilidad
+entity_type: node
+bundle: tramite
+label: Disponibilidad
+description: 'Estado actual de atención de este trámite.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

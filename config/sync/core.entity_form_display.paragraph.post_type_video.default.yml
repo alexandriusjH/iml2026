@@ -1,0 +1,26 @@
+uuid: 9c8c8151-e21e-45ec-ae2c-259785a91ba2
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.post_type_video.field_video
+    - paragraphs.paragraphs_type.post_type_video
+  module:
+    - media_library
+_core:
+  default_config_hash: a2SRCsNMh7rYXDHJDfarz1hbVkfqATdUk6324qVQSz4
+id: paragraph.post_type_video.default
+targetEntityType: paragraph
+bundle: post_type_video
+mode: default
+content:
+  field_video:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

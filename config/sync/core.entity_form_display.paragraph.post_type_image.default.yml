@@ -1,0 +1,26 @@
+uuid: 02a31486-41cf-4716-9a9f-5cacf0e10ff2
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.post_type_image.field_images
+    - paragraphs.paragraphs_type.post_type_image
+  module:
+    - media_library
+_core:
+  default_config_hash: gKwDFgrJhbWRbam60Fw6HIychKKUysV4GMgTwipS540
+id: paragraph.post_type_image.default
+targetEntityType: paragraph
+bundle: post_type_image
+mode: default
+content:
+  field_images:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

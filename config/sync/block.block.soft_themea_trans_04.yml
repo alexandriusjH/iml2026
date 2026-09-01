@@ -1,0 +1,25 @@
+uuid: 855e9ca9-3c92-409f-b75d-bff7f52fa105
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:9acd4559-18d6-474d-a9c3-67fe4e997274'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_trans_04
+theme: soft_themeA
+region: seccion_three
+weight: 3
+provider: null
+plugin: 'block_content:9acd4559-18d6-474d-a9c3-67fe4e997274'
+settings:
+  id: 'block_content:9acd4559-18d6-474d-a9c3-67fe4e997274'
+  label: 'Transparencia: Solicitar Información'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,14 @@
+uuid: 4b5402bd-aa06-452a-b909-3674fc669262
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.ciudadano
+  module:
+    - user
+id: user_remove_role_action.ciudadano
+label: 'Remove the ciudadano role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: ciudadano

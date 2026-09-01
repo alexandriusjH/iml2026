@@ -1,0 +1,19 @@
+uuid: 2ee9c7ef-6ae4-443a-9cad-87854ca0c93e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_title
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_title
+field_name: field_korix_title
+entity_type: paragraph
+bundle: korix_authorities_page
+label: 'Título de sección'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

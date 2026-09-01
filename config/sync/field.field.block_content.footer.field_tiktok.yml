@@ -1,0 +1,23 @@
+uuid: cb109def-fbd3-47b1-983c-ea41351b54b4
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_tiktok
+  module:
+    - link
+id: block_content.footer.field_tiktok
+field_name: field_tiktok
+entity_type: block_content
+bundle: footer
+label: TikTok
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

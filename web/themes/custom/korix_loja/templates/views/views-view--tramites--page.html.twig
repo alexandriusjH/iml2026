@@ -1,0 +1,227 @@
+{#
+  @file
+  Página de la guía de trámites (/tramites).
+
+  El estado de los filtros se lee de view.exposed_data (los identificadores
+  que Views aplicó de verdad en la consulta), nunca de app.request.
+  El buscador del hero envía su valor bajo el identificador real del filtro
+  expuesto (`tramite_search`) y conserva el resto de filtros activos como
+  campos ocultos.
+#}
+{{ attach_library('korix_loja/tramites-page') }}
+
+{% macro filtrar(params) %}
+  {%- set partes = [] -%}
+  {%- for clave, valor in params -%}
+    {%- if valor is not null and valor != '' -%}
+      {%- set partes = partes|merge([clave ~ '=' ~ valor|trim|url_encode]) -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- partes|length ? ('?' ~ partes|join('&')) : '' -}}
+{% endmacro %}
+
+{% set filtros = view.exposed_data ?? {} %}
+
+{% set categoria_actual = filtros.categoria|default('') %}
+{% set search_value = filtros.tramite_search|default('') %}
+{% set modalidad_value = filtros.modalidad|default('') == 'All' ? '' : filtros.modalidad|default('') %}
+{% set costo_value = filtros.costo|default('') == 'All' ? '' : filtros.costo|default('') %}
+{% set departamento_value = filtros.departamento|default('') == 'All' ? '' : filtros.departamento|default('') %}
+
+{% set base_params = {
+  'tramite_search': search_value,
+  'modalidad': modalidad_value,
+  'costo': costo_value,
+  'departamento': departamento_value,
+} %}
+
+{% set categorias = [
+  { 'tid': 211, 'icono': 'bi-person', 'label': 'Personas' },
+  { 'tid': 212, 'icono': 'bi-shop', 'label': 'Negocios' },
+  { 'tid': 213, 'icono': 'bi-building', 'label': 'Construcción' },
+  { 'tid': 214, 'icono': 'bi-car-front', 'label': 'Vehículos' },
+  { 'tid': 215, 'icono': 'bi-house', 'label': 'Propiedades' },
+] %}
+
+<section class="korix-tramites-page">
+
+  <section class="tramites-hero">
+    <div class="tramites-container korix-container">
+
+      <nav class="tramites-breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a>
+        <span>/</span>
+        <a href="/servicios">Servicios</a>
+        <span>/</span>
+        <strong>Guía de trámites</strong>
+      </nav>
+
+      <div class="tramites-hero-copy">
+        <h1>Guía de trámites</h1>
+        <p>Encuentra, conoce y realiza tus trámites de forma fácil y segura.</p>
+      </div>
+
+      <form class="tramites-hero-search" action="/tramites" method="get" role="search">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          name="tramite_search"
+          value="{{ search_value }}"
+          placeholder="¿Qué trámite necesitas realizar?"
+          aria-label="Buscar trámite"
+        >
+
+        <input type="hidden" name="categoria" value="{{ categoria_actual }}">
+        <input type="hidden" name="modalidad" value="{{ modalidad_value }}">
+        <input type="hidden" name="costo" value="{{ costo_value }}">
+        <input type="hidden" name="departamento" value="{{ departamento_value }}">
+
+        <button type="submit" aria-label="Buscar">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <div class="tramites-container korix-container tramites-content">
+
+    <nav class="tramites-category-bar" aria-label="Categorías de trámites">
+
+      <a href="/tramites{{ _self.filtrar(base_params) }}"
+         class="tramites-category-pill{% if not categoria_actual or categoria_actual == 'All' %} is-active{% endif %}">
+        <i class="bi bi-grid"></i>
+        Todos
+      </a>
+
+      {% for categoria in categorias %}
+        {% set parametros = base_params|merge({ 'categoria': categoria.tid }) %}
+        <a href="/tramites{{ _self.filtrar(parametros) }}"
+           class="tramites-category-pill{% if categoria_actual == categoria.tid %} is-active{% endif %}">
+          <i class="{{ categoria.icono }}"></i>
+          {{ categoria.label }}
+        </a>
+      {% endfor %}
+
+    </nav>
+
+    <div class="tramites-layout">
+
+      {% if exposed %}
+        <aside class="tramites-sidebar">
+
+          <div class="tramites-filter-card">
+
+            <div class="tramites-filter-heading">
+              <h2>Filtrar trámites</h2>
+              <a href="/tramites">Limpiar filtros</a>
+            </div>
+
+            {{ exposed }}
+
+          </div>
+
+          <div class="tramites-help-card">
+            <div class="tramites-help-icon">
+              <i class="bi bi-headset"></i>
+            </div>
+
+            <h3>¿No encuentras tu trámite?</h3>
+
+            <p>
+              Escríbenos o comunícate con nuestro centro de atención para ayudarte.
+            </p>
+
+            <a href="tel:072580450">
+              <i class="bi bi-telephone"></i>
+              07 258 04 50
+            </a>
+
+            <a href="mailto:info@loja.gob.ec">
+              <i class="bi bi-envelope"></i>
+              info@loja.gob.ec
+            </a>
+
+            <a href="/contacto" class="tramites-contact-button">
+              Contáctanos
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+
+        </aside>
+      {% endif %}
+
+      <main class="tramites-results">
+
+        <div class="tramites-results-toolbar">
+          <div>
+            <span class="tramites-results-label">Trámites disponibles</span>
+          </div>
+
+          <div class="tramites-view-switcher">
+            <button type="button"
+                    data-tramites-view="list"
+                    aria-label="Vista de lista"
+                    title="Vista de lista">
+              <i class="bi bi-list-ul"></i>
+            </button>
+
+            <button type="button"
+                    data-tramites-view="grid"
+                    aria-label="Vista de cuadrícula"
+                    title="Vista de cuadrícula">
+              <i class="bi bi-grid"></i>
+            </button>
+          </div>
+        </div>
+
+        {% if rows %}
+          <div class="tramites-results-content" data-tramites-results>
+            {{ rows }}
+          </div>
+        {% elseif empty %}
+          <div class="tramites-empty">
+            <i class="bi bi-search"></i>
+            <h2>No encontramos trámites</h2>
+            <p>Prueba con otros filtros o términos de búsqueda.</p>
+            <a href="/tramites">Restablecer filtros</a>
+          </div>
+        {% endif %}
+
+        {% if pager %}
+          <div class="tramites-pagination">
+            {{ pager }}
+          </div>
+        {% endif %}
+
+      </main>
+
+    </div>
+
+    <section class="tramites-bottom-help">
+      <div class="tramites-bottom-help-icon">
+        <i class="bi bi-headset"></i>
+      </div>
+
+      <div class="tramites-bottom-help-copy">
+        <h2>¿Necesitas ayuda para realizar tu trámite?</h2>
+        <p>Nuestro equipo de atención ciudadana está listo para orientarte.</p>
+      </div>
+
+      <div class="tramites-bottom-help-actions">
+        <a href="/contacto" class="secondary">
+          Chatear en línea
+          <i class="bi bi-chat-dots"></i>
+        </a>
+
+        <a href="tel:072580450" class="primary">
+          Llámanos
+          <i class="bi bi-telephone"></i>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+</section>

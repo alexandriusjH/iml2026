@@ -1,0 +1,21 @@
+uuid: 30f99cda-06c2-4f9b-88b1-ca2a7ecf7434
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.testimonial_item
+_core:
+  default_config_hash: NsFlcE5vpzjNPH2_49ibk719SRc9u03M5YXsvB900kY
+id: paragraph.testimonial_item.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: testimonial_item
+label: Nombre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

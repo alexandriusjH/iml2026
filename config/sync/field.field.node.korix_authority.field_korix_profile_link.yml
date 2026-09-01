@@ -1,0 +1,23 @@
+uuid: e1e3397f-0503-41ed-ad34-3630080ddf7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_profile_link
+    - node.type.korix_authority
+  module:
+    - link
+id: node.korix_authority.field_korix_profile_link
+field_name: field_korix_profile_link
+entity_type: node
+bundle: korix_authority
+label: 'Enlace al perfil'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

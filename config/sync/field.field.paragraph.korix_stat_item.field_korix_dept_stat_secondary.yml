@@ -1,0 +1,19 @@
+uuid: 93e594fa-0ff8-4183-9817-22af152fb875
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_dept_stat_secondary
+    - paragraphs.paragraphs_type.korix_stat_item
+id: paragraph.korix_stat_item.field_korix_dept_stat_secondary
+field_name: field_korix_dept_stat_secondary
+entity_type: paragraph
+bundle: korix_stat_item
+label: 'Texto secundario'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

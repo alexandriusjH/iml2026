@@ -1,0 +1,10 @@
+uuid: 2aa4737b-ca67-43ef-a2c3-7b3aac2d731c
+langcode: en
+status: true
+dependencies: {  }
+id: impuesto_pv
+label: ImpuestoPV
+traits: {  }
+locked: false
+orderItemType: impuestos_ot
+generateTitle: false

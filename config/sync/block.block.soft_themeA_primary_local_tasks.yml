@@ -1,0 +1,22 @@
+uuid: 663b672d-da77-43a5-8105-563a21ed9b10
+langcode: en
+status: true
+dependencies:
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: IsKUlBAi-gl90iZ3w0OI3XZvSYDrtxg4nF1aDhfLWIA
+id: soft_themeA_primary_local_tasks
+theme: soft_themeA
+region: content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

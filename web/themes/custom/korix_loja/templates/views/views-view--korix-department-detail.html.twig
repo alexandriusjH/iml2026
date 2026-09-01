@@ -1,0 +1,229 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Página de detalle de departamento.
+ *
+ * Contenido 100% administrable desde Drupal:
+ *  - término del vocabulario "departamentos";
+ *  - paragraph types korix_stat_item y korix_function_item;
+ *  - views de sección (proyectos, trámites, noticias, documentos).
+ *
+ * Template:
+ * views-view--korix-department-detail.html.twig
+ */
+#}
+
+{{ attach_library('korix_loja/department-detail') }}
+
+<main class="korix-dept" aria-labelledby="korix-dept-title">
+
+  {# ============================================================
+     HERO
+     ============================================================ #}
+
+  <section class="korix-dept-hero{% if not department_has_image %} korix-dept-hero--fallback{% endif %}">
+
+    <div class="korix-dept-hero__visual">
+      {% if department_has_image %}
+        {{ department_hero_image }}
+      {% else %}
+        <div
+          class="korix-dept-hero__placeholder"
+          role="img"
+          aria-label="{{ department_title }}"
+        ></div>
+      {% endif %}
+    </div>
+
+    <div class="korix-dept-hero__shade" aria-hidden="true"></div>
+
+    <div class="korix-dept-hero__content korix-container">
+
+      <nav class="korix-dept-hero__breadcrumb" aria-label="{{ 'Migas de pan'|t }}">
+        <a href="{{ url('<front>') }}">{{ 'Inicio'|t }}</a><span>/</span>
+        <a href="{{ path('view.departamentos.page') }}">{{ 'Departamentos'|t }}</a><span>/</span>
+        <span aria-current="page">{{ department_title }}</span>
+      </nav>
+
+      <h1 id="korix-dept-title" class="korix-dept-hero__title">
+        {{ department_title }}
+
+        {% if department_edit %}
+          {{ department_edit }}
+        {% endif %}
+      </h1>
+
+      {% if department_intro %}
+        <div class="korix-dept-hero__intro">
+          {{ department_intro }}
+        </div>
+      {% endif %}
+
+    </div>
+
+  </section>
+
+  {# ============================================================
+     CIFRAS DESTACADAS
+     ============================================================ #}
+
+  {% if department_stats_items %}
+    <section class="korix-dept-stats" aria-label="{{ 'Cifras del departamento'|t }}">
+      <div class="korix-container">
+        <div class="korix-dept-stats__grid">
+          {% for item in department_stats_items %}
+            {{ item }}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {# ============================================================
+     CUERPO: NAVEGACIÓN LATERAL + SECCIONES
+     ============================================================ #}
+
+  <div class="korix-dept__body korix-container">
+
+    {% if department_nav %}
+      <aside class="korix-dept__sidenav" aria-label="{{ 'Secciones de esta página'|t }}">
+        <nav>
+          <ul>
+            {% for item in department_nav %}
+              <li>
+                <a href="#{{ item.id }}">{{ item.label }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </aside>
+    {% endif %}
+
+    <div class="korix-dept__content">
+
+      {# ----------------------------------------------------------
+         INFORMACIÓN GENERAL
+         ---------------------------------------------------------- #}
+
+      <section id="informacion-general" class="korix-dept-section korix-dept-section--info">
+
+        {% if department_about %}
+          <h2 class="korix-dept-section__title">
+            {{ 'Información general'|t }}
+          </h2>
+          <div class="korix-dept-section__body">
+            {{ department_about }}
+          </div>
+        {% endif %}
+
+      </section>
+
+      {# ----------------------------------------------------------
+         FUNCIONES
+         ---------------------------------------------------------- #}
+
+      {% if department_functions_items %}
+        <section id="funciones" class="korix-dept-section">
+          <h2 class="korix-dept-section__title">
+            {{ 'Funciones'|t }}
+          </h2>
+          <div class="korix-dept-functions">
+            {% for item in department_functions_items %}
+              {{ item }}
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {# ----------------------------------------------------------
+         SECCIONES DINÁMICAS (views)
+         ---------------------------------------------------------- #}
+
+      {% for key, data in department_sections %}
+        {% if data.count > 0 %}
+          <section id="{{ key }}" class="korix-dept-section korix-dept-section--{{ key }}">
+            <h2 class="korix-dept-section__title">
+              {{ data.label }}
+            </h2>
+            {{ data.render }}
+          </section>
+        {% endif %}
+      {% endfor %}
+
+      {# ----------------------------------------------------------
+         CONTACTO DE LA DIRECCIÓN
+         Los datos provienen de los campos editables del término del
+         departamento (teléfono, extensión, correo, dirección,
+         horario, ubicación, foto, responsable y cargo).
+         ---------------------------------------------------------- #}
+
+      {% set korix_has_resp = department_responsible is defined and department_responsible and department_responsible.has %}
+      {% set korix_has_rows = department_contact_rows is defined and department_contact_rows is not empty %}
+
+      {% if korix_has_rows or korix_has_resp %}
+        <section id="contacto" class="korix-dept-section korix-dept-section--contact">
+
+          <h2 class="korix-dept-section__title">
+            {{ 'Contacto'|t }}
+          </h2>
+
+          <div class="korix-dept-contact{% if not (korix_has_rows and korix_has_resp) %} korix-dept-contact--single{% endif %}">
+
+            {% if korix_has_rows %}
+              <div class="korix-dept-contact__list">
+                {% for row in department_contact_rows %}
+                  <div class="korix-dept-contact__row">
+                    <i class="bi {{ row.icon }}" aria-hidden="true"></i>
+                    <div class="korix-dept-contact__text">
+                      <span class="korix-dept-contact__label">{{ row.label }}</span>
+                      {% if row.type == 'mail' %}
+                        <a class="korix-dept-contact__value" href="mailto:{{ row.value }}">
+                          {{ row.value }}
+                        </a>
+                      {% elseif row.type == 'link' %}
+                        <a class="korix-dept-contact__value" href="{{ row.value }}" target="_blank" rel="noopener">
+                          {{ 'Ver ubicación'|t }}
+                        </a>
+                      {% else %}
+                        <span class="korix-dept-contact__value">{{ row.value }}</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if korix_has_resp %}
+              <div class="korix-dept-responsible">
+                {% if department_responsible.photo %}
+                  <div class="korix-dept-responsible__photo">
+                    {{ department_responsible.photo }}
+                  </div>
+                {% endif %}
+                <div class="korix-dept-responsible__text">
+                  <span class="korix-dept-responsible__kicker">
+                    {{ 'Departamento a cargo'|t }}
+                  </span>
+                  <strong class="korix-dept-responsible__name">
+                    {{ department_responsible.name }}
+                  </strong>
+                  {% if department_responsible.role %}
+                    <span class="korix-dept-responsible__role">
+                      {{ department_responsible.role }}
+                    </span>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+
+          </div>
+
+        </section>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</main>

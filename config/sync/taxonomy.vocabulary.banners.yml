@@ -1,0 +1,9 @@
+uuid: f10a04d3-0db3-4156-9f42-f78705bc762a
+langcode: en
+status: true
+dependencies: {  }
+name: Banners
+vid: banners
+description: Banners
+weight: 0
+new_revision: false

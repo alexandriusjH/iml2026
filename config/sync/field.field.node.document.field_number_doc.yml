@@ -1,0 +1,19 @@
+uuid: ae494dee-7847-4c84-a060-32bddf7be810
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_number_doc
+    - node.type.document
+id: node.document.field_number_doc
+field_name: field_number_doc
+entity_type: node
+bundle: document
+label: 'Number Document'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,25 @@
+uuid: 269b8f2d-139b-417b-8993-fae66be129c7
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f9ac3cb0-9d8c-4709-9e22-ac521a274e58'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: soft_themea_sel_02
+theme: korix_loja
+region: seccion_one
+weight: 1
+provider: null
+plugin: 'block_content:f9ac3cb0-9d8c-4709-9e22-ac521a274e58'
+settings:
+  id: 'block_content:f9ac3cb0-9d8c-4709-9e22-ac521a274e58'
+  label: 'Servicio en línea: Pague sus Impuestos'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

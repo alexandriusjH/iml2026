@@ -1,0 +1,180 @@
+uuid: 4e1e939d-0d4b-4b65-b044-5f23ab884af4
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_10263
+title: 'Inscripción artes plásticas y visuales'
+description: null
+categories: {  }
+elements: |-
+  first_page:
+    '#type': webform_wizard_page
+    '#title': Start
+    informacion_del_artista:
+      '#type': processed_text
+      '#format': full_html
+      '#text': '<h2>Informaci&oacute;n del artista</h2>'
+    nombres_y_apellidos:
+      '#type': textfield
+      '#size': 150
+      '#title': 'Nombres y Apellidos'
+      '#description': 'Ingrese sus nombres y apellidos completos'
+      '#required': true
+    nacionalidad:
+      '#type': textfield
+      '#size': 50
+      '#title': Nacionalidad
+      '#required': true
+    cedula___dni:
+      '#type': textfield
+      '#size': 13
+      '#title': 'Cédula / DNI'
+      '#required': true
+    edad:
+      '#type': textfield
+      '#size': 2
+      '#title': Edad
+      '#required': true
+    telefono:
+      '#type': textfield
+      '#size': 13
+      '#title': Telefono
+    direccion_de_domicilio:
+      '#type': textfield
+      '#size': 60
+      '#title': 'Dirección de domicilio'
+    correo_electronico:
+      '#type': textfield
+      '#size': 60
+      '#title': 'Correo Electrónico'
+      '#required': true
+    sitio_web:
+      '#type': textfield
+      '#title': 'Sitio Web'
+      '#description': 'Ejm: www.loja.gob.ec'
+    ruc_o_rise:
+      '#type': textfield
+      '#size': 13
+      '#title': 'RUC o RISE'
+    curriculum:
+      '#type': textarea
+      '#title': Curriculum
+      '#description': 'Micro biografía'
+      '#required': true
+  informacion_de_la_obra:
+    '#type': webform_wizard_page
+    '#title': 'Información de la obra'
+    titulo:
+      '#type': textfield
+      '#size': 60
+      '#title': Titulo
+      '#description': 'Título de la obra'
+      '#required': true
+    ano:
+      '#type': textfield
+      '#size': 4
+      '#title': Año
+      '#required': true
+    autor_es:
+      '#type': textfield
+      '#title': Autor/es
+      '#description': 'Autor o autores de la obra'
+      '#required': true
+    dimensiones:
+      '#type': textfield
+      '#size': 10
+      '#title': Dimensiones
+    tecnica:
+      '#type': textfield
+      '#title': Técnica
+    numero_de_obras:
+      '#type': textfield
+      '#size': 2
+      '#title': 'Número de obras'
+    espacio_requerido:
+      '#type': textfield
+      '#size': 10
+      '#title': 'Espacio Requerido'
+      '#description': 'Espacio requerido para la presentación'
+    categoria:
+      '#type': select
+      '#options':
+        'Pintura ': ' Pintura'
+        'Escultura ': ' Escritura'
+        'Talla ': ' Talla'
+        'Fotografía ': ' Fotografia'
+        'Textil ': ' Textil'
+        'Cerámica ': ' Ceramica'
+        'Gráfica ': ' Grafica'
+      '#title': Categoria
+    fotos_de_obra:
+      '#type': textfield
+      '#title': 'Fotos de Obra'
+      '#description': 'URL de la obra. Ejm: www.facebook.com/alcaldiadeloja'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por su inscripci&oacute;n.</p>\r\n<p>&nbsp;</p>\r\n<h2>Municipio de Loja</h2>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: festivaloff@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

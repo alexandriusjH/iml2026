@@ -1,0 +1,50 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Función del departamento.
+ *
+ * Editable desde Drupal: título, descripción, icono y enlace opcional.
+ */
+#}
+
+{%
+  set korix_icons = {
+    chart: 'bi-bar-chart',
+    road: 'bi-signpost',
+    building: 'bi-buildings',
+    tree: 'bi-tree',
+    map: 'bi-geo-alt',
+    people: 'bi-people',
+    wallet: 'bi-wallet2',
+    document: 'bi-file-text',
+    target: 'bi-bullseye',
+    tools: 'bi-tools',
+    phone: 'bi-telephone',
+    alert: 'bi-exclamation-triangle',
+    water: 'bi-droplet',
+    bus: 'bi-bus-front'
+  }
+%}
+
+{% set korix_icon_class =
+  korix_dept_icon is defined and korix_icons[korix_dept_icon] is defined
+    ? korix_icons[korix_dept_icon]
+    : 'bi-stars'
+%}
+
+<article class="korix-func">
+  <i class="korix-func__icon bi {{ korix_icon_class }}" aria-hidden="true"></i>
+  {% if korix_func_title is defined and korix_func_title is not empty %}
+    <h3 class="korix-func__title">{{ korix_func_title }}</h3>
+  {% endif %}
+  {% if korix_func_desc is defined and korix_func_desc is not empty %}
+    <p class="korix-func__desc">{{ korix_func_desc }}</p>
+  {% endif %}
+  {% if korix_func_link_url %}
+    <a class="korix-func__link" href="{{ korix_func_link_url }}">
+      <span>{{ korix_func_link_text }}</span>
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+</article>

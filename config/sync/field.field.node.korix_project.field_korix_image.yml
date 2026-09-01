@@ -1,0 +1,21 @@
+uuid: 6d1f2da4-f24f-43e1-aefa-1b857aa800f8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_image
+    - node.type.korix_project
+id: node.korix_project.field_korix_image
+field_name: field_korix_image
+entity_type: node
+bundle: korix_project
+label: 'Imagen del proyecto'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings: {  }
+field_type: entity_reference

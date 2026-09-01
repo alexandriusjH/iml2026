@@ -1,0 +1,21 @@
+uuid: cda404f7-ab59-4e60-8ff6-29aa61e2460c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sub_title
+    - paragraphs.paragraphs_type.project_showcase
+_core:
+  default_config_hash: wjTMx23J2627YTyq8CIZxdJ44j7oinXNZAs_JaMSDMQ
+id: paragraph.project_showcase.field_sub_title
+field_name: field_sub_title
+entity_type: paragraph
+bundle: project_showcase
+label: 'Sub title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

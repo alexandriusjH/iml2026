@@ -1,0 +1,19 @@
+uuid: 839b5abb-9899-47ee-bd77-29e5830e584c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_email
+    - taxonomy.vocabulary.departamentos
+id: taxonomy_term.departamentos.field_korix_dept_email
+field_name: field_korix_dept_email
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Correo institucional'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

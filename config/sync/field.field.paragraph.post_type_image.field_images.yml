@@ -1,0 +1,30 @@
+uuid: d7694f94-ac22-4cf7-8e9d-284a5140c1eb
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_images
+    - media.type.image
+    - paragraphs.paragraphs_type.post_type_image
+_core:
+  default_config_hash: mUPIG9aFmf_tL0HNP6WGC-4isZhLZG3nMmj45dwlPZ4
+id: paragraph.post_type_image.field_images
+field_name: field_images
+entity_type: paragraph
+bundle: post_type_image
+label: Imágenes
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

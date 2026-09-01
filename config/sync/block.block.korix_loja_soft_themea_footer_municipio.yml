@@ -1,0 +1,25 @@
+uuid: c6f5a912-58a6-4d62-be28-23812a87abf1
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:ec63bac5-c0b0-4c73-9448-193137d39661'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_footer_municipio
+theme: korix_loja
+region: footer
+weight: 11
+provider: null
+plugin: 'block_content:ec63bac5-c0b0-4c73-9448-193137d39661'
+settings:
+  id: 'block_content:ec63bac5-c0b0-4c73-9448-193137d39661'
+  label: 'Footer: Municipio links'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,22 @@
+uuid: 61bc933a-617d-49af-af62-fd21e142d113
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: uydX8kEUSo188KFqp8pau3HLtTnFj6Z41CL9YlpkUFY
+id: loja25_breadcrumbs
+theme: loja25
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

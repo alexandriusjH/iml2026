@@ -1,0 +1,14 @@
+uuid: 4df2d95d-88ae-4b82-b364-ccf3ad7c0081
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.patronato
+  module:
+    - user
+id: user_remove_role_action.patronato
+label: 'Remove the patronato role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: patronato

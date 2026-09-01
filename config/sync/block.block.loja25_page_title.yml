@@ -1,0 +1,20 @@
+uuid: 50a1e11c-d737-451f-8b2a-6042de6649f7
+langcode: en
+status: true
+dependencies:
+  theme:
+    - loja25
+_core:
+  default_config_hash: Oriy5XJNzIU-GZdK-FjVjP3iB7o2EHeMtZi291NrrqE
+id: loja25_page_title
+theme: loja25
+region: content
+weight: -7
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

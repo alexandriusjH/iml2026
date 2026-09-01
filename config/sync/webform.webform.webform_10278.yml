@@ -1,0 +1,169 @@
+uuid: b89588cf-1052-4078-acc6-df764d387a0e
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_10278
+title: 'Inscripción danza o coreografía'
+description: null
+categories: {  }
+elements: |-
+  first_page:
+    '#type': webform_wizard_page
+    '#title': Start
+    informacion_del_artista_representante:
+      '#type': processed_text
+      '#format': full_html
+      '#text': '<h2>Informaci&oacute;n del artista representante</h2>'
+    nombre_de_la_compania_o_grupo:
+      '#type': textfield
+      '#title': 'Nombre de la compañia o grupo'
+      '#required': true
+    nombres_y_apellidos_de_representante:
+      '#type': textfield
+      '#title': 'Nombres y Apellidos de representante'
+      '#required': true
+    nacionalidad:
+      '#type': textfield
+      '#title': Nacionalidad
+      '#required': true
+    cedula___dni:
+      '#type': textfield
+      '#title': 'Cédula / DNI'
+      '#required': true
+    edad:
+      '#type': textfield
+      '#title': Edad
+      '#required': true
+    telefono:
+      '#type': textfield
+      '#title': Teléfono
+    direccion_de_domicilio:
+      '#type': textfield
+      '#title': 'Dirección de domicilio'
+    correo_electronico:
+      '#type': email
+      '#size': 20
+      '#title': 'Correo Electrónico'
+    sitio_web:
+      '#type': textfield
+      '#title': 'Sitio Web'
+    ruc_o_rise:
+      '#type': textfield
+      '#title': 'RUC o RISE'
+    trayectoria_del_grupo:
+      '#type': textarea
+      '#title': 'Trayectoria del grupo'
+  informacion_de_la_propuesta:
+    '#type': webform_wizard_page
+    '#title': 'Información de la propuesta'
+    montaje:
+      '#type': textfield
+      '#title': Montaje
+      '#required': true
+    disciplina:
+      '#type': textfield
+      '#title': Disciplina
+      '#required': true
+    duracion:
+      '#type': textfield
+      '#title': Duración
+      '#required': true
+    ciudad_pais:
+      '#type': textfield
+      '#title': Ciudad/Pais
+      '#required': true
+    autor:
+      '#type': textfield
+      '#title': Autor
+    director:
+      '#type': textfield
+      '#title': Director
+    numero_bailarines:
+      '#type': textfield
+      '#title': 'Número bailarines'
+    tipo_de_espacio_requerido:
+      '#type': radios
+      '#options':
+        'Abierto ': ' Abierto'
+        'Cerrado ': ' Cerrado'
+      '#title': 'Tipo de espacio requerido'
+    breve_resena_de_la_obra:
+      '#type': textarea
+      '#title': 'Breve reseña de la obra'
+    informacion_adicional:
+      '#type': textarea
+      '#title': 'Información adicional'
+    link_de_visualizacion:
+      '#type': textfield
+      '#title': 'Link de visualización'
+      '#description': 'Link o enlace para visualizar la presentación'
+    requerimientos_tecnicos:
+      '#type': textarea
+      '#title': 'Requerimientos Técnicos'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por su inscripci&oacute;n.</p>\r\n<p>&nbsp;</p>\r\n<h2>Municipio de Loja</h2>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: festivaloff@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Inscripción danza o coreografía'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

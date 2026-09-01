@@ -1,0 +1,21 @@
+uuid: 7581ea02-48c2-4b28-84b0-51725470ade6
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_typewrite
+    - paragraphs.paragraphs_type.slider_video
+_core:
+  default_config_hash: '-hY5WQRglAUbYnOhjKZ6P1xA-e4MuXSdwnBL1G4ebEw'
+id: paragraph.slider_video.field_typewrite
+field_name: field_typewrite
+entity_type: paragraph
+bundle: slider_video
+label: Typewrite
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

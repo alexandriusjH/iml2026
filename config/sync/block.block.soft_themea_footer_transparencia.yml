@@ -1,0 +1,25 @@
+uuid: 445da9b1-15c3-4027-8730-ebb9d9c1cd9d
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_footer_transparencia
+theme: soft_themeA
+region: footer
+weight: 13
+provider: null
+plugin: 'block_content:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+settings:
+  id: 'block_content:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+  label: 'Footer: Transparencia links'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

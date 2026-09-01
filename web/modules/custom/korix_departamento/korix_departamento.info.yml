@@ -1,0 +1,5 @@
+name: 'Korix Departamento'
+type: module
+description: 'Redirección de las URL antiguas de departamentos (category/departamentos/*) y alias automáticos para el vocabulario departamentos.'
+package: Korix
+core_version_requirement: ^10 || ^11

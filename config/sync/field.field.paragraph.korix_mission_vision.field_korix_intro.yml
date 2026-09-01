@@ -1,0 +1,22 @@
+uuid: e34b0634-f9e4-4912-8d4f-a51e954e6958
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_intro
+    - paragraphs.paragraphs_type.korix_mission_vision
+  module:
+    - text
+id: paragraph.korix_mission_vision.field_korix_intro
+field_name: field_korix_intro
+entity_type: paragraph
+bundle: korix_mission_vision
+label: Introducción
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

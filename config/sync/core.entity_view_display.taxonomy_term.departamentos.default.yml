@@ -1,0 +1,149 @@
+uuid: 19e4177e-30f2-4379-9775-7c9c779ccf5f
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.departamentos.field_korix_department_category
+    - field.field.taxonomy_term.departamentos.field_korix_department_extension
+    - field.field.taxonomy_term.departamentos.field_korix_department_icon
+    - field.field.taxonomy_term.departamentos.field_korix_department_link
+    - field.field.taxonomy_term.departamentos.field_korix_department_phone
+    - field.field.taxonomy_term.departamentos.field_korix_dept_about
+    - field.field.taxonomy_term.departamentos.field_korix_dept_address
+    - field.field.taxonomy_term.departamentos.field_korix_dept_description
+    - field.field.taxonomy_term.departamentos.field_korix_dept_email
+    - field.field.taxonomy_term.departamentos.field_korix_dept_functions
+    - field.field.taxonomy_term.departamentos.field_korix_dept_image
+    - field.field.taxonomy_term.departamentos.field_korix_dept_intro
+    - field.field.taxonomy_term.departamentos.field_korix_dept_map_link
+    - field.field.taxonomy_term.departamentos.field_korix_dept_photo
+    - field.field.taxonomy_term.departamentos.field_korix_dept_responsible
+    - field.field.taxonomy_term.departamentos.field_korix_dept_role
+    - field.field.taxonomy_term.departamentos.field_korix_dept_schedule
+    - field.field.taxonomy_term.departamentos.field_korix_dept_stats
+    - taxonomy.vocabulary.departamentos
+  module:
+    - entity_reference_revisions
+    - link
+    - text
+id: taxonomy_term.departamentos.default
+targetEntityType: taxonomy_term
+bundle: departamentos
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_korix_dept_about:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 28
+    region: content
+  field_korix_dept_address:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 31
+    region: content
+  field_korix_dept_email:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  field_korix_dept_functions:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: ''
+    third_party_settings: {  }
+    weight: 36
+    region: content
+  field_korix_dept_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 25
+    region: content
+  field_korix_dept_intro:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 27
+    region: content
+  field_korix_dept_map_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 29
+    region: content
+  field_korix_dept_photo:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: medium
+      link: false
+    third_party_settings: {  }
+    weight: 26
+    region: content
+  field_korix_dept_responsible:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 33
+    region: content
+  field_korix_dept_role:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 34
+    region: content
+  field_korix_dept_schedule:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 32
+    region: content
+  field_korix_dept_stats:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: ''
+    third_party_settings: {  }
+    weight: 35
+    region: content
+hidden:
+  field_korix_department_category: true
+  field_korix_department_extension: true
+  field_korix_department_icon: true
+  field_korix_department_link: true
+  field_korix_department_phone: true
+  field_korix_dept_description: true

@@ -1,0 +1,85 @@
+uuid: 5cd9df4c-6392-4527-95be-6bbbaaa62a20
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.about_welcome.field_content
+    - field.field.paragraph.about_welcome.field_hilite_black
+    - field.field.paragraph.about_welcome.field_hilite_strong
+    - field.field.paragraph.about_welcome.field_images
+    - field.field.paragraph.about_welcome.field_link
+    - field.field.paragraph.about_welcome.field_sub_title
+    - field.field.paragraph.about_welcome.field_title
+    - paragraphs.paragraphs_type.about_welcome
+  module:
+    - link
+    - media
+    - text
+_core:
+  default_config_hash: 3OnvbWHK5cODmZSUWZiP6r8cX_LH6fe0AFmgmh18hV0
+id: paragraph.about_welcome.default
+targetEntityType: paragraph
+bundle: about_welcome
+mode: default
+content:
+  field_content:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_hilite_black:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_hilite_strong:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_images:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_sub_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

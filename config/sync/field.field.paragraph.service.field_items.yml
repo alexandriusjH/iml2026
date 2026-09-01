@@ -1,0 +1,156 @@
+uuid: 01014742-8fad-41ad-ab89-74defc148b9e
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.service
+    - paragraphs.paragraphs_type.service_item
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: DC3XeGV0RFxTF2YfGW4UbBUHWVv6yvFiak17hazDHwQ
+id: paragraph.service.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: service
+label: Elementos
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      service_item: service_item
+    negate: 0
+    target_bundles_drag_drop:
+      about_company:
+        weight: 43
+        enabled: false
+      blog:
+        weight: 44
+        enabled: false
+      blog_latest:
+        weight: 45
+        enabled: false
+      contact_form:
+        weight: 46
+        enabled: false
+      contact_info:
+        weight: 47
+        enabled: false
+      counter:
+        weight: 48
+        enabled: false
+      counter_item:
+        weight: 49
+        enabled: false
+      creative_card:
+        weight: 50
+        enabled: false
+      creative_content:
+        weight: 51
+        enabled: false
+      creative_heading:
+        weight: 52
+        enabled: false
+      creative_partner:
+        weight: 53
+        enabled: false
+      creative_testimonial:
+        weight: 54
+        enabled: false
+      heading:
+        weight: 55
+        enabled: false
+      map:
+        weight: 56
+        enabled: false
+      partner:
+        weight: 57
+        enabled: false
+      partner_background:
+        weight: 58
+        enabled: false
+      partner_item:
+        weight: 59
+        enabled: false
+      partner_with_testimonial:
+        weight: 60
+        enabled: false
+      post_type_gallery:
+        weight: 61
+        enabled: false
+      post_type_image:
+        weight: 62
+        enabled: false
+      post_type_video:
+        weight: 63
+        enabled: false
+      project:
+        weight: 64
+        enabled: false
+      project_hover:
+        weight: 65
+        enabled: false
+      project_latest_card:
+        weight: 66
+        enabled: false
+      project_latest_slick:
+        weight: 67
+        enabled: false
+      section:
+        weight: 68
+        enabled: false
+      service:
+        weight: 69
+        enabled: false
+      service_item:
+        weight: 70
+        enabled: true
+      slider_background:
+        weight: 71
+        enabled: false
+      slider_bullet_dot:
+        weight: 72
+        enabled: false
+      slider_bullet_number:
+        weight: 73
+        enabled: false
+      slider_force:
+        weight: 74
+        enabled: false
+      slider_item:
+        weight: 75
+        enabled: false
+      slider_mouse:
+        weight: 76
+        enabled: false
+      socials:
+        weight: 77
+        enabled: false
+      statistic_item:
+        weight: 78
+        enabled: false
+      statistic_with_content:
+        weight: 79
+        enabled: false
+      team:
+        weight: 80
+        enabled: false
+      team_item:
+        weight: 81
+        enabled: false
+      testimonial:
+        weight: 82
+        enabled: false
+      testimonial_item:
+        weight: 83
+        enabled: false
+      views:
+        weight: 84
+        enabled: false
+field_type: entity_reference_revisions

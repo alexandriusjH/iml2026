@@ -1,0 +1,22 @@
+uuid: bd18c613-3b7c-4bf7-8102-47580cd4e6c2
+langcode: en
+status: true
+dependencies:
+  theme:
+    - loja25
+_core:
+  default_config_hash: LgoFpo9AD5vHudW2ZLYpIJG0jnyr3MPYv8uN4wr2w8o
+id: loja25_primary_local_tasks
+theme: loja25
+region: content
+weight: -5
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Primary tabs'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

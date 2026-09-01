@@ -1,0 +1,20 @@
+uuid: c6aaf333-5699-485a-86b6-a0a3ab321a94
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_servicios
+field_name: field_servicios
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

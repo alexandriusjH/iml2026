@@ -1,0 +1,25 @@
+uuid: 304aaeba-5c4e-4977-a139-0fa732e3649b
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:b2e17ecd-794b-45d7-bf53-106f02d1922d'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_trans_02
+theme: korix_loja
+region: content
+weight: 1
+provider: null
+plugin: 'block_content:b2e17ecd-794b-45d7-bf53-106f02d1922d'
+settings:
+  id: 'block_content:b2e17ecd-794b-45d7-bf53-106f02d1922d'
+  label: 'Transparencia: LOTAIP 2026'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

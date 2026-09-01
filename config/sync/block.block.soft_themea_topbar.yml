@@ -1,0 +1,25 @@
+uuid: 4b4a6b78-0c2a-42e1-846e-b3ace69ac882
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:ef6f2cd0-a4d4-48ea-bc9f-8fee079aa82b'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_topbar
+theme: soft_themeA
+region: topbar
+weight: 0
+provider: null
+plugin: 'block_content:ef6f2cd0-a4d4-48ea-bc9f-8fee079aa82b'
+settings:
+  id: 'block_content:ef6f2cd0-a4d4-48ea-bc9f-8fee079aa82b'
+  label: 'Topbar: Logo + Social + Search'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

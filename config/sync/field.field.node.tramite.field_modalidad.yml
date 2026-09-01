@@ -1,0 +1,21 @@
+uuid: 8c1e6910-2ed2-4dd4-8a87-facfe09f4420
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_modalidad
+    - node.type.tramite
+  module:
+    - options
+id: node.tramite.field_modalidad
+field_name: field_modalidad
+entity_type: node
+bundle: tramite
+label: Modalidad
+description: 'Modalidad en la que se realiza el trámite: en línea, presencial o mixta.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,24 @@
+uuid: 3f6cedb5-b8ff-4657-a556-b21fc2636e59
+langcode: es
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_general_hero
+    - field.storage.block_content.field_korix_image
+    - media.type.image
+id: block_content.korix_general_hero.field_korix_image
+field_name: field_korix_image
+entity_type: block_content
+bundle: korix_general_hero
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,0 +1,19 @@
+uuid: f4e66bd1-90b6-4e3c-a29c-2b63d19226e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_descripcion_corta
+    - node.type.hero_slide
+id: node.hero_slide.field_descripcion_corta
+field_name: field_descripcion_corta
+entity_type: node
+bundle: hero_slide
+label: Descripcion
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,116 @@
+uuid: 7cf5fdf8-6e60-4243-a85d-a0912b283d66
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.about_welcome.field_content
+    - field.field.paragraph.about_welcome.field_hilite_black
+    - field.field.paragraph.about_welcome.field_hilite_strong
+    - field.field.paragraph.about_welcome.field_images
+    - field.field.paragraph.about_welcome.field_link
+    - field.field.paragraph.about_welcome.field_sub_title
+    - field.field.paragraph.about_welcome.field_title
+    - paragraphs.paragraphs_type.about_welcome
+  module:
+    - field_group
+    - link
+    - media_library
+    - text
+third_party_settings:
+  field_group:
+    group_hilite:
+      children:
+        - field_hilite_strong
+        - field_hilite_black
+      label: Hilite
+      region: content
+      parent_name: ''
+      weight: 6
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+    group_content:
+      children:
+        - field_sub_title
+        - field_title
+        - field_content
+        - field_link
+        - field_images
+      label: Contenido
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+_core:
+  default_config_hash: XncVtwV_az6HhApHOMEkgU11CGLFpOGa-AAChGbZwcM
+id: paragraph.about_welcome.default
+targetEntityType: paragraph
+bundle: about_welcome
+mode: default
+content:
+  field_content:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_hilite_black:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_hilite_strong:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_images:
+    type: media_library_widget
+    weight: 5
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_sub_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 30
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

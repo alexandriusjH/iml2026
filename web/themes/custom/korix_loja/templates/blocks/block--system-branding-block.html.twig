@@ -1,0 +1,26 @@
+{#
+/**
+ * @file
+ * Korix Loja - Site Branding.
+ *
+ * Renderiza únicamente el logotipo institucional.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+{% if site_logo %}
+  <a
+    href="{{ path('<front>') }}"
+    rel="home"
+    class="korix-branding-logo"
+    aria-label="{{ site_name }}"
+  >
+    <img
+      src="{{ site_logo }}"
+      alt="{{ site_name }}"
+      class="korix-branding-logo__image"
+    >
+  </a>
+{% endif %}

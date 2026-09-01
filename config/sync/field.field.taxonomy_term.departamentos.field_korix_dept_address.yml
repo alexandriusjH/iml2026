@@ -1,0 +1,19 @@
+uuid: 1c5a8441-287f-43cc-8cb3-7ec068765053
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_address
+    - taxonomy.vocabulary.departamentos
+id: taxonomy_term.departamentos.field_korix_dept_address
+field_name: field_korix_dept_address
+entity_type: taxonomy_term
+bundle: departamentos
+label: Dirección
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

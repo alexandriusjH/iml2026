@@ -1,0 +1,17 @@
+uuid: 447bb65a-50d8-4f0d-b792-cb99327e3539
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 4rFfy_7TOfxl21KMqo0PV2flAmqrFdFE1fSAQAdOvfs
+name: logo
+label: 'Logo (123x39)'
+effects:
+  86ae6b35-4fa8-4f15-9838-94eed24ea8c0:
+    uuid: 86ae6b35-4fa8-4f15-9838-94eed24ea8c0
+    id: image_scale
+    weight: 1
+    data:
+      width: 123
+      height: 39
+      upscale: false

@@ -1,0 +1,17 @@
+uuid: b345a2ff-c438-4fbd-b19e-bc797c3e44ef
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: b1BZaIjtNl6SX2pDLgkF0OKECNFlL5YvK34ZNTaCDD8
+id: counter
+label: Contador
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

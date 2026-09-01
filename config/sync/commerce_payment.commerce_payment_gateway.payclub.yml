@@ -1,0 +1,19 @@
+uuid: b7ddf83d-7236-4a2c-8109-9fe66ba9c440
+langcode: en
+status: true
+dependencies: {  }
+id: payclub
+label: payclub
+weight: null
+plugin: manual
+configuration:
+  display_label: Manual
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  instructions:
+    value: ''
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

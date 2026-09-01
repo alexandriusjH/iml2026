@@ -1,0 +1,22 @@
+uuid: e1dddf05-85ea-48d5-a7c4-ceb6b66c21d9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: gntKtqUTDquuYZt2pgrxxjxRyWQbUS5PEayf__nohdU
+id: loja25_messages
+theme: loja25
+region: highlighted
+weight: -6
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

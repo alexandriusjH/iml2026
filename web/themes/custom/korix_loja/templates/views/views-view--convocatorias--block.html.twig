@@ -1,0 +1,30 @@
+{#
+/**
+ * Korix Loja — View Convocatorias.
+ *
+ * Los datos, filtros, cantidad, orden y More link
+ * pertenecen a Drupal Views.
+ *
+ * Korix controla únicamente presentación.
+ */
+#}
+
+<div class="korix-general-convocatorias-view">
+
+  {% if rows %}
+    <div class="korix-general-convocatorias-view__rows">
+      {{ rows }}
+    </div>
+  {% endif %}
+
+  {% if more %}
+    <div class="korix-general-convocatorias-view__more">
+      {{ more }}
+    </div>
+  {% endif %}
+
+  {% if empty %}
+    {{ empty }}
+  {% endif %}
+
+</div>

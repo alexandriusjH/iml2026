@@ -1,0 +1,20 @@
+uuid: 68dd49e3-3b88-4e3b-9ad9-1964dc0fd48b
+langcode: es
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+id: korix_loja_breadcrumb
+theme: korix_loja
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: ''
+  provider: system
+visibility: {  }

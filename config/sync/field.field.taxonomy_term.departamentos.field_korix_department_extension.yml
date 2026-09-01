@@ -1,0 +1,19 @@
+uuid: b3eedddb-5d83-4de2-9f67-27676939ff3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_department_extension
+    - taxonomy.vocabulary.departamentos
+id: taxonomy_term.departamentos.field_korix_department_extension
+field_name: field_korix_department_extension
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Extensión telefónica'
+description: 'Extensión telefónica interna del departamento.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

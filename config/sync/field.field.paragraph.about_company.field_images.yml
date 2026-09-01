@@ -1,0 +1,30 @@
+uuid: 449bb37d-b542-44af-be4b-6dd84aba245c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_images
+    - media.type.image
+    - paragraphs.paragraphs_type.about_company
+_core:
+  default_config_hash: XyWT95ibjetXeHgmjyVhnY4024-rP7f5FQGq84pLCsU
+id: paragraph.about_company.field_images
+field_name: field_images
+entity_type: paragraph
+bundle: about_company
+label: Imágenes
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

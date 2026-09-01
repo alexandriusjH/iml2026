@@ -1,0 +1,28 @@
+uuid: b759a7ae-6c72-4362-ac52-50caec33fb04
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_dept
+    - node.type.tramite
+id: node.tramite.field_korix_dept
+field_name: field_korix_dept
+entity_type: node
+bundle: tramite
+label: Departamento
+description: 'Departamento municipal responsable del trámite. Solo se pueden seleccionar departamentos del vocabulario "Departamentos".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      departamentos: departamentos
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

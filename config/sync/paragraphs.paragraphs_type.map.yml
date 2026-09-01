@@ -1,0 +1,17 @@
+uuid: c97a2d9a-9c62-4d26-ad3a-2c7cf4317979
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: F6wqVuTi9mO3rjHWElGo_7fZzl5zBr2C5mBX0oivIfU
+id: map
+label: Mapa
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

@@ -1,0 +1,17 @@
+uuid: d2decdc9-5b57-47fc-be28-62c416c15b70
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: XUrG6RbQ6J5DNeh1fBeM7yRCJJhnCLv-K9cOfdpmsMw
+id: partner_with_testimonial
+label: 'Partner with testimonial'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

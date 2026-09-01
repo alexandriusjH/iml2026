@@ -1,0 +1,21 @@
+uuid: 4f8dfcdc-22eb-47dd-a7b2-b6d090bc1141
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_date
+    - node.type.korix_project
+  module:
+    - datetime
+id: node.korix_project.field_korix_date
+field_name: field_korix_date
+entity_type: node
+bundle: korix_project
+label: 'Fecha estimada'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

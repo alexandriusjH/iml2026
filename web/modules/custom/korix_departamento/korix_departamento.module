@@ -1,0 +1,112 @@
+<?php
+
+/**
+ * @file
+ * Korix Departamento.
+ *
+ * Redirección de URL antiguas de departamentos y mantenimiento de
+ * alias canónicos para el vocabulario "departamentos".
+ *
+ * Marca: Korix
+ */
+
+/**
+ * Slugifica un nombre de departamento.
+ *
+ * "Obras Públicas" -> "obras-publicas"
+ */
+function korix_departamento_slugify(string $name): string {
+  $map = [
+    'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u',
+    'ü' => 'u', 'ñ' => 'n',
+    'Á' => 'a', 'É' => 'e', 'Í' => 'i', 'Ó' => 'o', 'Ú' => 'u',
+    'Ü' => 'u', 'Ñ' => 'n',
+  ];
+  $name = mb_strtolower(strtr(trim(strip_tags($name)), $map));
+  $name = preg_replace('/[^a-z0-9]+/', '-', $name);
+  return trim($name, '-');
+}
+
+/**
+ * Busca un término del vocabulario departamentos.
+ *
+ * Acepta un tid numérico o un slug (o nombre) del departamento.
+ */
+function korix_departamento_find_term(string $slug): ?\Drupal\taxonomy\TermInterface {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+
+  if (is_numeric($slug)) {
+    $term = $storage->load((int) $slug);
+    if ($term && $term->bundle() === 'departamentos' && $term->access('view')) {
+      return $term;
+    }
+    return NULL;
+  }
+
+  $slug = mb_strtolower(urldecode($slug));
+  $terms = $storage->loadByProperties(['vid' => 'departamentos']);
+  foreach ($terms as $term) {
+    if (korix_departamento_slugify($term->label()) === $slug) {
+      return $term;
+    }
+  }
+  return NULL;
+}
+
+/**
+ * Asegura el alias canónico /departamentos/<slug> de un término.
+ *
+ * Se ejecuta al insertar y actualizar cualquier término del
+ * vocabulario departamentos para que todos los departamentos
+ * (actuales y futuros) tengan su URL de detalle.
+ */
+function korix_departamento_ensures_alias(\Drupal\taxonomy\TermInterface $term): void {
+  if ($term->bundle() !== 'departamentos') {
+    return;
+  }
+
+  $slug = korix_departamento_slugify($term->label());
+  if ($slug === '') {
+    return;
+  }
+
+  $alias_storage = \Drupal::entityTypeManager()->getStorage('path_alias');
+  $source = '/departamentos/' . $term->id();
+  $alias = '/departamentos/' . $slug;
+  $langcode = $term->language()->getId();
+
+  $existing = $alias_storage->loadByProperties(['path' => $source]);
+  foreach ($existing as $item) {
+    if ($item->getAlias() === $alias) {
+      return;
+    }
+  }
+
+  // Evita duplicar el mismo alias apuntando a otra ruta.
+  $same_alias = $alias_storage->loadByProperties(['alias' => $alias]);
+  foreach ($same_alias as $item) {
+    if ($item->getPath() !== $source) {
+      $item->delete();
+    }
+  }
+
+  $alias_storage->create([
+    'path' => $source,
+    'alias' => $alias,
+    'langcode' => $langcode,
+  ])->save();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for taxonomy_term.
+ */
+function korix_departamento_taxonomy_term_insert(\Drupal\taxonomy\TermInterface $term): void {
+  korix_departamento_ensures_alias($term);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for taxonomy_term.
+ */
+function korix_departamento_taxonomy_term_update(\Drupal\taxonomy\TermInterface $term): void {
+  korix_departamento_ensures_alias($term);
+}

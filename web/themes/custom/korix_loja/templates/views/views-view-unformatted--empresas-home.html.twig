@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Filas Empresas municipales.
+ */
+#}
+
+{% for row in rows %}
+
+  <div
+    {{ row.attributes.addClass(
+      'empresa-card-wrapper'
+    ) }}
+  >
+
+    {{ row.content }}
+
+  </div>
+
+{% endfor %}

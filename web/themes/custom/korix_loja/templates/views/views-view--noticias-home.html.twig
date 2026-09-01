@@ -1,0 +1,94 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * View: noticias_home
+ */
+#}
+
+<section
+  class="korix-section korix-noticias"
+  aria-label="{{ 'Noticias y eventos'|t }}"
+>
+
+  <div class="korix-noticias__panel">
+
+    <div class="korix-section__header">
+
+      <div class="korix-section__heading">
+
+        <span
+          class="korix-section__title-bar"
+          aria-hidden="true"
+        ></span>
+
+        <div>
+
+          <h2 class="korix-section__title">
+            {{ title|default('Noticias y eventos'|t) }}
+          </h2>
+
+          <p class="korix-section__subtitle">
+            {{ 'Mantente informado sobre las novedades del Municipio de Loja.'|t }}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <a
+        href="/noticias"
+        class="korix-section__link"
+      >
+
+        {{ 'Ver todas las noticias'|t }}
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line
+            x1="5"
+            y1="12"
+            x2="19"
+            y2="12"
+          />
+
+          <polyline
+            points="12 5 19 12 12 19"
+          />
+        </svg>
+
+      </a>
+
+    </div>
+
+
+    {% if rows %}
+
+      <div class="noticias-grid">
+        {{ rows }}
+      </div>
+
+    {% endif %}
+
+
+    {% if empty %}
+
+      <div class="korix-view-empty">
+        {{ empty }}
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>

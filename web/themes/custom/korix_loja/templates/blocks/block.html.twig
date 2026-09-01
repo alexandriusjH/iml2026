@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Korix Loja - Block template.
+ *
+ * Conserva los atributos estándar de Drupal para que
+ * cada bloque mantenga sus IDs, clases y comportamiento.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+<div{{ attributes }}>
+
+  {{ title_prefix }}
+
+  {% if label %}
+    <h2{{ title_attributes }}>
+      {{ label }}
+    </h2>
+  {% endif %}
+
+  {{ title_suffix }}
+
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+
+</div>

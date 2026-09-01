@@ -1,0 +1,29 @@
+uuid: 2f7d0732-ad1a-4be5-932d-8fe83da3f520
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_servicios
+    - node.type.slideshow
+    - taxonomy.vocabulary.servicios
+id: node.slideshow.field_servicios
+field_name: field_servicios
+entity_type: node
+bundle: slideshow
+label: Servicios
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      servicios: servicios
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

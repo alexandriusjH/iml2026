@@ -1,0 +1,17 @@
+uuid: 756f46bf-0c28-4d6b-b4c7-687087e211e7
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: dtHRTwJMB5ntFT1V4ckF4QXif0L--bamBpT4Q969Yfo
+name: project_showcase
+label: 'Project showcase (770x420)'
+effects:
+  bbc011bd-181a-4e67-9778-274c4dc38cee:
+    uuid: bbc011bd-181a-4e67-9778-274c4dc38cee
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 770
+      height: 420
+      anchor: center-center

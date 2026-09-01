@@ -1,0 +1,21 @@
+uuid: 84c7a524-5fbf-401e-b1e3-94e48c3dfe41
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_publication_date
+    - node.type.document
+  module:
+    - datetime
+id: node.document.field_publication_date
+field_name: field_publication_date
+entity_type: node
+bundle: document
+label: 'Publication date'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

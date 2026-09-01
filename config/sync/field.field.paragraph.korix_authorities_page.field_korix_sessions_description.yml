@@ -1,0 +1,19 @@
+uuid: b747893c-47b0-4c65-9d9e-320a5d7246c9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_sessions_description
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_sessions_description
+field_name: field_korix_sessions_description
+entity_type: paragraph
+bundle: korix_authorities_page
+label: 'Descripción — Sesiones del Concejo'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

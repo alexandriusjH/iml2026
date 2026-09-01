@@ -1,0 +1,22 @@
+uuid: 16f7e8ba-c1a7-40e1-9267-df073440c344
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: b6CHwczHyuqKRuf-Oi4zY6q-9HCsLyWRGkk8-reVCfk
+id: korix_loja_help
+theme: korix_loja
+region: help
+weight: -2
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

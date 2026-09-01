@@ -1,0 +1,33 @@
+{% if page.navbar or page.primary_menu %}
+
+<div class="block block--navigation">
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+
+        {% if page.navbar %}
+          {{ page.navbar }}
+        {% endif %}
+
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <i class="bi bi-list"></i>
+        </button>
+
+        {% if page.primary_menu %}
+          {{ page.primary_menu }}
+        {% endif %}
+
+        <ul class="nav-login">
+          <li>
+            <a href="{{ path('user.login') }}">
+              {{ 'Login'|t }}
+            </a>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+</div>
+
+{% endif %}

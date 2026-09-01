@@ -1,0 +1,25 @@
+uuid: 0f0a1bc7-5a36-4ca2-8097-fe560a1294e8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_number
+    - paragraphs.paragraphs_type.counter_item
+_core:
+  default_config_hash: _JYsGT6Kby9_gvpZz1agC6R1xd54kVy1eWO-KJ05BD8
+id: paragraph.counter_item.field_number
+field_name: field_number
+entity_type: paragraph
+bundle: counter_item
+label: Número
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

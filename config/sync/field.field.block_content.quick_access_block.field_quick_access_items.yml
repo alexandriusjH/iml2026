@@ -1,0 +1,29 @@
+uuid: 98249c7e-b1fc-4b01-b463-6f0c6bad3327
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.quick_access_block
+    - field.storage.block_content.field_quick_access_items
+    - node.type.quick_access
+id: block_content.quick_access_block.field_quick_access_items
+field_name: field_quick_access_items
+entity_type: block_content
+bundle: quick_access_block
+label: 'Accesos rápidos'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      quick_access: quick_access
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

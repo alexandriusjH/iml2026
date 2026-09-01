@@ -1,0 +1,24 @@
+uuid: a7dbe1de-b5fd-4218-b53c-dab47a3f32c7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.post_type_video.field_video
+    - paragraphs.paragraphs_type.post_type_video
+_core:
+  default_config_hash: N9Yw9EhI3OFDrIOnJDqnduYuic8IfbQn8c3IL9xP_ZM
+id: paragraph.post_type_video.default
+targetEntityType: paragraph
+bundle: post_type_video
+mode: default
+content:
+  field_video:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,26 @@
+uuid: f6ff1b2c-4155-4e6d-a71e-efaf7cbf2340
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_fullscreen.field_items
+    - paragraphs.paragraphs_type.slider_fullscreen
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: rQIUecv7QiEGUA0_raoGcV2kZat3d4vXyl7-ulMeRZg
+id: paragraph.slider_fullscreen.default
+targetEntityType: paragraph
+bundle: slider_fullscreen
+mode: default
+content:
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,91 @@
+uuid: ee551036-f4b0-41e3-9e77-51299bb54ba2
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_6446
+title: 'Mi huerto mi casa (selección)'
+description: null
+categories: {  }
+elements: |-
+  nombres_apellidos:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos'
+    '#description': 'Ingrese sus nombres y apellidos completos'
+    '#required': true
+  cedula:
+    '#type': textfield
+    '#size': 13
+    '#title': 'Número de Cédula'
+    '#description': 'Ingrese su número de cédula, sin signos, solo números'
+    '#required': true
+  edad:
+    '#type': textfield
+    '#size': 2
+    '#title': Edad
+    '#description': 'Ingrese el número de años de edad'
+    '#required': true
+  cargas_familiares:
+    '#type': textfield
+    '#size': 2
+    '#title': 'Cargas Familiares'
+    '#description': 'Numero de cargas familiares'
+    '#required': true
+  direccion_de_domicilio:
+    '#type': textfield
+    '#title': 'Dirección de domicilio'
+    '#description': 'Ingrese la dirección de su domicilio'
+    '#required': true
+  telefono:
+    '#type': textfield
+    '#size': 7
+    '#title': Telefono
+    '#description': 'Ingrese su número de telefono Ejm: 2573014'
+  correo_electronico:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#description': 'Ingrese su correo electrónico'
+    '#required': true
+  nivel_de_educacion:
+    '#type': select
+    '#options':
+      1: Primaria
+      2: Secundaria
+      3: Universitario
+      4: 'No tiene'
+    '#title': 'Nivel de Educación'
+    '#description': 'Nivel de educación'
+  situacion_laboral:
+    '#type': textfield
+    '#title': 'Situación Laboral'
+    '#description': 'Ingrese su situación laboral'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: ''
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers: {  }
+variants: {  }

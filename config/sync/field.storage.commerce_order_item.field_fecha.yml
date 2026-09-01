@@ -1,0 +1,20 @@
+uuid: c4fa39b3-cbe3-4912-a813-0b05a2a1185d
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_order
+    - datetime
+id: commerce_order_item.field_fecha
+field_name: field_fecha
+entity_type: commerce_order_item
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

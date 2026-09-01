@@ -1,0 +1,23 @@
+uuid: bde67912-4848-4327-8a41-3820a7bcbac3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_icon
+    - paragraphs.paragraphs_type.socials
+  module:
+    - options
+_core:
+  default_config_hash: rePnW8H4SEqgAeVgQfeuC28C-xMuVOXDCMPxLdEIEec
+id: paragraph.socials.field_icon
+field_name: field_icon
+entity_type: paragraph
+bundle: socials
+label: Icono
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

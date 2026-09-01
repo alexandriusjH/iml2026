@@ -1,0 +1,103 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Página interior.
+ *
+ * Plantilla genérica para páginas interiores institucionales.
+ *
+ * Se activa automáticamente para todo nodo tipo "page" que contenga
+ * un párrafo korix_interior_hero en field_components. No depende de
+ * identificadores de nodo, rutas ni órdenes.
+ *
+ * El contenido (Hero y componentes) lo renderiza la plantilla del
+ * nodo node--korix-interior.html.twig.
+ *
+ * Marca: Korix
+ */
+#}
+
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+
+{# ============================================================
+   HEADER INSTITUCIONAL
+   ============================================================ #}
+
+{% include '@korix_loja/pages/page_header.twig' %}
+
+
+{# ============================================================
+   HELP / MENSAJES
+   ============================================================ #}
+
+{% if page.help %}
+  <div class="korix-interior-page__help korix-container">
+    {{ page.help }}
+  </div>
+{% endif %}
+
+
+{# ============================================================
+   MAIN
+   Sin contenedor global: el Hero es de ancho completo y cada
+   sección interior controla su propio korix-container.
+   ============================================================ #}
+
+<main
+  id="main-content"
+  class="korix-interior-main"
+  role="main"
+>
+
+  {# Únicamente el contenido del nodo (bloque system_main).
+     No se imprimen título de página ni otros bloques. #}
+
+  {% if page.content.korix_loja_content %}
+    {{ page.content.korix_loja_content }}
+  {% endif %}
+
+</main>
+
+
+{# ============================================================
+   FOOTER INSTITUCIONAL
+   Solo se imprime el bloque de pie. Evita el footer duplicado.
+   ============================================================ #}
+
+{% if page.footer.korix_loja_footer %}
+  <div class="korix-footer-region">
+    {{ page.footer.korix_loja_footer }}
+  </div>
+{% elseif page.footer %}
+  {{ page.footer }}
+{% endif %}
+
+
+{# ============================================================
+   VOLVER ARRIBA
+   ============================================================ #}
+
+<button
+  type="button"
+  class="korix-scroll-top"
+  aria-label="{{ 'Volver arriba'|t }}"
+  data-scroll-top
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <polyline points="18 15 12 9 6 15"/>
+  </svg>
+</button>

@@ -1,0 +1,17 @@
+uuid: e58f97ec-bf8e-4c78-a4a7-d5055bf38726
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: RhQMVHh_pqId7EUYRNdNN2ZiY61UAFJ3HuDtNliNqYM
+id: testimonial_item
+label: 'Testimonial item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

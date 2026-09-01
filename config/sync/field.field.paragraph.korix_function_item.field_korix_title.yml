@@ -1,0 +1,19 @@
+uuid: 05a3728a-cb17-43b8-9c67-74509c9c5283
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_title
+    - paragraphs.paragraphs_type.korix_function_item
+id: paragraph.korix_function_item.field_korix_title
+field_name: field_korix_title
+entity_type: paragraph
+bundle: korix_function_item
+label: 'Título de la función'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,166 @@
+uuid: 19b320a3-0b6e-4fdb-96ee-938da6ff58ef
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_11030
+title: 'FESTIVAL RÉCORD MULTITUDINARIO'
+description: null
+categories: {  }
+elements: |-
+  nombres_y_apellidos:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos'
+    '#required': true
+  edad:
+    '#type': textfield
+    '#title': Edad
+    '#required': true
+  trayectoria_musical:
+    '#type': textarea
+    '#title': 'Trayectoria Músical'
+    '#required': true
+  lugar_de_trabajo:
+    '#type': textfield
+    '#title': 'Lugar de trabajo'
+    '#description': 'Señalar si es músico independiente o si labora en alguna institución o academia. Indicar direcciones y contactos'
+    '#required': true
+  correo_electronico:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  numero_de_celular:
+    '#type': textfield
+    '#title': 'Número de celular'
+  categoria:
+    '#type': radios
+    '#options':
+      'Instrumentista ': ' Instrumentista'
+      'Cantante ': ' Cantante'
+    '#title': Categoria
+    '#required': true
+  instrumentos:
+    '#type': radios
+    '#options':
+      'Flauta traversa (picolo) ': ' Flauta traversa (picolo)'
+      'Oboe ': ' Oboe'
+      'Clarinete ': ' Clarinete'
+      'Fagot ': ' Fagot'
+      'Percusión ': ' Percusión'
+      'Violín ': ' Violín'
+      'Viola ': ' Viola'
+      'Cello ': ' Cello'
+      'Contrabajo ': ' Contrabajo'
+      'Piano (Melódicas) ': ' Piano (Melódicas)'
+      'Guitarra ': ' Guitarra'
+      'Charango ': '  Charango'
+      'Vientos andinos ': ' Vientos andinos'
+      'Saxofón ': ' Saxofón'
+      'Otros ': ' Otros'
+    '#title': Instrumentos
+    '#states':
+      visible:
+        - ':input[name="categoria"]':
+            value: 'Instrumentista '
+  percusion:
+    '#type': radios
+    '#options':
+      'Timbales ': ' Timbales'
+      'Redobles ': ' Redobles'
+      'Toms ': ' Toms'
+      'Shakers ': ' Shakers'
+      'Triángulos ': ' Triángulos'
+      'Bombo ': ' Bombo'
+    '#title': Percusion
+    '#states':
+      visible:
+        - ':input[name="instrumentos"]':
+            value: 'Percusión '
+  canto:
+    '#type': radios
+    '#options':
+      'Voz blanca ': ' Voz blanca'
+      'Soprano ': ' Soprano'
+      'Contralto ': ' Contralto'
+      'Tenor ': ' Tenor'
+      'Bajo ': ' Bajo'
+    '#title': Canto
+    '#states':
+      visible:
+        - ':input[name="categoria"]':
+            value: 'Cantante '
+  otro_instrumento:
+    '#type': textfield
+    '#title': 'Otro Instrumento'
+    '#description': 'Especifique otro instrumento'
+    '#states':
+      visible:
+        - ':input[name="instrumentos"]':
+            value: 'Otros '
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: ''
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: festivaloff@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

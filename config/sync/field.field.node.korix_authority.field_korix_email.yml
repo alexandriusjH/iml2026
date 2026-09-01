@@ -1,0 +1,19 @@
+uuid: 1ef4fe5f-3456-4966-ad14-d37b619eaf3c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_email
+    - node.type.korix_authority
+id: node.korix_authority.field_korix_email
+field_name: field_korix_email
+entity_type: node
+bundle: korix_authority
+label: 'Correo electrónico'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

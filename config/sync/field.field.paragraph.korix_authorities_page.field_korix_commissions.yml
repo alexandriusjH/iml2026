@@ -1,0 +1,24 @@
+uuid: 259d5a00-c14f-46ab-8e75-3a60211c4f3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_commissions
+    - node.type.korix_commission
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_commissions
+field_name: field_korix_commissions
+entity_type: paragraph
+bundle: korix_authorities_page
+label: Comisiones
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      - korix_commission
+field_type: entity_reference

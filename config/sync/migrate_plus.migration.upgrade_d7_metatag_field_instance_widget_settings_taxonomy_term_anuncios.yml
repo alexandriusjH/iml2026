@@ -1,0 +1,57 @@
+uuid: 39ded656-bec3-4345-b893-409ca9adaf49
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_d7_metatag_field_instance_widget_settings_taxonomy_term_anuncios
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Configuration
+migration_group: migrate_drupal_7
+label: 'Metatag field instance widget settings of Anuncios taxonomy terms'
+source:
+  plugin: d7_metatag_field_instance
+  source_module: metatag
+  ignore_map: true
+  constants:
+    field_name: field_metatag
+    form_mode: default
+  entity_type_id: taxonomy_term
+  entity_type: taxonomy_term
+  bundle: anuncios
+process:
+  bundle:
+    -
+      plugin: get
+      source: bundle
+  entity_type:
+    0:
+      plugin: get
+      source: entity_type
+    profile:
+      plugin: static_map
+      map:
+        profile2: profile
+      bypass: true
+    1:
+      plugin: static_map
+      map:
+        field_collection_item: paragraph
+        paragraphs_item: paragraph
+      bypass: true
+  field_name:
+    -
+      plugin: get
+      source: constants/field_name
+  form_mode:
+    -
+      plugin: get
+      source: constants/form_mode
+destination:
+  plugin: component_entity_form_display
+migration_dependencies:
+  required:
+    - upgrade_d7_metatag_field_instance_taxonomy_term_anuncios
+  optional: {  }

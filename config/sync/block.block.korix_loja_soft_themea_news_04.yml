@@ -1,0 +1,25 @@
+uuid: 7fea4bd7-c8c4-4b62-9db6-9438833d130d
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:e0b9d0b8-ab6e-40cb-b293-352b3e24c3e5'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_news_04
+theme: korix_loja
+region: content
+weight: 3
+provider: null
+plugin: 'block_content:e0b9d0b8-ab6e-40cb-b293-352b3e24c3e5'
+settings:
+  id: 'block_content:e0b9d0b8-ab6e-40cb-b293-352b3e24c3e5'
+  label: 'Noticia: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

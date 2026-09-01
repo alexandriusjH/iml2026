@@ -1,0 +1,23 @@
+uuid: 6a0f14c0-69d9-483b-bdb2-35f56f274047
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_order
+    - paragraphs.paragraphs_type.korix_stat_item
+id: paragraph.korix_stat_item.field_korix_order
+field_name: field_korix_order
+entity_type: paragraph
+bundle: korix_stat_item
+label: Orden
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

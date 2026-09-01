@@ -1,0 +1,35 @@
+uuid: 01f3a443-64de-404d-8b55-a11ed8fc1a5d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partner_item.field_image
+    - field.field.paragraph.partner_item.field_url
+    - paragraphs.paragraphs_type.partner_item
+  module:
+    - media_library
+_core:
+  default_config_hash: COohh9Cl3wA346iov9uqp6NSojDd2y9TjyR4p_IbWB8
+id: paragraph.partner_item.default
+targetEntityType: paragraph
+bundle: partner_item
+mode: default
+content:
+  field_image:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_url:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

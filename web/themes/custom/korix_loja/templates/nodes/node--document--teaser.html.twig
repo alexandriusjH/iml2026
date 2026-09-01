@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Tarjeta de documento (transparencia / documentación).
+ *
+ * Editable desde Drupal (content type document).
+ */
+#}
+
+<a
+  class="korix-doc-card"
+  href="{{ document_url }}"
+  {% if document_is_external %}target="_blank" rel="noopener"{% endif %}
+>
+  <i class="korix-doc-card__icon bi bi-file-earmark-text" aria-hidden="true"></i>
+
+  <span class="korix-doc-card__body">
+    {% if node.field_number_doc.value %}
+      <span class="korix-doc-card__number">{{ node.field_number_doc.value }}</span>
+    {% endif %}
+
+    <span class="korix-doc-card__title">{{ node.label }}</span>
+
+    {% if node.field_publication_date.value %}
+      <time class="korix-doc-card__date" datetime="{{ node.field_publication_date.value|date('c') }}">
+        {{ node.field_publication_date.value|date('d/m/Y') }}
+      </time>
+    {% endif %}
+  </span>
+
+  <i class="korix-doc-card__arrow bi bi-download" aria-hidden="true"></i>
+</a>

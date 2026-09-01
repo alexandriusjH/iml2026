@@ -1,0 +1,22 @@
+uuid: b3924e82-ece0-405e-afb3-e340f3401418
+langcode: es
+status: true
+dependencies:
+  module:
+    - media
+    - paragraphs
+_core:
+  default_config_hash: naDwyFG8XMcgBcyb-0NkT9HwtvMDzTlEM2CUGFAjobM
+id: paragraph.field_image_mode
+field_name: field_image_mode
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

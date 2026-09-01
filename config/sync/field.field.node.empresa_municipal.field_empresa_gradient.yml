@@ -1,0 +1,19 @@
+uuid: 11873146-7556-4256-a0be-afb94925120c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_empresa_gradient
+    - node.type.empresa_municipal
+id: node.empresa_municipal.field_empresa_gradient
+field_name: field_empresa_gradient
+entity_type: node
+bundle: empresa_municipal
+label: Gradiente
+description: 'Gradiente CSS de la empresa. Ejemplo: linear-gradient(135deg,#0071e3,#5ac8fa)'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

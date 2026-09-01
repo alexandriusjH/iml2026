@@ -1,0 +1,9 @@
+uuid: ba594d45-30fa-49c0-a4c2-d516b26d99a4
+langcode: en
+status: true
+dependencies: {  }
+id: higiene
+label: higiene
+weight: 4
+is_admin: null
+permissions: {  }

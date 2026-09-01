@@ -1,0 +1,11 @@
+uuid: 50c84d0b-531a-4670-92ee-d552087baba7
+langcode: es
+status: true
+dependencies: {  }
+name: Proyecto
+type: korix_project
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

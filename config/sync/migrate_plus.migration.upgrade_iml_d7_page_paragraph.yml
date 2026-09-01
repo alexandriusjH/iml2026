@@ -1,0 +1,40 @@
+uuid: 9eba2727-0d2a-481a-ad11-223aee23c61e
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_iml_d7_page_paragraph
+class: Drupal\node\Plugin\migrate\D7NodeTranslation
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Content
+migration_group: migrate_drupal_7
+label: 'Migrate Stories to Paragraphs types - transform'
+source:
+  plugin: d7_node_complete
+  node_type: page
+process:
+  field_sub_title:
+    -
+      plugin: get
+      source: title
+  field_title:
+    -
+      plugin: get
+      source: title
+  field_body:
+    -
+      plugin: sub_process
+      source: body
+      process:
+        value: value
+        format:
+          plugin: default_value
+          default_value: full_html
+destination:
+  plugin: 'entity_reference_revisions:paragraph'
+  default_bundle: story_item
+migration_dependencies:
+  required: {  }
+  optional: {  }

@@ -1,0 +1,25 @@
+uuid: fc2250ac-c88e-462a-bb00-f0d948d29e8f
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f8eee537-9670-4d2e-8ac7-7e489682869c'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_trans_01
+theme: soft_themeA
+region: seccion_three
+weight: 0
+provider: null
+plugin: 'block_content:f8eee537-9670-4d2e-8ac7-7e489682869c'
+settings:
+  id: 'block_content:f8eee537-9670-4d2e-8ac7-7e489682869c'
+  label: 'Transparencia: Rendición de Cuentas'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

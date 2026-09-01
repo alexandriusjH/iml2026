@@ -1,0 +1,195 @@
+uuid: eaed235e-12a3-4b87-b579-c343c8dab155
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.departamentos.field_korix_department_category
+    - field.field.taxonomy_term.departamentos.field_korix_department_extension
+    - field.field.taxonomy_term.departamentos.field_korix_department_icon
+    - field.field.taxonomy_term.departamentos.field_korix_department_link
+    - field.field.taxonomy_term.departamentos.field_korix_department_phone
+    - field.field.taxonomy_term.departamentos.field_korix_dept_about
+    - field.field.taxonomy_term.departamentos.field_korix_dept_address
+    - field.field.taxonomy_term.departamentos.field_korix_dept_description
+    - field.field.taxonomy_term.departamentos.field_korix_dept_email
+    - field.field.taxonomy_term.departamentos.field_korix_dept_functions
+    - field.field.taxonomy_term.departamentos.field_korix_dept_image
+    - field.field.taxonomy_term.departamentos.field_korix_dept_intro
+    - field.field.taxonomy_term.departamentos.field_korix_dept_map_link
+    - field.field.taxonomy_term.departamentos.field_korix_dept_photo
+    - field.field.taxonomy_term.departamentos.field_korix_dept_responsible
+    - field.field.taxonomy_term.departamentos.field_korix_dept_role
+    - field.field.taxonomy_term.departamentos.field_korix_dept_schedule
+    - field.field.taxonomy_term.departamentos.field_korix_dept_stats
+    - taxonomy.vocabulary.departamentos
+  module:
+    - link
+    - paragraphs
+    - path
+    - text
+id: taxonomy_term.departamentos.default
+targetEntityType: taxonomy_term
+bundle: departamentos
+mode: default
+content:
+  description:
+    type: text_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_about:
+    type: text_textarea
+    weight: 59
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_address:
+    type: string_textarea
+    weight: 52
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_email:
+    type: email_default
+    weight: 51
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_korix_dept_functions:
+    type: paragraphs
+    weight: 61
+    region: content
+    settings:
+      title: Función
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_korix_dept_image:
+    type: entity_reference_autocomplete
+    weight: 50
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_intro:
+    type: text_textarea
+    weight: 58
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_map_link:
+    type: link_default
+    weight: 57
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_korix_dept_photo:
+    type: entity_reference_autocomplete
+    weight: 56
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_responsible:
+    type: string_textfield
+    weight: 54
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_role:
+    type: string_textfield
+    weight: 55
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_schedule:
+    type: string_textarea
+    weight: 53
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_stats:
+    type: paragraphs
+    weight: 60
+    region: content
+    settings:
+      title: 'Dato estadístico'
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  field_korix_department_category: true
+  field_korix_department_extension: true
+  field_korix_department_icon: true
+  field_korix_department_link: true
+  field_korix_department_phone: true
+  field_korix_dept_description: true

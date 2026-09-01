@@ -1,0 +1,23 @@
+uuid: b6933079-180e-451c-895a-7787e454273f
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: fLcJrFUyijc1tkMK2HHHI1zY28OWRwBrTiCR4MOHUKo
+id: paragraph.field_hilite_black
+field_name: field_hilite_black
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

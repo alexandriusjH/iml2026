@@ -1,0 +1,39 @@
+uuid: 3c07e709-84be-4204-9f0b-d7b2b9605388
+langcode: es
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_general_hero
+    - field.field.block_content.korix_general_hero.field_korix_description
+    - field.field.block_content.korix_general_hero.field_korix_image
+    - field.field.block_content.korix_general_hero.field_korix_title
+id: block_content.korix_general_hero.default
+targetEntityType: block_content
+bundle: korix_general_hero
+mode: default
+content:
+  field_korix_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_korix_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,9 @@
+uuid: 3a3201b3-d8dc-48d3-96c9-6ace6b497104
+langcode: en
+status: true
+dependencies: {  }
+name: Anuncios
+vid: anuncios
+description: Anuncios
+weight: 0
+new_revision: false

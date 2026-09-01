@@ -1,0 +1,25 @@
+uuid: 36936d21-6379-4a6b-a477-1636cddc4d13
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_number_yellow
+    - paragraphs.paragraphs_type.counter_item
+_core:
+  default_config_hash: T6qZoYBjc9v9QG_Y15JENIPU7mv1HzOA6DUkdcIWFlU
+id: paragraph.counter_item.field_number_yellow
+field_name: field_number_yellow
+entity_type: paragraph
+bundle: counter_item
+label: 'Number yellow'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Activado
+  off_label: Desactivado
+field_type: boolean

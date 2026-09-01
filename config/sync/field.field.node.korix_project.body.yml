@@ -1,0 +1,24 @@
+uuid: 6b4ed5be-2afe-4414-858f-ebb8fdbb79f3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.korix_project
+  module:
+    - text
+id: node.korix_project.body
+field_name: body
+entity_type: node
+bundle: korix_project
+label: Descripción
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

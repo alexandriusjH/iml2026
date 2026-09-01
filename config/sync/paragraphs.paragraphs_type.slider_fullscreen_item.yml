@@ -1,0 +1,17 @@
+uuid: fc68cb3a-4b3e-4dc1-99a5-3a67da3afbe8
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: k_98yFDwSXK0nl0bB3y_IGhByidnXAFClvqdjknu7TY
+id: slider_fullscreen_item
+label: 'Slider fullscreen item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

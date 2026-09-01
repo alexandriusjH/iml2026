@@ -1,0 +1,50 @@
+uuid: b2e0ed04-40ae-44e9-9ef7-13d7c755940d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.korix_cta.field_korix_description
+    - field.field.paragraph.korix_cta.field_korix_icon
+    - field.field.paragraph.korix_cta.field_korix_link
+    - field.field.paragraph.korix_cta.field_korix_title
+    - paragraphs.paragraphs_type.korix_cta
+  module:
+    - link
+id: paragraph.korix_cta.default
+targetEntityType: paragraph
+bundle: korix_cta
+mode: default
+content:
+  field_korix_description:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_icon:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_korix_link:
+    type: link_default
+    weight: 3
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_korix_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

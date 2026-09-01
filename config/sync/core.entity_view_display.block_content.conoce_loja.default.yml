@@ -1,0 +1,79 @@
+uuid: 6a1e87af-9088-4ddf-984c-cf367fede07f
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.conoce_loja
+    - field.field.block_content.conoce_loja.field_button_text
+    - field.field.block_content.conoce_loja.field_description
+    - field.field.block_content.conoce_loja.field_image
+    - field.field.block_content.conoce_loja.field_link
+    - field.field.block_content.conoce_loja.field_title
+    - field.field.block_content.conoce_loja.field_video_url
+  module:
+    - image
+    - link
+id: block_content.conoce_loja.default
+targetEntityType: block_content
+bundle: conoce_loja
+mode: default
+content:
+  field_button_text:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_video_url:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

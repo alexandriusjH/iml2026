@@ -1,0 +1,20 @@
+uuid: 14b9f809-2425-4b58-b178-a32c7c55e72c
+langcode: en
+status: true
+dependencies:
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: 8MmUYBOlpBvEi3LmX2qiUmv5QU7UWEKAoDQK8aN80sw
+id: municipio_loja_primary_admin_actions
+theme: municipio_loja
+region: content
+weight: -6
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

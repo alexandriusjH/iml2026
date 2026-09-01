@@ -1,0 +1,24 @@
+uuid: 0def625b-1931-45f6-9316-8dfe66ae3e0e
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_content
+    - paragraphs.paragraphs_type.about_welcome
+  module:
+    - text
+_core:
+  default_config_hash: vfmx4LXeo6lsYwTVRhGyuNxih0-PaDXLCzbv1mh-RzQ
+id: paragraph.about_welcome.field_content
+field_name: field_content
+entity_type: paragraph
+bundle: about_welcome
+label: Contenido
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

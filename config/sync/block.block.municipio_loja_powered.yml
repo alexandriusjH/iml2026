@@ -1,0 +1,22 @@
+uuid: 44c121ea-716c-4651-9099-04ab6dfa55a2
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: JyqcTw7oc23dk0M6PRHPIziwK2mAdawwYOEvKlalPGM
+id: municipio_loja_powered
+theme: municipio_loja
+region: footer_fifth
+weight: -7
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

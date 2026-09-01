@@ -1,0 +1,11 @@
+uuid: 958b2228-775f-4dce-a650-1706d165a4da
+langcode: en
+status: true
+dependencies: {  }
+name: 'Hero Slide'
+type: hero_slide
+description: 'Slides del hero slider en la página principal'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

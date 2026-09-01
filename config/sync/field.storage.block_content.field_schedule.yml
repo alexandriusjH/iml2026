@@ -1,0 +1,21 @@
+uuid: 302c2ca9-22d6-4311-b739-51d9b88309a3
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_schedule
+field_name: field_schedule
+entity_type: block_content
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

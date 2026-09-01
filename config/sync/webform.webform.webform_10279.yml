@@ -1,0 +1,149 @@
+uuid: f55d5fbd-641b-4ea7-ae44-09feb59e38b4
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_10279
+title: 'Inscripción musical'
+description: null
+categories: {  }
+elements: |-
+  first_page:
+    '#type': webform_wizard_page
+    '#title': Start
+    informacion_del_artista:
+      '#type': processed_text
+      '#format': full_html
+      '#text': '<h2>Informaci&oacute;n del artista</h2>'
+    nombres_y_apellidos:
+      '#type': textfield
+      '#title': 'Nombres y Apellidos'
+      '#required': true
+    nacionalidad:
+      '#type': textfield
+      '#title': Nacionalidad
+      '#required': true
+    cedula___dni:
+      '#type': textfield
+      '#title': 'Cédula / DNI'
+      '#required': true
+    edad:
+      '#type': textfield
+      '#title': Edad
+      '#required': true
+    telefono:
+      '#type': textfield
+      '#title': Teléfono
+    direccion_de_domicilio:
+      '#type': textfield
+      '#title': 'Dirección de domicilio'
+    correo_electronico:
+      '#type': email
+      '#size': 20
+      '#title': 'Correo Electrónico'
+      '#required': true
+    sitio_web:
+      '#type': textfield
+      '#title': 'Sitio Web'
+    ruc_o_rise:
+      '#type': textfield
+      '#title': 'RUC o RISE'
+    trayectoria_del_grupo:
+      '#type': textarea
+      '#title': 'Trayectoria del grupo'
+  informacion_del_proyecto:
+    '#type': webform_wizard_page
+    '#title': 'Información del proyecto'
+    nombre_del_proyecto_concierto_obra_o_cancion:
+      '#type': textfield
+      '#title': 'Nombre del proyecto, concierto, obra o canción'
+      '#required': true
+    duracion_aproximada:
+      '#type': textfield
+      '#title': 'Duración aproximada'
+      '#required': true
+    ano_de_creacion:
+      '#type': textfield
+      '#title': 'Año de creación'
+      '#required': true
+    genero_musical:
+      '#type': textfield
+      '#title': 'Género musical'
+    interpretes_o_nombre_de_la_agrupacion:
+      '#type': textarea
+      '#title': 'Interpretes o nombre de la agrupación'
+    instrumentacion_y_conformacion:
+      '#type': textarea
+      '#title': 'Instrumentación y conformación'
+    link_de_visualizacion:
+      '#type': textfield
+      '#title': 'Link de visualización'
+    requerimientos_tecnicos:
+      '#type': textarea
+      '#title': 'Requerimientos Técnicos'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por su inscripci&oacute;n.</p>\r\n<p>&nbsp;</p>\r\n<h2>Municipio de Loja</h2>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: festivaloff@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: _default
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

@@ -1,0 +1,92 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Párrafo Misión y Visión.
+ *
+ * Una tarjeta para Misión, otra para Visión. Los títulos y textos
+ * son editables desde Drupal; los iconos son decorativos y fijos.
+ *
+ * Marca: Korix
+ */
+#}
+
+<section class="korix-mv korix-component">
+
+  <div class="korix-container">
+
+    {% if content.field_korix_intro_title|render|trim is not empty
+        or content.field_korix_intro|render|trim is not empty %}
+
+      <header class="korix-mv__intro">
+
+        {% if content.field_korix_intro_title|render|trim is not empty %}
+          <h2 class="korix-mv__intro-title">
+            {{ content.field_korix_intro_title|render|striptags|trim }}
+          </h2>
+        {% endif %}
+
+        {% if content.field_korix_intro|render|trim is not empty %}
+          <div class="korix-mv__intro-text">
+            {{ content.field_korix_intro }}
+          </div>
+        {% endif %}
+
+      </header>
+
+    {% endif %}
+
+
+    <div class="korix-mv__grid">
+
+      <article class="korix-mv__card korix-mv__card--mission">
+
+        <span class="korix-mv__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22V4c0-1.1.9-2 2-2h9l-2 4 2 4H6"/>
+            <path d="M20 6h-9"/>
+          </svg>
+        </span>
+
+        {% if content.field_korix_mission_title|render|trim %}
+          <h3 class="korix-mv__card-title">
+            {{ content.field_korix_mission_title|render|striptags|trim }}
+          </h3>
+        {% endif %}
+
+        {% if content.field_korix_mission_body %}
+          <div class="korix-mv__card-body">
+            {{ content.field_korix_mission_body }}
+          </div>
+        {% endif %}
+
+      </article>
+
+
+      <article class="korix-mv__card korix-mv__card--vision">
+
+        <span class="korix-mv__icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
+
+        {% if content.field_korix_vision_title|render|trim %}
+          <h3 class="korix-mv__card-title">
+            {{ content.field_korix_vision_title|render|striptags|trim }}
+          </h3>
+        {% endif %}
+
+        {% if content.field_korix_vision_body %}
+          <div class="korix-mv__card-body">
+            {{ content.field_korix_vision_body }}
+          </div>
+        {% endif %}
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>

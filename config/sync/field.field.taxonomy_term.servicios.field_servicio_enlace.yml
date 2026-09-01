@@ -1,0 +1,23 @@
+uuid: 2c230662-45a1-4958-9f5c-247aee350acc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_servicio_enlace
+    - taxonomy.vocabulary.servicios
+  module:
+    - link
+id: taxonomy_term.servicios.field_servicio_enlace
+field_name: field_servicio_enlace
+entity_type: taxonomy_term
+bundle: servicios
+label: 'Enlace del servicio'
+description: 'Página interna o dirección externa del servicio.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

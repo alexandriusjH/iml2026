@@ -1,0 +1,14 @@
+uuid: 7b04b3b8-ca8e-4fe9-a781-13cd44193a97
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.cultura
+  module:
+    - user
+id: user_add_role_action.cultura
+label: 'Add the cultura role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: cultura

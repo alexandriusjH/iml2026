@@ -1,0 +1,14 @@
+uuid: 8f044916-4b23-47e5-aef3-9942128bdfb6
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.multimedia
+  module:
+    - user
+id: user_remove_role_action.multimedia
+label: 'Remove the multimedia role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: multimedia

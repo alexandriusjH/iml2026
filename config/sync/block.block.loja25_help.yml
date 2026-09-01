@@ -1,0 +1,22 @@
+uuid: a5315d0d-07d6-403d-93b1-778bc6cc90bf
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - loja25
+_core:
+  default_config_hash: ApKfkwBgv42dZTro9QfSWvvkUwYM6JooRjAlMq06Gqw
+id: loja25_help
+theme: loja25
+region: highlighted
+weight: -2
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

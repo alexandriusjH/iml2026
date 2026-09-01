@@ -1,0 +1,29 @@
+uuid: bbbbe0fd-557a-4fa3-8854-b64fd4c16a5a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_dependencias
+    - node.type.article
+    - taxonomy.vocabulary.departamentos
+id: node.article.field_dependencias
+field_name: field_dependencias
+entity_type: node
+bundle: article
+label: Dependencias
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      departamentos: departamentos
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

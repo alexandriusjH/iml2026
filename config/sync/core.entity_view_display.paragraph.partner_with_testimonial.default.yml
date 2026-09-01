@@ -1,0 +1,37 @@
+uuid: fbf86495-bad2-4f49-a04f-b9cf14bf8234
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partner_with_testimonial.field_background_image
+    - field.field.paragraph.partner_with_testimonial.field_items
+    - paragraphs.paragraphs_type.partner_with_testimonial
+  module:
+    - entity_reference_revisions
+    - media
+_core:
+  default_config_hash: tuQw3mfA5nCmW0Oyro4tjxjToZONI5a69E0DYT66xW8
+id: paragraph.partner_with_testimonial.default
+targetEntityType: paragraph
+bundle: partner_with_testimonial
+mode: default
+content:
+  field_background_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

@@ -1,0 +1,19 @@
+uuid: a3565ed1-8daf-4f3f-8fac-7eb7fb71a5dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_members
+    - node.type.korix_commission
+id: node.korix_commission.field_korix_members
+field_name: field_korix_members
+entity_type: node
+bundle: korix_commission
+label: Integrantes
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

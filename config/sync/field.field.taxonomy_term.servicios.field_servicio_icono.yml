@@ -1,0 +1,23 @@
+uuid: ff4a0f31-aa4e-4491-9e70-48d7b51eb507
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_servicio_icono
+    - taxonomy.vocabulary.servicios
+  module:
+    - options
+id: taxonomy_term.servicios.field_servicio_icono
+field_name: field_servicio_icono
+entity_type: taxonomy_term
+bundle: servicios
+label: 'Icono del servicio'
+description: 'Seleccione el icono que representará al servicio.'
+required: true
+translatable: true
+default_value:
+  -
+    value: building
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,30 @@
+uuid: 3bb9b400-f5fa-465f-9dcc-d9e0424d793d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_korix_authority_role
+field_name: field_korix_authority_role
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: principal
+      label: 'Autoridad principal'
+    -
+      value: councilor
+      label: Concejal
+    -
+      value: former
+      label: Exautoridad
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

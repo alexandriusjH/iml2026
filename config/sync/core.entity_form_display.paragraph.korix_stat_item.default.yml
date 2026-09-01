@@ -1,0 +1,58 @@
+uuid: 54f16e44-efb4-4c95-9396-27f39e4c322c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.korix_stat_item.field_korix_dept_icon
+    - field.field.paragraph.korix_stat_item.field_korix_dept_stat_label
+    - field.field.paragraph.korix_stat_item.field_korix_dept_stat_secondary
+    - field.field.paragraph.korix_stat_item.field_korix_dept_stat_value
+    - field.field.paragraph.korix_stat_item.field_korix_order
+    - paragraphs.paragraphs_type.korix_stat_item
+id: paragraph.korix_stat_item.default
+targetEntityType: paragraph
+bundle: korix_stat_item
+mode: default
+content:
+  field_korix_dept_icon:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_stat_label:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_stat_secondary:
+    type: string_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_dept_stat_value:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_order:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

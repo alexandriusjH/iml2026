@@ -1,0 +1,10 @@
+uuid: 97cb5e5e-2dbb-4aa5-aaf9-4be1d64febc6
+langcode: en
+status: true
+dependencies: {  }
+id: impuestos_ot
+label: Impuestos-ot
+traits: {  }
+locked: false
+purchasableEntityType: commerce_product_variation
+orderType: default

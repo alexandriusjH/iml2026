@@ -1,0 +1,19 @@
+uuid: 41b9d8d8-d04e-4590-a537-347426432510
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+    - telephone
+id: taxonomy_term.field_korix_department_phone
+field_name: field_korix_department_phone
+entity_type: taxonomy_term
+type: telephone
+settings: {  }
+module: telephone
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

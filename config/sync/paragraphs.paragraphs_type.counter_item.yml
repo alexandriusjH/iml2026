@@ -1,0 +1,17 @@
+uuid: 0df4cf34-2588-47f4-9daf-5d7f3c7efdd1
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: _GNMAzjcMdfF9m1Tj6be7Ruj6oW1-mZ9VtQe5VdzjYA
+id: counter_item
+label: 'Counter item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

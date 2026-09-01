@@ -1,0 +1,127 @@
+uuid: cdc1bbb0-5caa-4215-9026-aeb197a739a6
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_showcase.field_background_image
+    - field.field.paragraph.project_showcase.field_hilite_black
+    - field.field.paragraph.project_showcase.field_hilite_strong
+    - field.field.paragraph.project_showcase.field_image
+    - field.field.paragraph.project_showcase.field_sub_title
+    - field.field.paragraph.project_showcase.field_text
+    - field.field.paragraph.project_showcase.field_title
+    - field.field.paragraph.project_showcase.field_view
+    - paragraphs.paragraphs_type.project_showcase
+  module:
+    - field_group
+    - media_library
+third_party_settings:
+  field_group:
+    group_content:
+      children:
+        - field_sub_title
+        - field_title
+        - field_text
+        - field_image
+      label: Contenido
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+    group_hilite:
+      children:
+        - field_hilite_strong
+        - field_hilite_black
+      label: Hilite
+      region: content
+      parent_name: ''
+      weight: 1
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+    group_attributes:
+      children:
+        - field_background_image
+      label: Atributos
+      region: content
+      parent_name: ''
+      weight: 2
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+_core:
+  default_config_hash: UZTb0GpBGT-lSGsH18_kEpASdMwlMuw358Tt2M_DWpo
+id: paragraph.project_showcase.default
+targetEntityType: paragraph
+bundle: project_showcase
+mode: default
+content:
+  field_background_image:
+    type: media_library_widget
+    weight: 3
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hilite_black:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_hilite_strong:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_image:
+    type: media_library_widget
+    weight: 4
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_sub_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 30
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_view: true
+  status: true

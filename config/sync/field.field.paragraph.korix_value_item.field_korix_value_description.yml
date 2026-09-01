@@ -1,0 +1,22 @@
+uuid: 1c37278c-f765-4161-a65e-b87d1e1539dd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_value_description
+    - paragraphs.paragraphs_type.korix_value_item
+  module:
+    - text
+id: paragraph.korix_value_item.field_korix_value_description
+field_name: field_korix_value_description
+entity_type: paragraph
+bundle: korix_value_item
+label: Descripción
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

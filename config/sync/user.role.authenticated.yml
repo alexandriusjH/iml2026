@@ -1,0 +1,27 @@
+uuid: 66b0fa00-4ff3-4996-ba44-0158382b3a08
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - commerce_checkout
+    - contact
+    - node
+    - system
+    - toolbar
+_core:
+  default_config_hash: cFrlqjtkTfvY3RGccjJkPf1SGIfJ942IrxTLWAO4mgA
+id: authenticated
+label: 'authenticated user'
+weight: 0
+is_admin: false
+permissions:
+  - 'access checkout'
+  - 'access comments'
+  - 'access content'
+  - 'access site-wide contact form'
+  - 'access toolbar'
+  - 'access user contact forms'
+  - 'edit own comments'
+  - 'post comments'
+  - 'view own unpublished content'

@@ -1,0 +1,368 @@
+/* ============================================ */
+/* MODULE: PARAGRAPHS                           */
+/* ============================================ */
+
+/* Story Item */
+.para-story-item{
+  padding:40px 0;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+
+.para-story-item:last-child{
+  border-bottom:none;
+}
+
+.para-story-item .story-image img{
+  width:100%;
+  max-height:320px;
+  object-fit:cover;
+  border-radius:16px;
+}
+
+.para-story-item .story-content{
+  padding:20px 0;
+}
+
+.para-story-item .story-subtitle{
+  display:inline-block;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#F5A623;
+  margin-bottom:8px;
+}
+
+.para-story-item .story-content h3{
+  font-size:24px;
+  font-weight:700;
+  color:#1a1a2e;
+  margin-bottom:12px;
+  line-height:1.3;
+}
+
+.para-story-item--no-image .story-content{
+  padding:20px 0;
+}
+
+.para-story-item .story-body{
+  font-size:15px;
+  color:#555;
+  line-height:1.7;
+}
+
+.para-story-item .story-body p{
+  margin-bottom:10px;
+}
+
+/* About Company */
+.para-about-company{
+  padding:60px 0;
+}
+
+.para-about-company h2{
+  font-size:32px;
+  font-weight:700;
+  color:#1a1a2e;
+  margin-bottom:16px;
+}
+
+.para-about-company .about-subtitle{
+  font-size:16px;
+  color:#888;
+  margin-bottom:20px;
+}
+
+.para-about-company .about-text{
+  font-size:15px;
+  color:#555;
+  line-height:1.7;
+}
+
+.para-about-company .about-images img{
+  width:100%;
+  border-radius:16px;
+  object-fit:cover;
+}
+
+.para-about-company .about-link{
+  margin-top:24px;
+}
+
+.para-about-company .about-link a{
+  display:inline-block;
+  padding:12px 28px;
+  background:linear-gradient(135deg,#1a3a52,#2471a3);
+  color:#fff;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.para-about-company .about-link a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(26,58,82,.3);
+}
+
+/* About Welcome */
+.para-about-welcome{
+  padding:60px 0;
+}
+
+.para-about-welcome h2{
+  font-size:32px;
+  font-weight:700;
+  color:#1a1a2e;
+  margin-bottom:12px;
+}
+
+.para-about-welcome .welcome-subtitle{
+  font-size:16px;
+  color:#888;
+  margin-bottom:16px;
+}
+
+.para-about-welcome .welcome-hilite-strong{
+  font-size:20px;
+  font-weight:700;
+  color:#1a3a52;
+  margin-bottom:8px;
+}
+
+.para-about-welcome .welcome-hilite-black{
+  font-size:16px;
+  color:#333;
+  font-style:italic;
+  margin-bottom:16px;
+}
+
+.para-about-welcome .welcome-text{
+  font-size:15px;
+  color:#555;
+  line-height:1.7;
+}
+
+.para-about-welcome .welcome-images img{
+  width:100%;
+  border-radius:16px;
+  object-fit:cover;
+}
+
+.para-about-welcome .welcome-link{
+  margin-top:24px;
+}
+
+.para-about-welcome .welcome-link a{
+  display:inline-block;
+  padding:12px 28px;
+  background:linear-gradient(135deg,#1a3a52,#2471a3);
+  color:#fff;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.para-about-welcome .welcome-link a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(26,58,82,.3);
+}
+
+/* Heading */
+.para-heading{
+  padding:32px 0 16px;
+}
+
+.para-heading .heading-title{
+  font-size:28px;
+  font-weight:700;
+  color:#1a3a52;
+  margin:0;
+}
+
+.para-heading .field--name-field-image img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+
+/* Section */
+.para-section{
+  padding:20px 0;
+}
+
+/* Story */
+.para-story{
+  padding:40px 0;
+}
+
+.para-story .story-header{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.para-story .story-header h2{
+  font-size:32px;
+  font-weight:700;
+  color:#1a1a2e;
+}
+
+.para-story .story-items{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+}
+
+/* Socials */
+.para-socials{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.para-socials .social-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border-radius:10px;
+  color:#fff;
+  font-size:14px;
+  text-decoration:none;
+  transition:.3s;
+}
+
+.para-socials .social-link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.para-socials .social-fb{background:#1877f2;}
+.para-socials .social-tw{background:#1da1f2;}
+.para-socials .social-ig{background:#e1306c;}
+.para-socials .social-yt{background:#ff0000;}
+
+/* Contact Form */
+.para-contact-form{
+  padding:40px 0;
+}
+
+.para-contact-form .contact-title{
+  font-size:28px;
+  font-weight:700;
+  color:#1a3a52;
+  margin-bottom:24px;
+}
+
+.para-contact-form .contact-form-wrapper{
+  max-width:600px;
+}
+
+/* ============================================ */
+/* MODULE: PAGE CONTENT                         */
+/* ============================================ */
+
+.page-content{
+  padding:60px 0;
+  min-height:400px;
+}
+
+/* Node Article */
+.node-article{
+  max-width:900px;
+  margin:0 auto;
+}
+
+.node-article .article-hero img{
+  width:100%;
+  max-height:450px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:32px;
+}
+
+.node-article .article-meta{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  font-size:13px;
+  color:#888;
+}
+
+.node-article .article-title{
+  font-size:36px;
+  font-weight:700;
+  color:#1a1a2e;
+  line-height:1.25;
+  margin-bottom:32px;
+}
+
+.node-article .article-body{
+  font-size:16px;
+  color:#444;
+  line-height:1.8;
+}
+
+.node-article .article-body p{
+  margin-bottom:16px;
+}
+
+.node-article .article-body img{
+  max-width:100%;
+  border-radius:12px;
+  margin:24px 0;
+}
+
+.node-article .article-tags{
+  margin-top:40px;
+  padding-top:24px;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+
+.node-article .article-tags .field--name-field-tags a{
+  display:inline-block;
+  padding:4px 12px;
+  margin:4px 4px 4px 0;
+  background:#f0f4f8;
+  color:#1a3a52;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:500;
+  text-decoration:none;
+}
+
+.node-article .article-links{
+  margin-top:24px;
+}
+
+.node-article .article-comments{
+  margin-top:48px;
+  padding-top:32px;
+  border-top:1px solid rgba(0,0,0,.08);
+}
+
+@media(max-width:768px){
+  .para-about-company,
+  .para-about-welcome{
+    padding:40px 0;
+  }
+
+  .para-about-company h2,
+  .para-about-welcome h2,
+  .para-story .story-header h2{
+    font-size:26px;
+  }
+
+  .node-article .article-title{
+    font-size:28px;
+  }
+
+  .page-content{
+    padding:40px 0;
+  }
+}

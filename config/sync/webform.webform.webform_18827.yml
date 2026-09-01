@@ -1,0 +1,125 @@
+uuid: 3e35e6cf-6ba9-43bc-9ed4-0a259189cdfa
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_18827
+title: 'Concurso de méritos y oposición para agentes de control municipal del nivel técnico'
+description: null
+categories: {  }
+elements: |-
+  nombres:
+    '#type': textfield
+    '#size': 60
+    '#title': Nombres
+    '#description': 'Nombres completos'
+    '#required': true
+  apellidos:
+    '#type': textfield
+    '#size': 60
+    '#title': Apellidos
+    '#description': 'Apellidos Completos'
+    '#required': true
+  numero_de_cedula:
+    '#type': textfield
+    '#size': 13
+    '#title': 'Número de cédula'
+    '#description': 'Número de cédula'
+    '#required': true
+  e_mail:
+    '#type': email
+    '#size': 20
+    '#title': E-mail
+    '#description': 'Correo electrónico'
+    '#required': true
+  fecha_de_nacimiento:
+    '#type': date
+    '#title': 'Fecha de Nacimiento'
+    '#description': 'Fecha de nacimiento'
+    '#required': true
+  sexo:
+    '#type': select
+    '#options':
+      - Masculino
+      - Femenino
+    '#title': Sexo
+    '#required': true
+  lugar_de_residencia:
+    '#type': textfield
+    '#size': 60
+    '#title': 'Lugar de residencia'
+    '#description': 'Ciudad de residencia (Provincia, cantón, parroquia, barrio) Ejm: Loja - Loja - Malacatos - Barrio Ceibopamba'
+    '#required': true
+  requisitos_generales:
+    '#type': managed_file
+    '#max_filesize': 2.0
+    '#file_extensions': 'rar tar zip'
+    '#title': 'Requisitos Generales'
+    '#description': 'Requisitos generales para la postulación'
+    '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Ud se ha registrado como aspirante a agente civil de tr&aacute;nsito del cant&oacute;n Loja</p>\r\n<p>Toda comunicaci&oacute;n se realizar&aacute; a trav&eacute;s de su cuenta registrada de correo electr&oacute;nico.</p>\r\n<p>&nbsp;</p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: agentetransito@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Registro agentes'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

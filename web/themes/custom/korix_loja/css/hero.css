@@ -1,0 +1,909 @@
+/**
+ * ============================================================
+ * KORIX LOJA
+ * HERO SLIDER — REFERENCIA OFICIAL
+ *
+ * Drupal administra el contenido.
+ * Korix controla presentación y comportamiento visual.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ * ============================================================
+ */
+
+
+/* ============================================================
+   CONTENEDOR DEL BLOQUE
+   ============================================================ */
+
+.korix-highlighted {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+.korix-hero-block {
+    position: relative;
+
+    width: min(
+        calc(
+            100%
+            -
+            (
+                var(--korix-side-space)
+                *
+                2
+            )
+        ),
+        var(--korix-max-width)
+    );
+
+    margin: 14px auto 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   HERO GENERAL
+   ============================================================ */
+
+.korix-hero {
+    position: relative;
+
+    width: 100%;
+
+    /*
+     * Ocupa prácticamente toda la altura disponible
+     * debajo de topbar + navbar.
+     */
+    height: calc(100vh - 190px);
+
+    min-height: 620px;
+    max-height: 820px;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #071d47;
+
+    box-shadow:
+        0 24px 60px
+        rgba(10, 37, 78, 0.16);
+}
+
+
+/* ============================================================
+   SLIDER
+   ============================================================ */
+
+.hero-slider {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: inherit;
+}
+
+
+/* ============================================================
+   WRAPPER DE SLIDES DRUPAL
+   ============================================================ */
+
+.hero-slides {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+.hero-slides > div,
+.hero-slides > div > div {
+    position: static;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   SLIDES
+   ============================================================ */
+
+.hero-slide {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 800ms ease,
+        visibility 800ms ease;
+}
+
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* ============================================================
+   IMAGEN
+   ============================================================ */
+
+.hero-slide__bg {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    transform: scale(1.035);
+
+    transition: transform 9s ease;
+}
+
+
+.hero-slide.is-active
+.hero-slide__bg {
+    transform: scale(1);
+}
+
+
+.hero-slide__bg--default {
+    background-image:
+        url("../images/lojafondo.png");
+
+    background-position: center 42%;
+}
+
+
+/* ============================================================
+   OVERLAY
+   ============================================================ */
+
+.hero-slide__overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 17, 40, 0.90) 0%,
+            rgba(5, 24, 56, 0.75) 28%,
+            rgba(6, 27, 59, 0.45) 50%,
+            rgba(7, 29, 64, 0.18) 72%,
+            rgba(7, 29, 64, 0.08) 100%
+        );
+}
+
+
+/* ============================================================
+   CONTENIDO
+   ============================================================ */
+
+.hero-slide__content {
+    position: absolute;
+
+    z-index: 5;
+
+    top: 50%;
+    left: 0;
+
+    width: 100%;
+
+    margin: 0;
+
+    padding:
+        0
+        44px;
+
+    box-sizing: border-box;
+
+    color: #ffffff;
+
+    transform: translateY(-50%);
+}
+
+
+.hero-slide__content > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ============================================================
+   TAG
+   ============================================================ */
+
+.hero-slide__tag {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-height: 34px;
+
+    margin:
+        0
+        0
+        18px;
+
+    padding:
+        0
+        15px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.24);
+
+    border-radius: 999px;
+
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color:
+        rgba(255, 255, 255, 0.96);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.35px;
+}
+
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+
+.hero-slide__title {
+    max-width: 650px;
+
+    margin:
+        0
+        0
+        18px;
+
+    color: #ffffff;
+
+    font-size:
+        clamp(
+            46px,
+            4.4vw,
+            68px
+        );
+
+    font-weight: 800;
+
+    line-height: 1.03;
+
+    letter-spacing: -1.8px;
+}
+
+
+/* ============================================================
+   DESCRIPCIÓN
+   ============================================================ */
+
+.hero-slide__description {
+    max-width: 560px;
+
+    margin:
+        0
+        0
+        28px;
+
+    color:
+        rgba(255, 255, 255, 0.88);
+
+    font-size: 17px;
+
+    line-height: 1.65;
+}
+
+
+/* ============================================================
+   BOTÓN
+   ============================================================ */
+
+.hero-slide__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 52px;
+
+    padding:
+        0
+        28px;
+
+    border-radius: 14px;
+
+    background: #1769f4;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    box-shadow:
+        0 12px 28px
+        rgba(23, 105, 244, 0.30);
+
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+
+.hero-slide__btn:hover {
+    background: #0e5be0;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 16px 34px
+        rgba(23, 105, 244, 0.38);
+}
+
+
+/* ============================================================
+   ANIMACIÓN DE ENTRADA
+   ============================================================ */
+
+.hero-slide__tag,
+.hero-slide__title,
+.hero-slide__description,
+.hero-slide__btn {
+    opacity: 0;
+
+    transform: translateY(20px);
+}
+
+
+.hero-slide.is-active
+.hero-slide__tag {
+    animation:
+        korixHeroReveal
+        520ms
+        160ms
+        ease
+        forwards;
+}
+
+
+.hero-slide.is-active
+.hero-slide__title {
+    animation:
+        korixHeroReveal
+        620ms
+        260ms
+        ease
+        forwards;
+}
+
+
+.hero-slide.is-active
+.hero-slide__description {
+    animation:
+        korixHeroReveal
+        620ms
+        360ms
+        ease
+        forwards;
+}
+
+
+.hero-slide.is-active
+.hero-slide__btn {
+    animation:
+        korixHeroReveal
+        520ms
+        460ms
+        ease
+        forwards;
+}
+
+
+@keyframes korixHeroReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+
+.hero-nav {
+    position: absolute;
+
+    z-index: 30;
+
+    right: 36px;
+    bottom: 36px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+}
+
+
+/* ============================================================
+   CONTADOR
+   ============================================================ */
+
+.hero-nav__counter {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+.hero-nav__current {
+    color: #ffffff;
+}
+
+
+.hero-nav__separator,
+.hero-nav__total {
+    color:
+        rgba(255, 255, 255, 0.55);
+}
+
+
+/* ============================================================
+   FLECHAS
+   ============================================================ */
+
+.hero-nav__arrows {
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.hero-nav__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    padding: 0;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.38);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    background:
+        rgba(11, 33, 66, 0.35);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    cursor: pointer;
+
+    transition:
+        transform 180ms ease,
+        background 180ms ease;
+}
+
+
+.hero-nav__arrow:hover {
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   DOTS
+   ============================================================ */
+
+.hero-dots {
+    position: absolute;
+
+    z-index: 30;
+
+    left: 50%;
+    bottom: 32px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.hero-dot {
+    width: 10px;
+    height: 10px;
+
+    padding: 0;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.78);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+
+.hero-dot:hover {
+    transform: scale(1.15);
+}
+
+
+.hero-dot.is-active {
+    background: #ffffff;
+}
+
+
+/* ============================================================
+   LINKS CONTEXTUALES DRUPAL
+   ============================================================ */
+
+.korix-hero-block
+.contextual-region {
+    position: static;
+}
+
+
+.korix-hero-block
+.contextual {
+    z-index: 80;
+}
+
+
+/* ============================================================
+   LAPTOP
+   ============================================================ */
+
+@media
+(max-width: 1199px) {
+
+    .korix-hero {
+        height: calc(100vh - 180px);
+
+        min-height: 560px;
+        max-height: 760px;
+
+        border-radius: 24px;
+    }
+
+
+    .hero-slide__content {
+        padding:
+            0
+            34px;
+    }
+
+
+    .hero-slide__title {
+        max-width: 600px;
+
+        font-size:
+            clamp(
+                40px,
+                5vw,
+                60px
+            );
+    }
+
+
+    .hero-nav {
+        right: 28px;
+        bottom: 28px;
+    }
+
+
+    .hero-dots {
+        bottom: 28px;
+    }
+
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media
+(max-width: 767px) {
+
+    .korix-hero-block {
+        margin-top: 10px;
+    }
+
+
+    .korix-hero {
+        height: calc(100svh - 150px);
+
+        min-height: 520px;
+        max-height: 680px;
+
+        border-radius: 20px;
+    }
+
+
+    .hero-slide__content {
+        padding:
+            0
+            22px;
+    }
+
+
+    .hero-slide__title {
+        max-width: 92%;
+
+        font-size:
+            clamp(
+                34px,
+                9vw,
+                46px
+            );
+
+        letter-spacing: -1px;
+    }
+
+
+    .hero-slide__description {
+        max-width: 90%;
+
+        font-size: 14px;
+    }
+
+
+    .hero-slide__btn {
+        min-height: 46px;
+
+        padding:
+            0
+            22px;
+
+        font-size: 13px;
+    }
+
+
+    .hero-nav {
+        right: 18px;
+        bottom: 22px;
+    }
+
+
+    .hero-nav__counter {
+        display: none;
+    }
+
+
+    .hero-nav__arrow {
+        width: 38px;
+        height: 38px;
+    }
+
+
+    .hero-dots {
+        left: 20px;
+        bottom: 24px;
+
+        transform: none;
+    }
+
+}
+
+
+/* ============================================================
+   MÓVIL
+   ============================================================ */
+
+@media
+(max-width: 480px) {
+
+    .korix-hero {
+        height: calc(100svh - 140px);
+
+        min-height: 500px;
+        max-height: 620px;
+
+        border-radius: 18px;
+    }
+
+
+    .hero-slide__content {
+        padding:
+            0
+            17px;
+    }
+
+
+    .hero-slide__tag {
+        min-height: 30px;
+
+        padding:
+            0
+            12px;
+
+        margin-bottom: 13px;
+
+        font-size: 10px;
+    }
+
+
+    .hero-slide__title {
+        max-width: 100%;
+
+        margin-bottom: 12px;
+
+        font-size: 31px;
+
+        line-height: 1.05;
+    }
+
+
+    .hero-slide__description {
+        max-width: 100%;
+
+        margin-bottom: 18px;
+
+        font-size: 13px;
+
+        line-height: 1.55;
+    }
+
+
+    .hero-slide__btn {
+        min-height: 43px;
+
+        padding:
+            0
+            19px;
+
+        border-radius: 12px;
+
+        font-size: 12px;
+    }
+
+
+    .hero-nav {
+        right: 14px;
+        bottom: 18px;
+    }
+
+
+    .hero-nav__arrow {
+        width: 35px;
+        height: 35px;
+    }
+
+
+    .hero-dots {
+        left: 16px;
+        bottom: 21px;
+
+        gap: 7px;
+    }
+
+
+    .hero-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media
+(prefers-reduced-motion: reduce) {
+
+    .hero-slide,
+    .hero-slide__bg,
+    .hero-slide__tag,
+    .hero-slide__title,
+    .hero-slide__description,
+    .hero-slide__btn {
+        animation: none;
+        transition: none;
+    }
+
+
+    .hero-slide.is-active
+    .hero-slide__tag,
+    .hero-slide.is-active
+    .hero-slide__title,
+    .hero-slide.is-active
+    .hero-slide__description,
+    .hero-slide.is-active
+    .hero-slide__btn {
+        opacity: 1;
+
+        transform: none;
+    }
+
+}

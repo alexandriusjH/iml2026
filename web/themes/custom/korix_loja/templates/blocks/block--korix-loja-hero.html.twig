@@ -1,0 +1,185 @@
+{#
+/**
+ * @file
+ * Korix Loja - Hero principal.
+ *
+ * Bloque Drupal:
+ *   korix_loja_hero
+ *
+ * Región Drupal:
+ *   highlighted
+ *
+ * Block Content:
+ *   Hero — Nueva portada Korix
+ *
+ * El contenido es administrado desde Drupal.
+ * Korix controla únicamente presentación y comportamiento.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+
+{# ============================================================
+   BLOQUE DRUPAL
+   ============================================================ #}
+
+<div{{ attributes.addClass('korix-hero-block') }}>
+
+  {#
+    MUY IMPORTANTE:
+    title_prefix / title_suffix mantienen los enlaces
+    contextuales de Drupal, incluido el lápiz de edición.
+  #}
+
+  {{ title_prefix }}
+
+  {% if label %}
+
+    <h2{{ title_attributes.addClass('visually-hidden') }}>
+      {{ label }}
+    </h2>
+
+  {% endif %}
+
+  {{ title_suffix }}
+
+
+  {# ============================================================
+     HERO
+     ============================================================ #}
+
+  <section
+    class="korix-hero"
+    aria-label="{{ 'Información destacada'|t }}"
+  >
+
+    <div
+      class="hero-slider"
+      data-korix-hero
+    >
+
+
+      {# ========================================================
+         SLIDES
+         Drupal renderiza aquí los nodos hero_slide seleccionados
+         en field_hero_slides.
+         ======================================================== #}
+
+      <div class="hero-slides">
+
+        {{ content.field_hero_slides }}
+
+      </div>
+
+
+      {# ========================================================
+         NAVEGACIÓN
+         ======================================================== #}
+
+      <div class="hero-nav">
+
+
+        {# Contador #}
+
+        <div class="hero-nav__counter">
+
+          <span class="hero-nav__current">
+            01
+          </span>
+
+          <span class="hero-nav__separator">
+            /
+          </span>
+
+          <span class="hero-nav__total">
+            00
+          </span>
+
+        </div>
+
+
+        {# Flechas #}
+
+        <div class="hero-nav__arrows">
+
+          <button
+            type="button"
+            class="
+              hero-nav__arrow
+              hero-nav__arrow--prev
+            "
+            aria-label="{{ 'Slide anterior'|t }}"
+          >
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline
+                points="15 18 9 12 15 6"
+              />
+            </svg>
+
+          </button>
+
+
+          <button
+            type="button"
+            class="
+              hero-nav__arrow
+              hero-nav__arrow--next
+            "
+            aria-label="{{ 'Slide siguiente'|t }}"
+          >
+
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline
+                points="9 18 15 12 9 6"
+              />
+            </svg>
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      {# ========================================================
+         DOTS
+
+         hero.js los generará según la cantidad real de slides.
+         ======================================================== #}
+
+      <div
+        class="hero-dots"
+        role="tablist"
+        aria-label="{{ 'Seleccionar slide'|t }}"
+        data-hero-dots
+      ></div>
+
+
+    </div>
+
+  </section>
+
+</div>

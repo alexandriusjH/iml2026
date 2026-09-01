@@ -1,0 +1,142 @@
+{#
+/**
+ * @file
+ * Korix Loja - Plantilla general reutilizable.
+ *
+ * Se utiliza como fallback para páginas que no poseen
+ * una plantilla especializada.
+ *
+ * Todo el contenido procede de Drupal.
+ *
+ * Marca: Korix
+ */
+#}
+
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+{% include '@korix_loja/pages/page_header.twig' %}
+
+<div class="korix-general-page">
+
+  {% if page.breadcrumb %}
+    <div class="korix-general-page__breadcrumb">
+      <div class="korix-container">
+        {{ page.breadcrumb }}
+      </div>
+    </div>
+  {% endif %}
+
+  {# KORIX_NATIVE_GENERAL_HERO_REGION #}
+  {% if page.general_hero %}
+    <section class="korix-general-page__native-hero">
+      {{ page.general_hero }}
+    </section>
+  {% else %}
+  {% if korix_general_hero %}
+    <header
+      class="korix-general-page__hero korix-general-page__hero--drupal contextual-region"
+      {% if korix_general_hero_bg %}
+        style="--korix-general-hero-bg: url('{{ korix_general_hero_bg|escape('html_attr') }}');"
+      {% endif %}
+    >
+
+      {% if korix_general_hero_edit_url %}
+        <div class="korix-general-page__hero-edit">
+          <a href="{{ korix_general_hero_edit_url }}"
+             title="{{ 'Editar Hero'|t }}"
+             aria-label="{{ 'Editar Hero'|t }}">
+            <i class="bi bi-pencil"></i>
+          </a>
+        </div>
+      {% endif %}
+      <div class="contextual">
+        {{ korix_general_hero_contextual }}
+      </div>
+      {{ korix_general_hero }}
+    </header>
+  {% else %}
+    <header
+      class="korix-general-page__hero"
+      {% if korix_general_hero_image %}
+        style="--korix-general-hero-image: url('{{ korix_general_hero_image|escape('html_attr') }}');"
+      {% endif %}
+    >
+      <div class="korix-container">
+
+        {% if page.content.korix_loja_page_title %}
+          <div class="korix-general-page__title">
+            {{ page.content.korix_loja_page_title }}
+          </div>
+        {% endif %}
+
+      </div>
+    </header>
+  {% endif %}
+  {% endif %}
+
+  {% if page.help %}
+    <div class="korix-container korix-general-page__help">
+      {{ page.help }}
+    </div>
+  {% endif %}
+
+  <main
+    id="main-content"
+    class="korix-general-page__main"
+    role="main"
+  >
+    <div class="korix-container">
+
+      <div class="
+        korix-general-page__layout
+        {% if not page.general_sidebar %}korix-general-page__layout--single{% endif %}
+      ">
+
+        {% if page.content.korix_loja_content %}
+          <section class="korix-general-page__content">
+            {{ page.content.korix_loja_content }}
+          </section>
+        {% elseif korix_general_node_content %}
+          <section class="korix-general-page__content">
+            {{ korix_general_node_content }}
+          </section>
+        {% else %}
+          {% set fallback_content = page.content|without(
+            'korix_loja_page_title',
+            'korix_loja_local_tasks'
+          ) %}
+          {% if fallback_content|striptags|trim %}
+            <section class="korix-general-page__content">
+              {{ fallback_content }}
+            </section>
+          {% endif %}
+        {% endif %}
+
+        {% if page.general_sidebar %}
+          <aside
+            class="korix-general-page__sidebar"
+            role="complementary"
+          >
+            {{ page.general_sidebar }}
+          </aside>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </main>
+
+</div>
+
+{% if page.footer.korix_loja_footer %}
+  <div class="korix-footer-region">
+    {{ page.footer.korix_loja_footer }}
+  </div>
+{% elseif page.footer %}
+  {{ page.footer }}
+{% endif %}

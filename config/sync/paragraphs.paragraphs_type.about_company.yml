@@ -1,0 +1,17 @@
+uuid: e23ee371-5fa1-4a1e-99f7-4c9ef5eca3c6
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: 38j9yiQkWoyllqgN1riSASDgjtn3aiqv_rr1LGfT2bQ
+id: about_company
+label: 'About company'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

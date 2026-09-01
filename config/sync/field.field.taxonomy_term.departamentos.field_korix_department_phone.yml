@@ -1,0 +1,21 @@
+uuid: f139dd53-a657-46cb-b135-0bca5af5a65e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_department_phone
+    - taxonomy.vocabulary.departamentos
+  module:
+    - telephone
+id: taxonomy_term.departamentos.field_korix_department_phone
+field_name: field_korix_department_phone
+entity_type: taxonomy_term
+bundle: departamentos
+label: Teléfono
+description: 'Número telefónico de contacto del departamento.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

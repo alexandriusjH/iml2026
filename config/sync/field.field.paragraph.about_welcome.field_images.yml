@@ -1,0 +1,30 @@
+uuid: 04af7f2c-c0ee-464e-a036-f577b0ae3169
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_images
+    - media.type.image
+    - paragraphs.paragraphs_type.about_welcome
+_core:
+  default_config_hash: BCG6-OIwPm3QoGcQ3SiAHN3cXNLWHD1e32t_C2YE-Go
+id: paragraph.about_welcome.field_images
+field_name: field_images
+entity_type: paragraph
+bundle: about_welcome
+label: Imágenes
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

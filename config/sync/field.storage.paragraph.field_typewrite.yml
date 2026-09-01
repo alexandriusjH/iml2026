@@ -1,0 +1,23 @@
+uuid: 347eccc5-eaaf-4a0b-9713-bab55e1dea95
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: EJC2c7foPFdAu9DnDbP6vJSfU0xLC5ke4iS1NH9bIsM
+id: paragraph.field_typewrite
+field_name: field_typewrite
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,17 @@
+uuid: 93fc8d5c-994f-48ce-98ee-a224e41d80ff
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: qp3whhufbO2NRWiv1DNvNeOo6eElPcpKFAhA_1qvEkY
+id: socials
+label: Socials
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

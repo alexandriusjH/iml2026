@@ -1,0 +1,21 @@
+uuid: 22643370-eae7-4795-9973-adb2a5cab6ca
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.team_dark_gray
+_core:
+  default_config_hash: Ph2NbjyRKt8RZBaE18cP9RvzU6yLFwFIrTpLciMqo5A
+id: paragraph.team_dark_gray.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: team_dark_gray
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: 7b90ba1c-f56a-4d0a-826b-1d94e610af2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_order
+    - node.type.hero_slide
+id: node.hero_slide.field_order
+field_name: field_order
+entity_type: node
+bundle: hero_slide
+label: 'Orden del slide'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 999
+  prefix: ''
+  suffix: ''
+field_type: integer

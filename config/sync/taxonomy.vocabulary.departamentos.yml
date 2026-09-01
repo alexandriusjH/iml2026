@@ -1,0 +1,9 @@
+uuid: 8c1d6655-a858-4ef5-8fb7-5a048e469acb
+langcode: en
+status: true
+dependencies: {  }
+name: Departamentos
+vid: departamentos
+description: 'Departamentos o dependencias del GAD Municipal de Loja'
+weight: 0
+new_revision: false

@@ -1,0 +1,997 @@
+/**
+ * ============================================================
+ * KORIX LOJA
+ * HEADER INSTITUCIONAL
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ * ============================================================
+ */
+
+
+/* ============================================================
+   VARIABLES EXCLUSIVAS DEL HEADER
+   ============================================================ */
+
+:root {
+    --korix-header-blue: #0d3474;
+    --korix-header-blue-dark: #071d47;
+    --korix-header-text: #172844;
+
+    --korix-header-border:
+        rgba(211, 222, 235, 0.88);
+
+    --korix-header-glass:
+        rgba(255, 255, 255, 0.94);
+
+    --korix-header-radius: 22px;
+
+    --korix-header-shadow:
+        0 18px 50px rgba(15, 44, 83, 0.10);
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.korix-header {
+    position: relative;
+    z-index: 1200;
+
+    width: 100%;
+
+    background: var(--korix-background);
+}
+
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+
+.korix-header__topbar {
+    width: 100%;
+
+    background:
+        linear-gradient(
+            100deg,
+            var(--korix-header-blue-dark),
+            var(--korix-header-blue)
+        );
+}
+
+
+#block-korix-loja-soft-themea-topbar {
+    width: 100%;
+}
+
+
+.korix-topbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /*
+     * MISMO ANCHO GLOBAL DE TODA LA PÁGINA.
+     */
+    width: min(
+        calc(
+            100%
+            -
+            (
+                var(--korix-side-space)
+                *
+                2
+            )
+        ),
+        var(--korix-max-width)
+    );
+
+    min-height: 42px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    gap: 24px;
+
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+.korix-topbar-info {
+    display: flex;
+    align-items: center;
+
+    gap: 26px;
+
+    min-width: 0;
+}
+
+
+.korix-topbar-item {
+    color: rgba(255, 255, 255, 0.87);
+
+    white-space: nowrap;
+
+    text-decoration: none;
+}
+
+
+a.korix-topbar-item:hover {
+    color: #ffffff;
+}
+
+
+.korix-topbar-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    margin-left: auto;
+}
+
+
+.korix-follow-label {
+    color: rgba(255, 255, 255, 0.70);
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   REDES SOCIALES
+   ============================================================ */
+
+.social-icons {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+}
+
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.11);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    text-decoration: none;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+
+.social-icons a:hover {
+    background:
+        rgba(255, 255, 255, 0.18);
+
+    transform: translateY(-2px);
+}
+
+
+/* ------------------------------------------------------------
+   Iconos SVG de las redes sociales de la topbar.
+   El bloque Drupal solo imprime la clase (sin glifo),
+   así que el icono se inyecta desde CSS.
+   ------------------------------------------------------------ */
+
+.social-icons a {
+    background-size:
+        15px
+        15px;
+
+    background-repeat: no-repeat;
+
+    background-position: center;
+}
+
+.social-icons a.s-tw {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/%3E%3C/svg%3E");
+}
+
+.social-icons a.s-fb {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/%3E%3C/svg%3E");
+}
+
+.social-icons a.s-ig {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' ry='5'/%3E%3Cpath d='M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z'/%3E%3Cline x1='17.5' y1='6.5' x2='17.51' y2='6.5'/%3E%3C/svg%3E");
+}
+
+.social-icons a.s-yt {
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'%3E%3Cpath d='M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z'/%3E%3Cpolygon points='9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02' fill='%23ff0000'/%3E%3C/svg%3E");
+}
+
+
+/* ============================================================
+   CABECERA PRINCIPAL
+   ============================================================ */
+
+.korix-header__main {
+    width: 100%;
+
+    /*
+     * Ya NO usamos padding horizontal aquí.
+     * El ancho horizontal lo controla
+     * --korix-side-space.
+     */
+    padding:
+        16px
+        0
+        15px;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   LOGO + MENÚ + BUSCADOR
+   ============================================================ */
+
+.korix-header__main-inner {
+    display: grid;
+
+    /*
+     * Escritorio:
+     *
+     * 190px = logo
+     * 1fr   = 9 menús
+     * 220px = buscador
+     */
+    grid-template-columns:
+        190px
+        minmax(0, 1fr)
+        220px;
+
+    grid-template-areas:
+        "branding navigation search";
+
+    align-items: center;
+
+    /*
+     * MISMO ANCHO GLOBAL DEL SITIO.
+     */
+    width: min(
+        calc(
+            100%
+            -
+            (
+                var(--korix-side-space)
+                *
+                2
+            )
+        ),
+        var(--korix-max-width)
+    );
+
+    min-height: 88px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    border:
+        1px solid
+        var(--korix-header-border);
+
+    border-radius:
+        var(--korix-header-radius);
+
+    background:
+        var(--korix-header-glass);
+
+    box-shadow:
+        var(--korix-header-shadow);
+
+    backdrop-filter:
+        blur(24px);
+
+    -webkit-backdrop-filter:
+        blur(24px);
+
+    overflow: visible;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   BRANDING / CONTENEDOR DEL LOGO
+   ============================================================ */
+
+.korix-header__branding {
+    grid-area: branding;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    /*
+     * El último valor mueve el logo hacia la derecha.
+     *
+     * arriba derecha abajo izquierda
+     */
+    padding:
+        9px
+        8px
+        9px
+        24px;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   BLOQUE DRUPAL DEL LOGO
+   ============================================================ */
+
+#block-korix-loja-site-branding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   ENLACE DEL LOGO
+   ============================================================ */
+
+.korix-branding-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   IMAGEN DEL LOGO
+   ============================================================ */
+
+.korix-branding-logo__image {
+    display: block !important;
+
+    width: 135px !important;
+    max-width: 135px !important;
+
+    height: 62px !important;
+    max-height: 62px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+
+/* Protección contra CSS antiguo de Drupal */
+
+.korix-header
+#block-korix-loja-site-branding
+img {
+    display: block !important;
+
+    width: 135px !important;
+    max-width: 135px !important;
+
+    height: 62px !important;
+    max-height: 62px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+
+/* ============================================================
+   NAVEGACIÓN
+   ============================================================ */
+
+.primary-navigation {
+    grid-area: navigation;
+
+    position: relative;
+    z-index: 1400;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 86px;
+
+    margin: 0;
+
+    padding:
+        0
+        8px;
+
+    box-sizing: border-box;
+}
+
+
+#block-korix-loja-superfish-main {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   BUSCADOR
+   ============================================================ */
+
+.korix-header__search {
+    grid-area: search;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding:
+        10px
+        10px
+        10px
+        4px;
+
+    box-sizing: border-box;
+}
+
+
+#block-korix-loja-search-form-wide {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+#block-korix-loja-search-form-wide form {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+#block-korix-loja-search-form-wide
+.form-item {
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+#block-korix-loja-search-form-wide
+input[type="search"] {
+    display: block;
+
+    width: 100%;
+    height: 43px;
+
+    margin: 0;
+
+    padding:
+        0
+        13px;
+
+    box-sizing: border-box;
+
+    border:
+        1px solid
+        #d7e0eb;
+
+    border-right: 0;
+
+    border-radius:
+        14px
+        0
+        0
+        14px;
+
+    outline: none;
+
+    background: #f8fafc;
+
+    color:
+        var(--korix-header-text);
+
+    font-size: 13px;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease;
+}
+
+
+#block-korix-loja-search-form-wide
+input[type="search"]:focus {
+    border-color:
+        #5793e4;
+
+    background:
+        #ffffff;
+}
+
+
+#block-korix-loja-search-form-wide
+.form-actions {
+    flex: 0 0 auto;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+#block-korix-loja-search-form-wide
+input[type="submit"] {
+    height: 43px;
+
+    margin: 0;
+
+    padding:
+        0
+        16px;
+
+    border: 0;
+
+    border-radius:
+        0
+        14px
+        14px
+        0;
+
+    background:
+        #103f86;
+
+    color:
+        #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+
+#block-korix-loja-search-form-wide
+input[type="submit"]:hover {
+    background:
+        #0c5dc9;
+}
+
+
+/* ============================================================
+   DESKTOP GRANDE
+   1440px EN ADELANTE
+   ============================================================ */
+
+@media (min-width: 1440px) {
+
+    .korix-header__main-inner {
+        grid-template-columns:
+            200px
+            minmax(0, 1fr)
+            240px;
+    }
+
+
+    .korix-header__branding {
+        padding:
+            9px
+            8px
+            9px
+            30px;
+    }
+
+
+    .korix-branding-logo__image,
+    .korix-header
+    #block-korix-loja-site-branding
+    img {
+        width:
+            145px !important;
+
+        max-width:
+            145px !important;
+
+        height:
+            64px !important;
+
+        max-height:
+            64px !important;
+    }
+
+}
+
+
+/* ============================================================
+   LAPTOP
+   1200px - 1439px
+   ============================================================ */
+
+@media
+(min-width: 1200px)
+and
+(max-width: 1439px) {
+
+    /*
+     * No cambiamos el ancho exterior.
+     *
+     * --korix-side-space se encarga
+     * de mantener la alineación.
+     */
+
+    .korix-header__main-inner {
+        grid-template-columns:
+            185px
+            minmax(0, 1fr)
+            205px;
+    }
+
+
+    .korix-header__branding {
+        padding:
+            9px
+            6px
+            9px
+            24px;
+    }
+
+
+    .korix-branding-logo__image,
+    .korix-header
+    #block-korix-loja-site-branding
+    img {
+        width:
+            130px !important;
+
+        max-width:
+            130px !important;
+
+        height:
+            58px !important;
+
+        max-height:
+            58px !important;
+    }
+
+
+    .korix-header__search {
+        padding-right: 8px;
+    }
+
+}
+
+
+/* ============================================================
+   TABLET
+   MENÚ RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1199px) {
+
+    .korix-header__main {
+        padding:
+            12px
+            0;
+    }
+
+
+    .korix-header__main-inner {
+        grid-template-columns:
+            minmax(180px, 1fr)
+            auto;
+
+        grid-template-areas:
+            "branding navigation"
+            "search search";
+
+        min-height: 0;
+
+        border-radius: 20px;
+    }
+
+
+    .korix-header__branding {
+        min-height: 72px;
+
+        justify-content:
+            flex-start;
+
+        padding:
+            8px
+            14px
+            8px
+            24px;
+    }
+
+
+    #block-korix-loja-site-branding {
+        justify-content:
+            flex-start;
+    }
+
+
+    .korix-branding-logo {
+        justify-content:
+            flex-start;
+    }
+
+
+    .korix-branding-logo__image,
+    .korix-header
+    #block-korix-loja-site-branding
+    img {
+        width:
+            135px !important;
+
+        max-width:
+            135px !important;
+
+        height:
+            54px !important;
+
+        max-height:
+            54px !important;
+    }
+
+
+    .primary-navigation {
+        min-height: 72px;
+
+        justify-content:
+            flex-end;
+
+        padding:
+            8px
+            14px;
+    }
+
+
+    .korix-header__search {
+        min-height: 58px;
+
+        padding:
+            0
+            14px
+            13px;
+    }
+
+}
+
+
+/* ============================================================
+   MÓVIL
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+    .korix-topbar-content {
+        min-height: 38px;
+    }
+
+
+    .korix-topbar-info {
+        gap: 12px;
+    }
+
+
+    .korix-topbar-item {
+        font-size: 10px;
+    }
+
+
+    .korix-follow-label {
+        display: none;
+    }
+
+
+    .social-icons {
+        gap: 4px;
+    }
+
+
+    .social-icons a {
+        width: 26px;
+        height: 26px;
+    }
+
+
+    .korix-header__main {
+        padding:
+            10px
+            0;
+    }
+
+
+    .korix-header__main-inner {
+        grid-template-columns:
+            minmax(145px, 1fr)
+            auto;
+
+        grid-template-areas:
+            "branding navigation"
+            "search search";
+    }
+
+
+    .korix-header__branding {
+        min-height: 66px;
+
+        padding:
+            8px
+            8px
+            8px
+            16px;
+    }
+
+
+    .korix-branding-logo__image,
+    .korix-header
+    #block-korix-loja-site-branding
+    img {
+        width:
+            115px !important;
+
+        max-width:
+            115px !important;
+
+        height:
+            48px !important;
+
+        max-height:
+            48px !important;
+    }
+
+
+    .primary-navigation {
+        min-height: 66px;
+
+        padding:
+            8px
+            10px;
+    }
+
+
+    .korix-header__search {
+        padding:
+            0
+            10px
+            11px;
+    }
+
+}
+
+
+/* ============================================================
+   MÓVIL PEQUEÑO
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .korix-topbar-item:nth-child(3) {
+        display: none;
+    }
+
+
+    .social-icons a {
+        width: 24px;
+        height: 24px;
+    }
+
+
+    .korix-header__main-inner {
+        grid-template-columns:
+            minmax(120px, 1fr)
+            auto;
+    }
+
+
+    .korix-header__branding {
+        padding:
+            7px
+            6px
+            7px
+            13px;
+    }
+
+
+    .korix-branding-logo__image,
+    .korix-header
+    #block-korix-loja-site-branding
+    img {
+        width:
+            100px !important;
+
+        max-width:
+            100px !important;
+
+        height:
+            43px !important;
+
+        max-height:
+            43px !important;
+    }
+
+
+    #block-korix-loja-search-form-wide
+    input[type="submit"] {
+        padding-inline:
+            12px;
+    }
+
+}
+
+
+/* ============================================================
+   SEGURIDAD RESPONSIVE
+   ============================================================ */
+
+.korix-header,
+.korix-header__main,
+.korix-header__main-inner,
+.korix-header__branding,
+.primary-navigation,
+.korix-header__search {
+    box-sizing: border-box;
+
+    max-width: 100%;
+}

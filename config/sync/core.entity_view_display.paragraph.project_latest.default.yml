@@ -1,0 +1,57 @@
+uuid: 5bfbb413-80ae-444d-a8d1-d5806fd4a1d5
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_latest.field_hilite_black
+    - field.field.paragraph.project_latest.field_hilite_strong
+    - field.field.paragraph.project_latest.field_title
+    - field.field.paragraph.project_latest.field_view
+    - paragraphs.paragraphs_type.project_latest
+  module:
+    - viewsreference
+_core:
+  default_config_hash: NJ-Z7ojF1-ReJ8nvZS1RjdfZUPLHVowGnyH05Ku1PtU
+id: paragraph.project_latest.default
+targetEntityType: paragraph
+bundle: project_latest
+mode: default
+content:
+  field_hilite_black:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_hilite_strong:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        block: block
+        default: '0'
+        page: '0'
+        feed: '0'
+        embed: '0'
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

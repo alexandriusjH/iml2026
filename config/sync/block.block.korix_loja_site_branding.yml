@@ -1,0 +1,25 @@
+uuid: 24edee00-cbf8-4f94-9b64-6865fa1b84b8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: lE5hyDUbMWVcRxvlVMAwguAJFBiZH2Xf-59wmBIq9co
+id: korix_loja_site_branding
+theme: korix_loja
+region: header
+weight: -20
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

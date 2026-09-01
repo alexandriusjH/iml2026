@@ -1,0 +1,17 @@
+uuid: c6416ab9-795b-44bb-a042-537e7eb554c3
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: rHxuJjT_rh9KamI9xJTTp-gqLM0EOfDzU4HgTbDric0
+id: about_welcome
+label: 'About welcome'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

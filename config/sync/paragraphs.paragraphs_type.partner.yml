@@ -1,0 +1,17 @@
+uuid: 3a8a3ee3-0b19-45d1-a888-0c963c04cddb
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: cB2-fx4ZC7tAGyc1Sk0PJ54Y217w4V_w4-CtO1fSPYU
+id: partner
+label: Partner
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

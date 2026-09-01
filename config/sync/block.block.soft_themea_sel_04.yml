@@ -1,0 +1,25 @@
+uuid: 645e029a-5d09-4bf9-8c9a-0c67f5dd74ff
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f4441c28-ffe4-4a69-a3ce-7957a2bfcacc'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: soft_themea_sel_04
+theme: korix_loja
+region: seccion_one
+weight: 3
+provider: null
+plugin: 'block_content:f4441c28-ffe4-4a69-a3ce-7957a2bfcacc'
+settings:
+  id: 'block_content:f4441c28-ffe4-4a69-a3ce-7957a2bfcacc'
+  label: 'Servicio en línea: Infracciones'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,17 @@
+uuid: cb35a649-b895-40b4-8a84-d7c4c329c197
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: uTxuFOHmfgOIXhTlDQg7larWerpbUUcjFCcYS_CvyWs
+name: card_400x270
+label: 'Card (400x270)'
+effects:
+  2fe74ab2-38a4-4a5c-9f4c-3d06f3142f79:
+    uuid: 2fe74ab2-38a4-4a5c-9f4c-3d06f3142f79
+    id: image_scale_and_crop
+    weight: 2
+    data:
+      width: 400
+      height: 270
+      anchor: center-center

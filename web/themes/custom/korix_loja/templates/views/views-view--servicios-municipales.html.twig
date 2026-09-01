@@ -1,0 +1,20 @@
+{#
+  @file
+  Template para la View Servicios Municipales.
+#}
+
+{{ header }}
+
+<div{{ attributes.addClass('views-element-container') }}>
+  {% if rows %}
+    {{ rows }}
+  {% endif %}
+
+  {% if empty %}
+    <div class="alert alert-info">
+      {{ empty }}
+    </div>
+  {% endif %}
+</div>
+
+{{ footer }}

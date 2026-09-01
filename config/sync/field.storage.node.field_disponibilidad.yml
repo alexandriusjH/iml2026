@@ -1,0 +1,33 @@
+uuid: 87910c5e-86ca-4388-9263-a41604535640
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_disponibilidad
+field_name: field_disponibilidad
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: abierto
+      label: Abierto
+    -
+      value: requiere_cita
+      label: 'Requiere cita'
+    -
+      value: cerrado
+      label: Cerrado
+    -
+      value: suspendido
+      label: 'Temporalmente suspendido'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

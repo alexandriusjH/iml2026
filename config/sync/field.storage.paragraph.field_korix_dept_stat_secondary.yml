@@ -1,0 +1,19 @@
+uuid: e47d96a5-0273-47ac-aff9-bf6cc3653735
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_korix_dept_stat_secondary
+field_name: field_korix_dept_stat_secondary
+entity_type: paragraph
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: 397a8b7e-0e4b-4381-9a87-ebde80b0a2c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+    - search
+    - system
+    - taxonomy
+id: patronato
+label: patronato
+weight: 2
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'administer taxonomy'
+  - 'delete own page content'
+  - 'edit own page content'
+  - 'search content'
+  - 'view the administration theme'

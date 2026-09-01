@@ -1,0 +1,24 @@
+uuid: c88c6e04-91b5-479e-a03f-a3f919f37861
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_order.commerce_order_item_type.impuestos_ot
+    - field.storage.commerce_order_item.field_fecha
+  module:
+    - datetime
+id: commerce_order_item.impuestos_ot.field_fecha
+field_name: field_fecha
+entity_type: commerce_order_item
+bundle: impuestos_ot
+label: Fecha
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    default_date_type: now
+    default_date: now
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,24 @@
+uuid: eea62f30-6803-4428-9132-ee59182a4b40
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_councilors
+    - node.type.korix_authority
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_councilors
+field_name: field_korix_councilors
+entity_type: paragraph
+bundle: korix_authorities_page
+label: Concejales
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      - korix_authority
+field_type: entity_reference

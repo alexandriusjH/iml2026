@@ -1,0 +1,25 @@
+uuid: 2da2eb29-ba65-436e-8891-e0ba67f8b5c9
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:c81ba9fc-46cc-479a-b1c3-53255b944ba6'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_sm_11
+theme: korix_loja
+region: content
+weight: 10
+provider: null
+plugin: 'block_content:c81ba9fc-46cc-479a-b1c3-53255b944ba6'
+settings:
+  id: 'block_content:c81ba9fc-46cc-479a-b1c3-53255b944ba6'
+  label: 'Servicio municipal: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

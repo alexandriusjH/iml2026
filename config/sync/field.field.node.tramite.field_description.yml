@@ -1,0 +1,19 @@
+uuid: 7d52e931-05d1-4b49-9a55-69b99566f033
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.tramite
+id: node.tramite.field_description
+field_name: field_description
+entity_type: node
+bundle: tramite
+label: Descripción
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

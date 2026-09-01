@@ -1,0 +1,27 @@
+uuid: 43306204-d52c-4737-b1cc-0705986af405
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - captcha
+    - comment
+    - filter
+    - node
+    - search
+    - system
+id: vivem
+label: vivem
+weight: 0
+is_admin: null
+permissions:
+  - 'access content'
+  - 'administer filters'
+  - 'create page content'
+  - 'delete own page content'
+  - 'edit own page content'
+  - 'post comments'
+  - 'search content'
+  - 'skip CAPTCHA'
+  - 'view the administration theme'

@@ -1,0 +1,21 @@
+uuid: 57eb9dd1-ea10-40b3-866f-172ac9fd1f25
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_position
+    - paragraphs.paragraphs_type.testimonial_item
+_core:
+  default_config_hash: txV_fmYLMVO944UNOR8pI95sDAv9mOaU8HDfI_iB9TU
+id: paragraph.testimonial_item.field_position
+field_name: field_position
+entity_type: paragraph
+bundle: testimonial_item
+label: Posición
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

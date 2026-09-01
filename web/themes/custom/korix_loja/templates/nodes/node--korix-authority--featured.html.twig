@@ -1,0 +1,109 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Autoridad destacada (Alcalde/Prefecto/Dignidad).
+ *
+ * Tarjeta principal reutilizable para la página de Autoridades.
+ * Todo el contenido (imagen, nombre, cargo, periodo, contacto y
+ * enlaces) se administra desde Drupal; esta plantilla solo controla
+ * la presentación. Los elementos vacíos no se imprimen.
+ *
+ * Marca: Korix
+ */
+#}
+
+{% set korix_media  = node.field_korix_image.entity %}
+{% set korix_imagen = (korix_media and korix_media.field_media_image.entity)
+  ? korix_media.field_media_image.entity : null %}
+
+<article class="korix-authority korix-authority--featured">
+
+  {% if korix_imagen %}
+    <div class="korix-authority__media">
+      <img
+        class="korix-authority__img"
+        src="{{ file_url(korix_imagen.uri.value) }}"
+        alt="{{ korix_media.field_media_image.alt|default(node.label) }}"
+        loading="lazy"
+      >
+    </div>
+  {% endif %}
+
+  <div class="korix-authority__body">
+
+    {% if node.field_korix_position.value is not empty %}
+      <p class="korix-authority__role">
+        {{ node.field_korix_position.value }}
+      </p>
+    {% endif %}
+
+    <h3 class="korix-authority__name">
+      {{ node.label }}
+    </h3>
+
+    {% if node.field_korix_period.value is not empty %}
+      <p class="korix-authority__period">
+        {{ node.field_korix_period.value }}
+      </p>
+    {% endif %}
+
+    <dl class="korix-authority__contacts">
+
+      {% if node.field_korix_email.value is not empty %}
+        <div class="korix-authority__contact">
+          <dt class="korix-authority__contact-label">{{ 'Correo'|t }}</dt>
+          <dd class="korix-authority__contact-value">
+            <a href="mailto:{{ node.field_korix_email.value }}">
+              {{ node.field_korix_email.value }}
+            </a>
+          </dd>
+        </div>
+      {% endif %}
+
+      {% if node.field_korix_phone.value is not empty %}
+        <div class="korix-authority__contact">
+          <dt class="korix-authority__contact-label">{{ 'Teléfono'|t }}</dt>
+          <dd class="korix-authority__contact-value">
+            {{ node.field_korix_phone.value }}
+          </dd>
+        </div>
+      {% endif %}
+
+      {% if node.field_korix_schedule.value is not empty %}
+        <div class="korix-authority__contact">
+          <dt class="korix-authority__contact-label">{{ 'Horario'|t }}</dt>
+          <dd class="korix-authority__contact-value">
+            {{ node.field_korix_schedule.value }}
+          </dd>
+        </div>
+      {% endif %}
+
+    </dl>
+
+    <div class="korix-authority__actions">
+
+      {% if node.field_korix_profile_link.0.url is not empty %}
+        <a
+          class="korix-authority__btn"
+          href="{{ node.field_korix_profile_link.0.url }}"
+          {{ node.field_korix_profile_link.0.target ? 'target="_blank" rel="noopener"' }}
+        >
+          {{ node.field_korix_profile_link.0.title|default('Perfil') }}
+        </a>
+      {% endif %}
+
+      {% if node.field_korix_office_link.0.url is not empty %}
+        <a
+          class="korix-authority__btn korix-authority__btn--ghost"
+          href="{{ node.field_korix_office_link.0.url }}"
+          {{ node.field_korix_office_link.0.target ? 'target="_blank" rel="noopener"' }}
+        >
+          {{ node.field_korix_office_link.0.title|default('Oficina') }}
+        </a>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</article>

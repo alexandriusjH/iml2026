@@ -1,0 +1,25 @@
+uuid: 5f2f0299-e526-4096-b315-6169d5e1b737
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:eb5f1469-ebe3-4653-b6d0-d5f7c8eaf6ea'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_emp_04
+theme: soft_themeA
+region: seccion_four
+weight: 3
+provider: null
+plugin: 'block_content:eb5f1469-ebe3-4653-b6d0-d5f7c8eaf6ea'
+settings:
+  id: 'block_content:eb5f1469-ebe3-4653-b6d0-d5f7c8eaf6ea'
+  label: 'Empresa: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

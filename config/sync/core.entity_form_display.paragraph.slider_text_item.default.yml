@@ -1,0 +1,70 @@
+uuid: 098a328c-1613-4dca-a7ca-8377346e20a7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_text_item.field_image
+    - field.field.paragraph.slider_text_item.field_link
+    - field.field.paragraph.slider_text_item.field_slide_type
+    - field.field.paragraph.slider_text_item.field_sub_title
+    - field.field.paragraph.slider_text_item.field_text
+    - field.field.paragraph.slider_text_item.field_title
+    - paragraphs.paragraphs_type.slider_text_item
+  module:
+    - link
+    - media_library
+_core:
+  default_config_hash: BQTMBLIlt0QZBsy9vf_m4tRzSAwy6D5JA65u8JbnFgw
+id: paragraph.slider_text_item.default
+targetEntityType: paragraph
+bundle: slider_text_item
+mode: default
+content:
+  field_image:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_slide_type:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_sub_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 30
+      placeholder: ''
+    third_party_settings: {  }
+  field_text:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

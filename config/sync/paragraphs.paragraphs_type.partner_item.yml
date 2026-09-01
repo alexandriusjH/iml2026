@@ -1,0 +1,17 @@
+uuid: 9eeb7df6-35ad-4182-b230-bc9b2aea5e03
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: K1X1n_CO7ycgYTnr4nj3cohj_ki0zuAO1nNA8Q3MZfc
+id: partner_item
+label: 'Partner item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

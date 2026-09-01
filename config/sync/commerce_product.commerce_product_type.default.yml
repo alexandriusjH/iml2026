@@ -1,0 +1,16 @@
+uuid: cb6e4676-4866-406b-a2e9-eaded9ef4a36
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hwJoqnxqBS0fPM3s6FccZ2bWaq9LneRYLzFk-wlJWjs
+id: default
+label: Default
+traits: {  }
+locked: false
+description: ''
+variationType: default
+variationTypes:
+  - impuesto_pv
+multipleVariations: true
+injectVariationFields: true

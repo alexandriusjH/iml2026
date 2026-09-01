@@ -1,0 +1,19 @@
+uuid: a1f7a6ac-20f8-41b2-845a-d33e6c7a4cfe
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - link
+id: block_content.field_twitter
+field_name: field_twitter
+entity_type: block_content
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

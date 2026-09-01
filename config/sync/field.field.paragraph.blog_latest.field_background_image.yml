@@ -1,0 +1,30 @@
+uuid: c5a644a5-0aef-495a-899e-0da988d6e3f6
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_background_image
+    - media.type.image
+    - paragraphs.paragraphs_type.blog_latest
+_core:
+  default_config_hash: rKGAfvMIO9IJsFQdAGHNcEaTki2pqcuVmpUh5yEyZj4
+id: paragraph.blog_latest.field_background_image
+field_name: field_background_image
+entity_type: paragraph
+bundle: blog_latest
+label: 'Background image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

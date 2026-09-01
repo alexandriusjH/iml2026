@@ -1,0 +1,57 @@
+uuid: 227b067e-19c5-493e-9103-6c74cc199667
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_korix_department_icon
+field_name: field_korix_department_icon
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: building
+      label: Edificio
+    -
+      value: administration
+      label: Administración
+    -
+      value: territory
+      label: Territorio
+    -
+      value: public_services
+      label: 'Servicios públicos'
+    -
+      value: social
+      label: 'Social y cultural'
+    -
+      value: security
+      label: Seguridad
+    -
+      value: environment
+      label: Ambiente
+    -
+      value: mobility
+      label: 'Movilidad y transporte'
+    -
+      value: technology
+      label: Tecnología
+    -
+      value: water
+      label: Agua
+    -
+      value: property
+      label: Propiedad
+    -
+      value: planning
+      label: Planificación
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

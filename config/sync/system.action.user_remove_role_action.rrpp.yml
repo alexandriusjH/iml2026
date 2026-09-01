@@ -1,0 +1,14 @@
+uuid: 6cf40e0f-bd80-43b2-9472-1c578d4dab72
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.rrpp
+  module:
+    - user
+id: user_remove_role_action.rrpp
+label: 'Remove the rrpp role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: rrpp

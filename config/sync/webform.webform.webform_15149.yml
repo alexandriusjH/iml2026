@@ -1,0 +1,137 @@
+uuid: 5b339611-c932-40ac-8cbf-346fbb434f9e
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_15149
+title: 'Denuncias - Regeneración Urbana'
+description: null
+categories: {  }
+elements: |-
+  ru_apellidos:
+    '#type': textfield
+    '#title': Apellidos
+    '#required': true
+  ru_nombres:
+    '#type': textfield
+    '#title': Nombres
+    '#required': true
+  ru_cedula_ruc:
+    '#type': textfield
+    '#title': Cedula/RUC
+    '#required': true
+  ru_telefono:
+    '#type': textfield
+    '#title': Telefóno
+    '#required': true
+  ru_celular:
+    '#type': textfield
+    '#title': Celular
+    '#required': true
+  correo_electronico:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  ru_direccion:
+    '#type': textfield
+    '#title': Dirección
+    '#required': true
+  nro_casa:
+    '#type': textfield
+    '#title': 'Nro Casa'
+    '#required': true
+  barrio:
+    '#type': textfield
+    '#title': Barrio
+    '#required': true
+  parroquia:
+    '#type': textfield
+    '#title': Parroquia
+    '#required': true
+  ciudad_canton:
+    '#type': textfield
+    '#title': Ciudad/Cantón
+    '#required': true
+  referencia:
+    '#type': textarea
+    '#title': 'Referencia del domicilio'
+    '#description': 'Junto A - Cerca de'
+    '#required': true
+  detalle_del_reclamo:
+    '#type': textarea
+    '#title': 'Detalle del reclamo'
+    '#required': true
+  adjuntar_cedula:
+    '#type': managed_file
+    '#max_filesize': 5.0
+    '#file_extensions': 'gif jpg jpeg png pdf'
+    '#title': 'Adjuntar Documentación'
+    '#description': 'Cédula, certificado de votación, Añadir certificados o documentos que respalden su petición'
+    '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por contactar con el Municipio de Loja</p>\r\n<p>Su solicitud ha sido recibida con &eacute;xito</p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: 'dbetancourt@loja.gob.ec,vmartinez@loja.gob.ec,djaramillo@loja.gob.ec'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Regeneración Urbana - Reclamos y Peticiones'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: true
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

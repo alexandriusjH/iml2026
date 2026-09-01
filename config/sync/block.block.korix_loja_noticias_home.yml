@@ -1,0 +1,29 @@
+uuid: 71d6257e-bba0-4ac9-b468-c41ebfbf8806
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.noticias_home
+  module:
+    - system
+    - views
+  theme:
+    - korix_loja
+id: korix_loja_noticias_home
+theme: korix_loja
+region: content
+weight: -70
+provider: null
+plugin: 'views_block:noticias_home-block'
+settings:
+  id: 'views_block:noticias_home-block'
+  label: 'Noticias y eventos'
+  label_display: ''
+  provider: views
+  views_label: 'Noticias y eventos'
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,27 @@
+uuid: 5380b373-9949-406b-adcd-75bf44e97b3b
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: d8EMlUe8K5NYb53WfSCeNcOWvHAxvyjFPR_Bf5dryqA
+id: loja25_main_menu
+theme: loja25
+region: primary_menu
+weight: -6
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

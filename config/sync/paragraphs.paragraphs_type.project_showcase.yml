@@ -1,0 +1,17 @@
+uuid: 0e71d0b2-c20d-461d-bb03-93f669f1a420
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: cHdL8UTM-2U0N3E4CaC6Rolgd8iBsqNeXXyRhMY_EbE
+id: project_showcase
+label: 'Project showcase'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

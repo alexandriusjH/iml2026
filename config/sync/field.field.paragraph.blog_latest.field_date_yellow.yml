@@ -1,0 +1,25 @@
+uuid: 4b2afe74-a267-4ba1-aeed-73a97e09f725
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_date_yellow
+    - paragraphs.paragraphs_type.blog_latest
+_core:
+  default_config_hash: StG_65PIjNpwmAo_-qyECeGextEz_CVplz18FeyPFM4
+id: paragraph.blog_latest.field_date_yellow
+field_name: field_date_yellow
+entity_type: paragraph
+bundle: blog_latest
+label: 'Date yellow'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Activado
+  off_label: Desactivado
+field_type: boolean

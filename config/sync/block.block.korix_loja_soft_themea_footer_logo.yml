@@ -1,0 +1,25 @@
+uuid: d302d4e5-69c7-4ccc-af29-010a3713b22d
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:a3d0ec31-6562-461a-97b0-ee5878330c60'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_footer_logo
+theme: korix_loja
+region: footer
+weight: 10
+provider: null
+plugin: 'block_content:a3d0ec31-6562-461a-97b0-ee5878330c60'
+settings:
+  id: 'block_content:a3d0ec31-6562-461a-97b0-ee5878330c60'
+  label: 'Logo + Redes Footer'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

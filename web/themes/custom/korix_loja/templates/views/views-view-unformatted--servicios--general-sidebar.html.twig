@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Korix Loja — Servicios / Sidebar general.
+ *
+ * Los datos proceden directamente de Drupal Views.
+ * Este template controla únicamente presentación.
+ *
+ * No afecta al Home ni a otros displays de Servicios.
+ */
+#}
+
+{% if rows %}
+  {% for row in rows %}
+    <div{{ row.attributes.addClass('servicio-card-wrapper') }}>
+      {{ row.content }}
+    </div>
+  {% endfor %}
+{% endif %}

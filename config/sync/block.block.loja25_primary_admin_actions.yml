@@ -1,0 +1,20 @@
+uuid: 44328616-b54c-4080-b7e8-4502e1cfde3d
+langcode: en
+status: true
+dependencies:
+  theme:
+    - loja25
+_core:
+  default_config_hash: 8MmUYBOlpBvEi3LmX2qiUmv5QU7UWEKAoDQK8aN80sw
+id: loja25_primary_admin_actions
+theme: loja25
+region: content
+weight: -6
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

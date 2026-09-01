@@ -1,0 +1,113 @@
+uuid: 3e7bfc97-01db-4cb1-a55c-904bcdd71c53
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_10693
+title: Denuncias
+description: null
+categories: {  }
+elements: |-
+  denuncias_nombre:
+    '#type': textfield
+    '#title_display': invisible
+    '#title': 'Nombres y Apellidos'
+    '#description': 'Nombres y apellidos completos'
+    '#required': true
+  denuncias_correo:
+    '#type': email
+    '#size': 20
+    '#title_display': invisible
+    '#title': 'Correo Electrónico'
+    '#description': 'Correo electrónico verificable'
+    '#required': true
+  denuncias_contacto:
+    '#type': textfield
+    '#title_display': invisible
+    '#title': 'Teléfono de contacto'
+    '#description': 'Teléfono de contacto verificable'
+    '#required': true
+  denuncias_asunto:
+    '#type': textfield
+    '#title_display': invisible
+    '#title': 'Asunto '
+    '#description': 'Asunto puntual y resumido'
+    '#required': true
+  denuncia_mensaje:
+    '#type': textarea
+    '#title_display': invisible
+    '#title': Mensaje
+    '#description': 'Detalle su denuncia, puntualice información importante.'
+    '#required': true
+  denuncias_archivo:
+    '#type': managed_file
+    '#max_filesize': 2.0
+    '#file_extensions': 'gif jpg jpeg png'
+    '#title': 'Archivo adjunto'
+    '#description': 'Fotografía (extensiones permitidas jpg, png, gif)'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por contactar con el sistema de denuncias del Municipio de Loja.</p>\r\n<p>Atenderemos su inquietud en el menor tiempo posible.</p>\r\n<p>Nos pondremos en contacto a trav&eacute;s de sus datos de contacto proporcionados (correo, telefono)</p>\r\n<p>&nbsp;</p>\r\n<p><strong>Municipio de Loja</strong></p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: denuncias@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: Denuncias
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

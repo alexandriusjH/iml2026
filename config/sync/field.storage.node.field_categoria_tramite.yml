@@ -1,0 +1,20 @@
+uuid: 6083be2f-d294-4876-9449-1a169cf1159f
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_categoria_tramite
+field_name: field_categoria_tramite
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

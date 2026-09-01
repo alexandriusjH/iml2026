@@ -1,0 +1,30 @@
+uuid: 3e197b7e-52e4-44b5-9745-734067d5f214
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:quick_access_block:a1ccf33f-d245-441b-9d07-8902c0ac249d'
+  module:
+    - block_content
+    - system
+  theme:
+    - korix_loja
+id: korix_loja_quick_access
+theme: korix_loja
+region: content
+weight: -100
+provider: null
+plugin: 'block_content:3a94d574-248e-4aa0-a6f9-92286c381a4e'
+settings:
+  id: 'block_content:3a94d574-248e-4aa0-a6f9-92286c381a4e'
+  label: 'Accesos rápidos — Nueva portada Korix'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -33,5 +33,17 @@ Thumbs.db
 
 # Deprecado
 *.bak
+*.bak-*
+*.bak.*
 *.old
 *.orig
+
+# Seguridad: enlace simbólico local y copias fuera del webroot
+/iml2026
+/sites/
+
+# Datos de entorno / secretos - nunca versionar
+.env
+.env.*
+*.pem
+*.key

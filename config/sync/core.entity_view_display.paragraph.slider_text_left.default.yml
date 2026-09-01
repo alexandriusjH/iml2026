@@ -1,0 +1,26 @@
+uuid: 61635eed-4670-403f-941e-9b679a78e267
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_text_left.field_items
+    - paragraphs.paragraphs_type.slider_text_left
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: 2e1NPnngRhzVW-ULy37wrKhGGrC9DET-lhFip8oXBaQ
+id: paragraph.slider_text_left.default
+targetEntityType: paragraph
+bundle: slider_text_left
+mode: default
+content:
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

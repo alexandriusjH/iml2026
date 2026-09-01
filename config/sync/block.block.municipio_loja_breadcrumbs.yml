@@ -1,0 +1,22 @@
+uuid: 4664a6ba-5df6-45df-bbff-6f8b7be5dda9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: uydX8kEUSo188KFqp8pau3HLtTnFj6Z41CL9YlpkUFY
+id: municipio_loja_breadcrumbs
+theme: municipio_loja
+region: topbar
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,10 @@
+uuid: 4fed4a7c-794a-432b-b249-e523513770a2
+langcode: en
+status: true
+dependencies: {  }
+id: korix_interior_hero
+label: 'Korix — Hero interior'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

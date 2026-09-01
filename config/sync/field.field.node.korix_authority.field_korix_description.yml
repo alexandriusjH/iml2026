@@ -1,0 +1,22 @@
+uuid: 44af8a08-4822-40ea-8f9b-eada0d18bb89
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_description
+    - node.type.korix_authority
+  module:
+    - text
+id: node.korix_authority.field_korix_description
+field_name: field_korix_description
+entity_type: node
+bundle: korix_authority
+label: 'Descripción / perfil'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

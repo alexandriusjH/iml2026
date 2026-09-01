@@ -1,0 +1,20 @@
+uuid: fd53d926-0723-4cd5-a684-5993a77f05c6
+langcode: en
+status: true
+dependencies:
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: MY-b6RFbUcofefyaeI8uMqaPh2bJOasn2y1bvGVF4dw
+id: soft_themeA_primary_admin_actions
+theme: soft_themeA
+region: content
+weight: -6
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

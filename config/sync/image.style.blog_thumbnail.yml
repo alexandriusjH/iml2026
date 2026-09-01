@@ -1,0 +1,17 @@
+uuid: 5fd0c6e0-fc7f-4cdd-bd09-6b57a1e93d75
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: H0xs_K7eUBHXjYsRtRYtn9oA3NhZ_xMIVQ3V9RM-jC0
+name: blog_thumbnail
+label: 'Blog thumbnail (800x500)'
+effects:
+  ab1ef1fd-bbe3-40ca-9a01-8d9a2cb071eb:
+    uuid: ab1ef1fd-bbe3-40ca-9a01-8d9a2cb071eb
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 800
+      height: 500
+      anchor: center-center

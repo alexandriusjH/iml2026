@@ -1,0 +1,19 @@
+uuid: 0900f5f8-1b3a-4fe1-86ee-3f1b3d9cd989
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_button_text
+    - node.type.hero_slide
+id: node.hero_slide.field_button_text
+field_name: field_button_text
+entity_type: node
+bundle: hero_slide
+label: 'Texto del botón'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

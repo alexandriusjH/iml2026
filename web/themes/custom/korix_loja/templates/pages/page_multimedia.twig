@@ -1,0 +1,18 @@
+{#
+Región: Multimedia
+Contenido multimedia editable desde Drupal.
+El tema controla únicamente estructura y apariencia.
+#}
+
+{% if page.multimedia %}
+
+<section class="block block--multimedia">
+    <div class="video-section">
+        <div class="video-inner">
+        <div class="container">
+            {{ page.multimedia }}
+        </div>
+        </div>
+    </div>
+</section>
+{% endif %}

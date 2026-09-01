@@ -1,0 +1,17 @@
+uuid: 77adf24b-d0b8-48ca-b0a8-402a92a3e949
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: R7SQG1KDW44W6FbYS_-zTcU_OdeYeYFDVqY_PQCB6Hs
+name: slider_corner
+label: 'Slider corner (800x450)'
+effects:
+  c872410c-c508-441b-b45a-1190a1968bcc:
+    uuid: c872410c-c508-441b-b45a-1190a1968bcc
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 800
+      height: 450
+      anchor: center-center

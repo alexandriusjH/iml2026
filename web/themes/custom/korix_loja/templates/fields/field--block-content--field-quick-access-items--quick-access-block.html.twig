@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Carrusel reutilizable de Accesos Rápidos.
+ *
+ * Cada item.content contiene el nodo quick_access completo.
+ * No añadir wrappers intermedios: OwlCarousel necesita cada nodo
+ * como hijo directo del carrusel.
+ */
+#}
+
+{% if label_hidden %}
+  {% if multiple %}
+    <div
+      class="quick-access-carousel owl-carousel owl-theme"
+      aria-label="{{ 'Accesos rápidos'|t }}"
+    >
+      {% for item in items %}
+        {{ item.content }}
+      {% endfor %}
+    </div>
+  {% else %}
+    {% for item in items %}
+      {{ item.content }}
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes }}>
+    <div{{ title_attributes }}>{{ label }}</div>
+
+    <div
+      class="quick-access-carousel owl-carousel owl-theme"
+      aria-label="{{ 'Accesos rápidos'|t }}"
+    >
+      {% for item in items %}
+        {{ item.content }}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

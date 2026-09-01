@@ -1,0 +1,213 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Página de Autoridades y Concejo Cantonal.
+ *
+ * Componente reutilizable montado sobre el modelo Drupal:
+ *   - Alcalde/dignidad (View korix_authorities, display principal)
+ *   - Concejales      (View korix_authorities, display councilors)
+ *   - Comisiones      (View korix_commissions, display commission_cards)
+ *
+ * Los títulos, textos, imágenes e enlaces se administran desde
+ * Drupal y se renderizan únicamente cuando tienen contenido.
+ *
+ * Marca: Korix
+ */
+#}
+
+{{ attach_library('korix_loja/authorities-page') }}
+
+{% set korix_head_media = content.field_korix_image|render|trim is not empty %}
+
+<section class="korix-authorities-page korix-component">
+
+  <div class="korix-container">
+
+    {# ======================================================
+       A. INTRODUCCIÓN
+       ====================================================== #}
+
+    <header class="korix-authorities__intro">
+
+      <div class="korix-authorities__intro-text">
+
+        {% if content.field_korix_section_subtitle|render|trim is not empty %}
+          <p class="korix-authorities__eyebrow">
+            {{ content.field_korix_section_subtitle|render|striptags|trim }}
+          </p>
+        {% endif %}
+
+        {% if content.field_korix_title|render|trim is not empty %}
+          <h2 class="korix-authorities__title">
+            {{ content.field_korix_title|render|striptags|trim }}
+          </h2>
+        {% endif %}
+
+        {% if content.field_korix_description|render|trim is not empty %}
+          <div class="korix-authorities__desc">
+            {{ content.field_korix_description }}
+          </div>
+        {% endif %}
+
+      </div>
+
+      {% if korix_head_media %}
+        <div class="korix-authorities__intro-media">
+          {{ content.field_korix_image }}
+        </div>
+      {% endif %}
+
+    </header>
+
+
+    {# ======================================================
+       B. ALCALDE / DIGNIDAD
+       ====================================================== #}
+
+    {% if authorities_principal|render|trim is not empty %}
+      <div class="korix-authorities__mayor">
+        {{ authorities_principal }}
+      </div>
+    {% endif %}
+
+
+    {# ======================================================
+       C. CONCEJALES
+       ====================================================== #}
+
+    {% if authorities_councilors|render|trim is not empty %}
+      <div class="korix-authorities__councilors">
+
+        <div class="korix-authorities__section-head">
+          <h3 class="korix-authorities__section-title">
+            {{ 'Concejo Cantonal'|t }}
+          </h3>
+          <p class="korix-authorities__section-sub">
+            {{ 'Concejales y concejalas'|t }}
+          </p>
+        </div>
+
+        <div class="korix-authorities__filter">
+          <label
+            class="korix-authorities__filter-label sr-only"
+            for="korix-authority-filter"
+          >
+            {{ 'Buscar autoridad'|t }}
+          </label>
+          <div class="korix-authorities__filter-box">
+            <i class="bi bi-search korix-authorities__filter-icon" aria-hidden="true"></i>
+            <input
+              id="korix-authority-filter"
+              class="korix-authorities__filter-input"
+              type="search"
+              placeholder="{{ 'Buscar por nombre o cargo'|t }}"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="korix-authorities__grid" data-korix-filter-grid>
+          {{ authorities_councilors }}
+        </div>
+
+        <p class="korix-authorities__no-results" data-korix-filter-empty hidden>
+          {{ 'No se encontraron autoridades.'|t }}
+        </p>
+
+      </div>
+    {% endif %}
+
+
+    {# ======================================================
+       D. COMISIONES
+       ====================================================== #}
+
+    {% if authorities_commissions|render|trim is not empty %}
+      <div class="korix-authorities__commissions">
+
+        <div class="korix-authorities__section-head">
+          <h3 class="korix-authorities__section-title">
+            {{ 'Comisiones del Concejo'|t }}
+          </h3>
+          {% if content.field_korix_period|render|trim is not empty %}
+            <p class="korix-authorities__section-sub">
+              {{ content.field_korix_period|render|striptags|trim }}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="korix-authorities__commission-grid">
+          {{ authorities_commissions }}
+        </div>
+
+      </div>
+    {% endif %}
+
+
+    {# ======================================================
+       E. LLAMADAS A LA ACCIÓN
+       ====================================================== #}
+
+    {% set korix_has_cta =
+         content.field_korix_sessions_title|render|trim is not empty
+      or content.field_korix_resolutions_title|render|trim is not empty %}
+
+    {% if korix_has_cta %}
+      <div class="korix-authorities__cta">
+
+        {% if content.field_korix_sessions_title|render|trim is not empty %}
+          <article class="korix-authorities__cta-card">
+            <span class="korix-authorities__cta-icon" aria-hidden="true">
+              <i class="bi bi-calendar-event"></i>
+            </span>
+            <div class="korix-authorities__cta-body">
+              {% if content.field_korix_sessions_title|render|trim is not empty %}
+                <h3 class="korix-authorities__cta-title">
+                  {{ content.field_korix_sessions_title|render|striptags|trim }}
+                </h3>
+              {% endif %}
+              {% if content.field_korix_sessions_description|render|trim is not empty %}
+                <p class="korix-authorities__cta-desc">
+                  {{ content.field_korix_sessions_description|render|striptags|trim }}
+                </p>
+              {% endif %}
+              {% if content.field_korix_sessions_link|render|trim is not empty %}
+                <div class="korix-authorities__cta-link">
+                  {{ content.field_korix_sessions_link }}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
+
+        {% if content.field_korix_resolutions_title|render|trim is not empty %}
+          <article class="korix-authorities__cta-card">
+            <span class="korix-authorities__cta-icon" aria-hidden="true">
+              <i class="bi bi-journal-check"></i>
+            </span>
+            <div class="korix-authorities__cta-body">
+              {% if content.field_korix_resolutions_title|render|trim is not empty %}
+                <h3 class="korix-authorities__cta-title">
+                  {{ content.field_korix_resolutions_title|render|striptags|trim }}
+                </h3>
+              {% endif %}
+              {% if content.field_korix_resolutions_desc|render|trim is not empty %}
+                <p class="korix-authorities__cta-desc">
+                  {{ content.field_korix_resolutions_desc|render|striptags|trim }}
+                </p>
+              {% endif %}
+              {% if content.field_korix_resolutions_link|render|trim is not empty %}
+                <div class="korix-authorities__cta-link">
+                  {{ content.field_korix_resolutions_link }}
+                </div>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+</section>

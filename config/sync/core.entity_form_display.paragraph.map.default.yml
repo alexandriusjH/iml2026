@@ -1,0 +1,25 @@
+uuid: ea4510fc-432b-446b-a3ad-7a308f85fad9
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.map.field_map
+    - paragraphs.paragraphs_type.map
+  module:
+    - google_map_field
+_core:
+  default_config_hash: 5Pef2QdJ4lbf3W5eMuo-xqWBKRNL6JSzMmiqWxcudmA
+id: paragraph.map.default
+targetEntityType: paragraph
+bundle: map
+mode: default
+content:
+  field_map:
+    type: google_map_field_default
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

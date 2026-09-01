@@ -1,0 +1,28 @@
+uuid: 4bd9f3cf-1a5b-4a83-bd3d-880e1164ae5f
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: lpVq_Qyojss-EfQ_LgUPkPSbXcUD9ojyNZgmUZP4d7I
+id: korix_loja_secondary_local_tasks
+theme: korix_loja
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

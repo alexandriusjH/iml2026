@@ -1,0 +1,38 @@
+/* ============================================ */
+/* OWL CAROUSEL - Adaptación al ancho           */
+/* ============================================ */
+
+.servicios-carousel,
+.servicios-carousel-interno,
+.servicios-municipales-carousel,
+.news-carousel,
+.empresas-carousel{
+    width:100%;
+    position:relative;
+}
+
+.owl-carousel .owl-stage-outer{
+    width:100%;
+    overflow:hidden;
+}
+
+.owl-carousel .owl-item{
+    display:flex;
+    justify-content:center;
+    align-items:stretch;
+}
+
+.owl-carousel .owl-item>*{
+    width:100%;
+}
+
+.owl-carousel .item{
+    width:100%;
+}
+
+.owl-carousel img{
+    width:100%;
+    max-width:100%;
+    height:auto;
+    display:block;
+}

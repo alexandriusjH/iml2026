@@ -1,0 +1,75 @@
+uuid: f430bdcd-d7bd-40cc-a745-84e5d6547eb2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.servicios.field_servicio_color
+    - field.field.taxonomy_term.servicios.field_servicio_enlace
+    - field.field.taxonomy_term.servicios.field_servicio_icono
+    - taxonomy.vocabulary.servicios
+  module:
+    - link
+    - path
+    - text
+id: taxonomy_term.servicios.default
+targetEntityType: taxonomy_term
+bundle: servicios
+mode: default
+content:
+  description:
+    type: text_textarea
+    weight: 10
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_servicio_color:
+    type: string_textfield
+    weight: 30
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_servicio_enlace:
+    type: link_default
+    weight: 40
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_servicio_icono:
+    type: options_select
+    weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden: {  }

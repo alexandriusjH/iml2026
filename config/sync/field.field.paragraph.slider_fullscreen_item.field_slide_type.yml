@@ -1,0 +1,25 @@
+uuid: 775ee98f-1307-44e2-90b9-8c66e6a4c483
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide_type
+    - paragraphs.paragraphs_type.slider_fullscreen_item
+  module:
+    - options
+_core:
+  default_config_hash: 3JpiH8GYpMpUg0CUCDjbvHim9gutMjGzfhYLADNpcjo
+id: paragraph.slider_fullscreen_item.field_slide_type
+field_name: field_slide_type
+entity_type: paragraph
+bundle: slider_fullscreen_item
+label: 'Slide type'
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: '1'
+default_value_callback: ''
+settings: {  }
+field_type: list_string

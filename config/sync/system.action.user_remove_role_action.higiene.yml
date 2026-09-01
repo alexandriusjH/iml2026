@@ -1,0 +1,14 @@
+uuid: 68241bd0-e41d-4d3d-b2cc-2889672c717c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.higiene
+  module:
+    - user
+id: user_remove_role_action.higiene
+label: 'Remove the higiene role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: higiene

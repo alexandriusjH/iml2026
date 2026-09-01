@@ -1,0 +1,25 @@
+uuid: f6e1ea30-4ecd-4938-b3be-e104c769c05c
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7e321af1-2511-4a87-bc13-a0c22c888c39'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_footer_servicios
+theme: soft_themeA
+region: footer
+weight: 12
+provider: null
+plugin: 'block_content:7e321af1-2511-4a87-bc13-a0c22c888c39'
+settings:
+  id: 'block_content:7e321af1-2511-4a87-bc13-a0c22c888c39'
+  label: 'Footer: Servicios links'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

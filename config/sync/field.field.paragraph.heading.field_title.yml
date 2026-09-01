@@ -1,0 +1,21 @@
+uuid: 93224b6f-9c7a-4ef3-bfd8-3797094aea3b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.heading
+_core:
+  default_config_hash: rca6iTWwu3yoUsePOv1D5FUNeQKoba7_QcLi5P8O_NM
+id: paragraph.heading.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: heading
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

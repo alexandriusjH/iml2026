@@ -1,0 +1,14 @@
+uuid: 91a94b2f-94e4-46f3-8eb7-82fd08cc7701
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: cultura
+label: cultura
+weight: 3
+is_admin: null
+permissions:
+  - 'edit own page content'

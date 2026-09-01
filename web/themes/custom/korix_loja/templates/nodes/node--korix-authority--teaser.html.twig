@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Autoridad (tarjeta de concejal).
+ *
+ * Tarjeta reutilizable para la cuadrícula de concejales.
+ * Todo el contenido se administra desde Drupal; los campos vacíos
+ * no se imprimen.
+ *
+ * Marca: Korix
+ */
+#}
+
+{% set korix_media  = node.field_korix_image.entity %}
+{% set korix_imagen = (korix_media and korix_media.field_media_image.entity)
+  ? korix_media.field_media_image.entity : null %}
+
+<article class="korix-authority korix-authority--teaser">
+
+  {% if korix_imagen %}
+    <div class="korix-authority__media">
+      <img
+        class="korix-authority__img"
+        src="{{ file_url(korix_imagen.uri.value) }}"
+        alt="{{ korix_media.field_media_image.alt|default(node.label) }}"
+        loading="lazy"
+      >
+    </div>
+  {% else %}
+    <div class="korix-authority__avatar" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </div>
+  {% endif %}
+
+  <div class="korix-authority__body">
+
+    {% if node.field_korix_position.value is not empty %}
+      <p class="korix-authority__role">
+        {{ node.field_korix_position.value }}
+      </p>
+    {% endif %}
+
+    <h3 class="korix-authority__name">
+      {{ node.label }}
+    </h3>
+
+    {% if node.field_korix_period.value is not empty %}
+      <p class="korix-authority__period">
+        {{ node.field_korix_period.value }}
+      </p>
+    {% endif %}
+
+  </div>
+
+</article>

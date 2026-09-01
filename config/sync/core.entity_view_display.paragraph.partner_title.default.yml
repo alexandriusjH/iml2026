@@ -1,0 +1,35 @@
+uuid: 4e9a7be6-25c6-4d18-9ea2-3bdc8258556c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.partner_title.field_items
+    - field.field.paragraph.partner_title.field_title
+    - paragraphs.paragraphs_type.partner_title
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: 1-j4oGP5cNMRQVjSeVe9fYOvRxFZyC2cpDjyFixToRg
+id: paragraph.partner_title.default
+targetEntityType: paragraph
+bundle: partner_title
+mode: default
+content:
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

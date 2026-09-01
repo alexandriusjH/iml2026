@@ -1,0 +1,30 @@
+uuid: 4b083611-8e60-4265-a295-d106935f49dd
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:be419ce3-72c2-4e59-bab9-f8062fdf18e7'
+  module:
+    - block_content
+    - system
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_convocatorias
+theme: korix_loja
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:be419ce3-72c2-4e59-bab9-f8062fdf18e7'
+settings:
+  id: 'block_content:be419ce3-72c2-4e59-bab9-f8062fdf18e7'
+  label: 'Convocatorias sidebar'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

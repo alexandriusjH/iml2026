@@ -1,0 +1,38 @@
+uuid: 3249ef1b-7e9b-4935-9ee8-996873db02c2
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_text_center.field_items
+    - paragraphs.paragraphs_type.slider_text_center
+  module:
+    - paragraphs
+_core:
+  default_config_hash: qut2iopHmsVmPivWxa87dZyJVG3rK8U7qH40YJsOh1E
+id: paragraph.slider_text_center.default
+targetEntityType: paragraph
+bundle: slider_text_center
+mode: default
+content:
+  field_items:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Párrafo
+      title_plural: Parráfos
+      edit_mode: closed_expand_nested
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: slider_text_item
+      features:
+        add_above: '0'
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,21 @@
+uuid: d25555bc-b455-4d70-a1b3-0a48b8e82b77
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.slider_text_item
+_core:
+  default_config_hash: 6jim2hW0bOXjOoiQOPvnDgtFUWU53EcRldJwM-XTsOM
+id: paragraph.slider_text_item.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: slider_text_item
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

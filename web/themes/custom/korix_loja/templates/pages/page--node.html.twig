@@ -1,0 +1,103 @@
+{#
+/**
+ * @file
+ * Korix Loja
+ *
+ * Plantilla para páginas internas de nodos.
+ *
+ * Drupal administra contenido, menús y bloques.
+ * Korix Loja controla estructura, presentación y animaciones.
+ */
+#}
+
+<a href="#main-content" class="skip-link visually-hidden-focusable">
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+
+{# Encabezado institucional #}
+{% if page.header %}
+  <header id="site-header" class="site-header" role="banner">
+    {{ page.header }}
+  </header>
+{% endif %}
+
+
+{# Menú principal / Superfish #}
+{% if page.primary_menu %}
+  <nav
+    id="primary-navigation"
+    class="primary-navigation"
+    aria-label="{{ 'Navegación principal'|t }}"
+  >
+    {{ page.primary_menu }}
+  </nav>
+{% endif %}
+
+
+{# Menú secundario #}
+{% if page.secondary_menu %}
+  <nav
+    class="secondary-navigation"
+    aria-label="{{ 'Navegación secundaria'|t }}"
+  >
+    {{ page.secondary_menu }}
+  </nav>
+{% endif %}
+
+
+{# Breadcrumb #}
+{% if page.breadcrumb %}
+  <div class="breadcrumb-region">
+    <div class="korix-container">
+      {{ page.breadcrumb }}
+    </div>
+  </div>
+{% endif %}
+
+
+{# Ayuda / mensajes administrativos #}
+{% if page.help %}
+  <div class="help-region">
+    <div class="korix-container">
+      {{ page.help }}
+    </div>
+  </div>
+{% endif %}
+
+
+<main id="main-content" class="site-main page-content" role="main">
+
+  <div class="site-layout">
+
+    {% if page.sidebar_first %}
+      <aside class="sidebar sidebar-first" role="complementary">
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+
+    {% if page.content %}
+      <div class="content-region">
+        {{ page.content }}
+      </div>
+    {% endif %}
+
+
+    {% if page.sidebar_second %}
+      <aside class="sidebar sidebar-second" role="complementary">
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+
+  </div>
+
+</main>
+
+
+{# Pie de página #}
+{% if page.footer %}
+  <footer id="site-footer" class="site-footer" role="contentinfo">
+    {{ page.footer }}
+  </footer>
+{% endif %}

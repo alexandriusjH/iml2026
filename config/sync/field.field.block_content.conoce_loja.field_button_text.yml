@@ -1,0 +1,19 @@
+uuid: 9fb4960c-99f0-4fb7-82ab-2edfb2e17fda
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.conoce_loja
+    - field.storage.block_content.field_button_text
+id: block_content.conoce_loja.field_button_text
+field_name: field_button_text
+entity_type: block_content
+bundle: conoce_loja
+label: 'Texto del botón'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

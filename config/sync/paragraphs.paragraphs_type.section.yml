@@ -1,0 +1,21 @@
+uuid: 479582f4-2e89-479e-b624-322d98ee629a
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: gD_AoqF9V1AsA6e4W95SDR-r5n4Fk7x6AjzUVNZVbDw
+id: section
+label: Sección
+icon_uuid: null
+icon_default: null
+description: 'For layout'
+behavior_plugins:
+  layout_paragraphs:
+    enabled: true
+    available_layouts:
+      barrio_col2-equal: '2 Columns Equal'
+      layout_twocol_bricks: 'Two column bricks'
+      layout_twocol: 'Two columns'
+      layout_threecol_25_50_25: 'Three column 25/50/25'

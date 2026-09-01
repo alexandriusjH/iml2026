@@ -1,0 +1,22 @@
+uuid: c538a1bb-aa87-4869-93f0-b1ce5fac8911
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: '-kDK1nxKmuvTIV_qqk_Sf1JNwUEzCw84DQdjsw6fOow'
+id: loja25_content
+theme: loja25
+region: content
+weight: -3
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,19 @@
+uuid: c598a2ab-04c4-4670-be49-98a7d7b93fac
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_dept_stat_label
+    - paragraphs.paragraphs_type.korix_stat_item
+id: paragraph.korix_stat_item.field_korix_dept_stat_label
+field_name: field_korix_dept_stat_label
+entity_type: paragraph
+bundle: korix_stat_item
+label: Etiqueta
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

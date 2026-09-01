@@ -1,0 +1,153 @@
+uuid: 88e5b447-7dad-4a61-9b20-0e7667e82ddb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_components
+    - node.type.page
+    - paragraphs.paragraphs_type.about_company
+    - paragraphs.paragraphs_type.about_welcome
+    - paragraphs.paragraphs_type.contact_form
+    - paragraphs.paragraphs_type.heading
+    - paragraphs.paragraphs_type.section
+    - paragraphs.paragraphs_type.socials
+    - paragraphs.paragraphs_type.story
+    - paragraphs.paragraphs_type.story_item
+  module:
+    - entity_reference_revisions
+id: node.page.field_components
+field_name: field_components
+entity_type: node
+bundle: page
+label: Components
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      about_company: about_company
+      about_welcome: about_welcome
+      contact_form: contact_form
+      heading: heading
+      section: section
+      socials: socials
+      story: story
+      story_item: story_item
+    negate: 0
+    target_bundles_drag_drop:
+      about_company:
+        weight: 38
+        enabled: true
+      about_welcome:
+        weight: 39
+        enabled: true
+      blog:
+        weight: 40
+        enabled: false
+      blog_latest:
+        weight: 41
+        enabled: false
+      contact_form:
+        weight: 42
+        enabled: true
+      counter:
+        weight: 43
+        enabled: false
+      counter_item:
+        weight: 44
+        enabled: false
+      heading:
+        weight: 45
+        enabled: true
+      map:
+        weight: 46
+        enabled: false
+      partner:
+        weight: 47
+        enabled: false
+      partner_item:
+        weight: 48
+        enabled: false
+      partner_title:
+        weight: 49
+        enabled: false
+      partner_with_testimonial:
+        weight: 50
+        enabled: false
+      post_type_gallery:
+        weight: 51
+        enabled: false
+      post_type_image:
+        weight: 52
+        enabled: false
+      post_type_video:
+        weight: 53
+        enabled: false
+      project:
+        weight: 54
+        enabled: false
+      project_latest:
+        weight: 55
+        enabled: false
+      project_showcase:
+        weight: 56
+        enabled: false
+      section:
+        weight: 57
+        enabled: true
+      service:
+        weight: 58
+        enabled: false
+      service_item:
+        weight: 59
+        enabled: false
+      slider_fullscreen:
+        weight: 60
+        enabled: false
+      slider_fullscreen_item:
+        weight: 61
+        enabled: false
+      slider_text_bottom:
+        weight: 62
+        enabled: false
+      slider_text_center:
+        weight: 63
+        enabled: false
+      slider_text_item:
+        weight: 64
+        enabled: false
+      slider_text_left:
+        weight: 65
+        enabled: false
+      slider_video:
+        weight: 66
+        enabled: false
+      socials:
+        weight: 67
+        enabled: true
+      story:
+        weight: 68
+        enabled: true
+      story_item:
+        weight: 69
+        enabled: true
+      team:
+        weight: 70
+        enabled: false
+      team_dark_gray:
+        weight: 71
+        enabled: false
+      team_item:
+        weight: 72
+        enabled: false
+      testimonial:
+        weight: 73
+        enabled: false
+      testimonial_item:
+        weight: 74
+        enabled: false
+field_type: entity_reference_revisions

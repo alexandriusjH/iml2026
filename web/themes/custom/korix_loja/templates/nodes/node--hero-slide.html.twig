@@ -1,0 +1,193 @@
+{#
+/**
+ * @file
+ * Korix Loja - Hero Slide.
+ *
+ * Nodo:
+ *   hero_slide
+ *
+ * Este template controla únicamente la presentación.
+ * Todo el contenido se administra desde Drupal.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+
+<article
+  {{ attributes.addClass(
+    'hero-slide',
+    node.isPublished() ? 'is-published' : 'is-unpublished'
+  ) }}
+  data-hero-index
+>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+
+  {# ==========================================================
+     IMAGEN DE FONDO
+     ========================================================== #}
+
+  {% if node.field_image_slide is not empty %}
+
+    {% set hero_image_uri =
+      node.field_image_slide.entity.fileuri
+    %}
+
+    {% set hero_image_url =
+      file_url(hero_image_uri)
+    %}
+
+    <div
+      class="hero-slide__bg"
+      style="background-image: url('{{ hero_image_url }}');"
+    ></div>
+
+  {% else %}
+
+    <div
+      class="
+        hero-slide__bg
+        hero-slide__bg--default
+      "
+    ></div>
+
+  {% endif %}
+
+
+  {# ==========================================================
+     OVERLAY
+     ========================================================== #}
+
+  <div class="hero-slide__overlay"></div>
+
+
+  {# ==========================================================
+     CONTENIDO
+     ========================================================== #}
+
+  <div
+    class="
+      hero-slide__content
+      korix-container
+    "
+  >
+
+    {# TAG / ETIQUETA #}
+
+    {% if node.field_icon is not empty %}
+
+      <span class="hero-slide__tag">
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+
+          <polyline
+            points="12 6 12 12 16 14"
+          />
+        </svg>
+
+        {{ node.field_icon.value }}
+
+      </span>
+
+    {% endif %}
+
+
+    {# TÍTULO #}
+
+    {% if label %}
+
+      <h1
+        {{ title_attributes.addClass(
+          'hero-slide__title'
+        ) }}
+      >
+        {{ label }}
+      </h1>
+
+    {% endif %}
+
+
+    {# DESCRIPCIÓN #}
+
+    {% if node.field_descripcion_corta is not empty %}
+
+      <p class="hero-slide__description">
+        {{ node.field_descripcion_corta.value }}
+      </p>
+
+    {% endif %}
+
+
+    {# BOTÓN #}
+
+    {% if node.field_link is not empty %}
+
+      {% set hero_link =
+        node.field_link.0.url
+      %}
+
+      <a
+        href="{{ hero_link }}"
+        class="hero-slide__btn"
+      >
+
+        {% if node.field_button_text is not empty %}
+
+          {{ node.field_button_text.value }}
+
+        {% else %}
+
+          {{ 'Conoce más'|t }}
+
+        {% endif %}
+
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line
+            x1="5"
+            y1="12"
+            x2="19"
+            y2="12"
+          />
+
+          <polyline
+            points="12 5 19 12 12 19"
+          />
+        </svg>
+
+      </a>
+
+    {% endif %}
+
+  </div>
+
+</article>

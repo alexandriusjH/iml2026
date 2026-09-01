@@ -1,0 +1,17 @@
+uuid: 8ff4255a-9080-4e4b-ab8a-2dfea51e0411
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: ExwV1khsnH4pUxPHaHEJdVMCGFGAgC_e2s9mYnjGh2A
+id: slider_text_center
+label: 'Slider text center'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

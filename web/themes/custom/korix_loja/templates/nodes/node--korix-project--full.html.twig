@@ -1,0 +1,71 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Detalle de proyecto municipal.
+ *
+ * Editable desde Drupal (content type korix_project).
+ */
+#}
+
+<article class="korix-project korix-container">
+
+  {% if project_image_url %}
+    <div class="korix-project__media">
+      <img
+        src="{{ project_image_url }}"
+        alt="{{ node.label }}"
+        loading="lazy"
+      >
+    </div>
+  {% endif %}
+
+  <div class="korix-project__inner">
+
+    {% if node.field_korix_project_status.value %}
+      <span class="korix-project-card__status korix-project-card__status--{{ node.field_korix_project_status.value }}">
+        {{ project_status_label }}
+      </span>
+    {% endif %}
+
+    <h1 class="korix-project__title">{{ node.label }}</h1>
+
+    <div class="korix-project__meta">
+      {% if node.field_korix_location.value %}
+        <span class="korix-project__meta-item">
+          <i class="bi bi-geo-alt" aria-hidden="true"></i>
+          {{ node.field_korix_location.value }}
+        </span>
+      {% endif %}
+
+      {% if node.field_korix_date.value %}
+        <span class="korix-project__meta-item">
+          <i class="bi bi-calendar" aria-hidden="true"></i>
+          {{ node.field_korix_date.value|date('d/m/Y') }}
+        </span>
+      {% endif %}
+
+      {% if node.field_korix_progress.value > 0 %}
+        <span class="korix-project__meta-item">
+          <i class="bi bi-activity" aria-hidden="true"></i>
+          {{ node.field_korix_progress.value }}%
+        </span>
+      {% endif %}
+    </div>
+
+    {% if content.body|render|trim %}
+      <div class="korix-project__desc">
+        {{ content.body }}
+      </div>
+    {% endif %}
+
+    {% if node.field_korix_link is not empty %}
+      <a class="korix-project__btn" href="{{ project_link }}" target="_blank" rel="noopener">
+        {{ node.field_korix_link.0.title is not empty ? node.field_korix_link.0.title : 'Conocer más'|t }}
+        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    {% endif %}
+
+  </div>
+
+</article>

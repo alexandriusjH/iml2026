@@ -1,0 +1,135 @@
+{#
+/**
+ * @file
+ * Korix Loja
+ *
+ * Plantilla principal.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+
+{# ============================================================
+   HEADER
+   ============================================================ #}
+
+{% include '@korix_loja/pages/page_header.twig' %}
+
+
+{# ============================================================
+   SECONDARY MENU
+   ============================================================ #}
+
+{% if page.secondary_menu %}
+  <nav
+    class="secondary-navigation"
+    aria-label="{{ 'Navegación secundaria'|t }}"
+  >
+    {{ page.secondary_menu }}
+  </nav>
+{% endif %}
+
+
+{# ============================================================
+   HERO / HIGHLIGHTED
+   ============================================================ #}
+
+{% if page.highlighted %}
+  <section class="highlighted-region">
+    {{ page.highlighted }}
+  </section>
+{% endif %}
+
+
+{# ============================================================
+   BREADCRUMB
+   ============================================================ #}
+
+{% if page.breadcrumb %}
+  <div class="breadcrumb-region">
+    <div class="korix-container">
+      {{ page.breadcrumb }}
+    </div>
+  </div>
+{% endif %}
+
+
+{# ============================================================
+   HELP
+   ============================================================ #}
+
+{% if page.help %}
+  <div class="help-region">
+    <div class="korix-container">
+      {{ page.help }}
+    </div>
+  </div>
+{% endif %}
+
+
+{# ============================================================
+   MAIN
+   ============================================================ #}
+
+<main
+  id="main-content"
+  class="site-main"
+  role="main"
+>
+
+  <div class="site-layout">
+
+    {% if page.sidebar_first %}
+      <aside
+        class="sidebar sidebar-first"
+        role="complementary"
+      >
+        {{ page.sidebar_first }}
+      </aside>
+    {% endif %}
+
+
+    {% if page.content %}
+      <div class="content-region">
+        {{ page.content }}
+      </div>
+    {% endif %}
+
+
+    {% if page.sidebar_second %}
+      <aside
+        class="sidebar sidebar-second"
+        role="complementary"
+      >
+        {{ page.sidebar_second }}
+      </aside>
+    {% endif %}
+
+  </div>
+
+</main>
+
+
+{# ============================================================
+   FOOTER
+   ============================================================ #}
+
+{% if page.footer %}
+  <footer
+    id="site-footer"
+    class="site-footer"
+    role="contentinfo"
+  >
+    {{ page.footer }}
+  </footer>
+{% endif %}

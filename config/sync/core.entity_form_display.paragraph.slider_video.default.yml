@@ -1,0 +1,52 @@
+uuid: 58635305-d25e-474e-b206-cee980add9d9
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_video.field_image
+    - field.field.paragraph.slider_video.field_title
+    - field.field.paragraph.slider_video.field_typewrite
+    - field.field.paragraph.slider_video.field_video
+    - paragraphs.paragraphs_type.slider_video
+  module:
+    - media_library
+_core:
+  default_config_hash: S0FP2Do5YnyB2d3P3L5v1n8jUXMmtO7zt3WgeeCYpSo
+id: paragraph.slider_video.default
+targetEntityType: paragraph
+bundle: slider_video
+mode: default
+content:
+  field_image:
+    type: media_library_widget
+    weight: 1
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_typewrite:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

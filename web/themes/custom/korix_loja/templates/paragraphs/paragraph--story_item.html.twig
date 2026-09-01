@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Tarjeta de contenido principal reutilizable para páginas Korix.
+ * Todo el contenido procede del Paragraph administrable en Drupal.
+ */
+#}
+
+{% set story_media = paragraph.field_image.entity %}
+{% set story_file = story_media and story_media.hasField('field_media_image') and not story_media.field_media_image.isEmpty()
+  ? story_media.field_media_image.entity
+  : null
+%}
+{% set story_image_url = story_file ? file_url(story_file.uri.value) : '' %}
+{% set story_image_alt = story_media and story_media.hasField('field_media_image') and not story_media.field_media_image.isEmpty()
+  ? story_media.field_media_image.alt
+  : ''
+%}
+
+<article{{ attributes.addClass('korix-story-card', 'contextual-region') }}>
+  {{ title_suffix }}
+
+  {% if story_image_url %}
+    <figure class="korix-story-card__media">
+      <img
+        src="{{ story_image_url }}"
+        alt="{{ story_image_alt }}"
+        loading="lazy"
+      >
+    </figure>
+  {% endif %}
+
+  <div class="korix-story-card__content">
+    {% if content.field_sub_title|render|trim %}
+      <p class="korix-story-card__eyebrow">
+        {{ content.field_sub_title }}
+      </p>
+    {% endif %}
+
+    {% if content.field_title|render|trim %}
+      <h2 class="korix-story-card__title">
+        {{ content.field_title|render|striptags|trim }}
+      </h2>
+    {% endif %}
+
+    {% if content.field_body|render|trim %}
+      <div class="korix-story-card__body">
+        {{ content.field_body.0 }}
+      </div>
+    {% endif %}
+  </div>
+</article>

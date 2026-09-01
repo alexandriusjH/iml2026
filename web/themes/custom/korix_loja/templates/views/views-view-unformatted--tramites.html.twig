@@ -1,0 +1,78 @@
+{#
+  @file
+  Guía de trámites — filas del resultado.
+
+  La tarjeta se construye con datos preparados en
+  korix_loja_preprocess_views_view_unformatted() (rama 'tramites').
+  Si por alguna razón no existe row.tramite se renderiza row.content.
+#}
+
+{% for row in rows %}
+  <div class="views-row tramite-card-wrapper">
+    {% if row.tramite %}
+      <article class="tramite-card" data-accent="{{ row.tramite.accent_key }}">
+
+        <div class="tramite-card-icon" style="--tramite-accent: {{ row.tramite.accent }}">
+          <i class="{{ row.tramite.icon }}"></i>
+        </div>
+
+        <div class="tramite-card-main">
+
+          <h2 class="tramite-card-title">
+            <a href="{{ row.tramite.url }}">{{ row.tramite.title }}</a>
+          </h2>
+
+          {% if row.tramite.department %}
+            <div class="tramite-card-department">
+              {{ row.tramite.department }}
+            </div>
+          {% endif %}
+
+          {% if row.tramite.description %}
+            <div class="tramite-card-description">
+              {{ row.tramite.description }}
+            </div>
+          {% endif %}
+
+        </div>
+
+        {% if row.tramite.modalidad or row.tramite.costo or row.tramite.tiempo %}
+          <div class="tramite-card-meta">
+
+            {% if row.tramite.modalidad %}
+              <div class="tramite-meta-item tramite-modalidad">
+                <i class="bi bi-check-circle"></i>
+                <span>{{ row.tramite.modalidad }}</span>
+              </div>
+            {% endif %}
+
+            {% if row.tramite.costo %}
+              <div class="tramite-meta-item">
+                <i class="bi bi-coin"></i>
+                <span>{{ row.tramite.costo }}</span>
+              </div>
+            {% endif %}
+
+            {% if row.tramite.tiempo %}
+              <div class="tramite-meta-item">
+                <i class="bi bi-clock"></i>
+                <span>{{ row.tramite.tiempo }}</span>
+              </div>
+            {% endif %}
+
+          </div>
+        {% endif %}
+
+        <div class="tramite-card-action">
+          <a href="{{ row.tramite.url }}">
+            Ver trámite
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+
+      </article>
+    {% else %}
+      {{ row.content }}
+    {% endif %}
+  </div>
+{% endfor %}

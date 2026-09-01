@@ -1,0 +1,21 @@
+uuid: 206cf5a4-0fd5-4d8c-81bc-ea2d84276e4c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.about_welcome
+_core:
+  default_config_hash: l1KkZ5uF8eiR34GhEyJyiVrpW8e4HFn1hHcLi-0zI2g
+id: paragraph.about_welcome.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: about_welcome
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

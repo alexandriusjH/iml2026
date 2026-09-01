@@ -1,0 +1,19 @@
+uuid: 6c2e1164-0753-4788-91a5-c1ef2946090d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_title
+    - paragraphs.paragraphs_type.korix_interior_hero
+id: paragraph.korix_interior_hero.field_korix_title
+field_name: field_korix_title
+entity_type: paragraph
+bundle: korix_interior_hero
+label: Título
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

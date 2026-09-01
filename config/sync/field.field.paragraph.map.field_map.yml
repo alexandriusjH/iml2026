@@ -1,0 +1,36 @@
+uuid: e8b0bd17-7fed-47b5-97c6-37f9fcccdc8e
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_map
+    - paragraphs.paragraphs_type.map
+  module:
+    - google_map_field
+_core:
+  default_config_hash: rWA3p0xAdl-4yqYvi-tn24Gxs-nx7fktmFdlQGUMe9s
+id: paragraph.map.field_map
+field_name: field_map
+entity_type: paragraph
+bundle: map
+label: Mapa
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    preview: ''
+    actions: {  }
+    lat: '51.524295'
+    name: ''
+    lon: '-0.1279899999999543'
+    zoom: '9'
+    type: roadmap
+    width: 100%
+    height: 450px
+    marker: '1'
+    controls: '1'
+    infowindow: ''
+default_value_callback: ''
+settings: {  }
+field_type: google_map_field

@@ -1,0 +1,20 @@
+uuid: 730bebf0-82d5-4e76-a53b-5248f0aa62b7
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_korix_order
+field_name: field_korix_order
+entity_type: paragraph
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

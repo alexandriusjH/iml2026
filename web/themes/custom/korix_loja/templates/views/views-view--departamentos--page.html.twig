@@ -1,0 +1,40 @@
+{{ attach_library('korix_loja/departments-directory') }}
+
+{% set header_title = directory_header.title|default('Departamentos municipales'|t) %}
+{% set header_description = directory_header.description|default('Conoce nuestras dependencias, sus funciones y canales de contacto.'|t) %}
+{% set search_placeholder = directory_header.search_placeholder|default('Buscar por nombre o servicio'|t) %}
+
+<main class="korix-directory" aria-labelledby="korix-directory-title">
+  <section class="korix-directory__hero">
+    <div class="korix-directory__hero-content korix-container contextual-region">
+      <div class="korix-directory__hero-tools">
+        {{ directory_header.title_prefix }}
+        {{ directory_header.title_suffix }}
+      </div>
+      <div class="korix-directory__hero-copy">
+        <nav class="korix-directory__breadcrumb" aria-label="{{ 'Migas de pan'|t }}">
+          <a href="/">{{ 'Inicio'|t }}</a><span>/</span><a href="/municipio">{{ 'Municipio'|t }}</a><span>/</span><span>{{ 'Departamentos'|t }}</span>
+        </nav>
+        <h1 id="korix-directory-title">{{ header_title }}</h1>
+        <p>{{ header_description }}</p>
+
+        {% if exposed %}
+          <div class="korix-directory__hero-search">
+            {{ exposed }}
+          </div>
+        {% endif %}
+      </div>
+      <div class="korix-directory__hero-image"{% if directory_background_image %} style="--directory-background-image: url('{{ directory_background_image|escape('html_attr') }}');"{% endif %} aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="korix-directory__content korix-container">
+    {% if header %}<div class="korix-directory__header">{{ header }}</div>{% endif %}
+    {% if rows %}
+      <div class="korix-directory__grid">{{ rows }}</div>
+    {% elseif empty %}
+      <div class="korix-directory__empty">{{ empty }}</div>
+    {% endif %}
+    {% if pager %}<div class="korix-directory__pager">{{ pager }}</div>{% endif %}
+  </section>
+</main>

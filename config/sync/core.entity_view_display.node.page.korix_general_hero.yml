@@ -1,0 +1,43 @@
+uuid: 3ae0b238-dbf6-4c80-b923-5a0505859c76
+langcode: es
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.korix_general_hero
+    - field.field.node.page.body
+    - field.field.node.page.field_anuncio_tipo
+    - field.field.node.page.field_components
+    - field.field.node.page.field_dependencias
+    - field.field.node.page.field_general_hero
+    - field.field.node.page.field_general_hero_image
+    - field.field.node.page.field_korix_subtitle
+    - field.field.node.page.field_servicios
+    - node.type.page
+  module:
+    - user
+id: node.page.korix_general_hero
+targetEntityType: node
+bundle: page
+mode: korix_general_hero
+content:
+  field_korix_subtitle:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  field_anuncio_tipo: true
+  field_components: true
+  field_dependencias: true
+  field_general_hero: true
+  field_general_hero_image: true
+  field_servicios: true

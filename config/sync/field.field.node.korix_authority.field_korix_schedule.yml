@@ -1,0 +1,19 @@
+uuid: 4bf5ffa2-beac-41f7-aef9-03991d6c6e1a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_schedule
+    - node.type.korix_authority
+id: node.korix_authority.field_korix_schedule
+field_name: field_korix_schedule
+entity_type: node
+bundle: korix_authority
+label: 'Horario de atención'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

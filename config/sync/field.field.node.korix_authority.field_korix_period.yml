@@ -1,0 +1,19 @@
+uuid: 4b56e1f8-8fe7-400c-9024-8074e2ee7743
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_period
+    - node.type.korix_authority
+id: node.korix_authority.field_korix_period
+field_name: field_korix_period
+entity_type: node
+bundle: korix_authority
+label: Periodo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

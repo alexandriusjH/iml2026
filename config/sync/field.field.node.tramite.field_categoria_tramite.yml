@@ -1,0 +1,30 @@
+uuid: ec86f1c2-b6b6-490e-a05d-d2156d557ab3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categoria_tramite
+    - node.type.tramite
+  module:
+    - taxonomy
+id: node.tramite.field_categoria_tramite
+field_name: field_categoria_tramite
+entity_type: node
+bundle: tramite
+label: 'Categoría del trámite'
+description: 'Categoría general que clasifica este trámite en la Guía de trámites (por ejemplo: Personas, Negocios, Construcción).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorias_tramites: categorias_tramites
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

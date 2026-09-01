@@ -1,0 +1,25 @@
+uuid: cb9b7891-a365-4ca5-8b64-1b0b164bfc3f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_image
+    - media.type.image
+    - paragraphs.paragraphs_type.korix_interior_hero
+id: paragraph.korix_interior_hero.field_korix_image
+field_name: field_korix_image
+entity_type: paragraph
+bundle: korix_interior_hero
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      - image
+    auto_create: false
+field_type: entity_reference

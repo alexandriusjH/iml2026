@@ -1,0 +1,33 @@
+uuid: 97c7a6a2-0764-4d03-90eb-390e1ec813a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.conoce_loja
+    - field.storage.block_content.field_image
+  module:
+    - image
+id: block_content.conoce_loja.field_image
+field_name: field_image
+entity_type: block_content
+bundle: conoce_loja
+label: 'Imagen destacada'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: korix/conoce-loja
+  file_extensions: 'png jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: true
+  title_field: false
+  title_field_required: false
+  default_image: {  }
+field_type: image

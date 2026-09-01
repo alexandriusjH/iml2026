@@ -1,0 +1,51 @@
+uuid: 6d6102d7-c3e5-406f-839a-2384d51833ca
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_servicio_icono
+field_name: field_servicio_icono
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: building
+      label: Edificio
+    -
+      value: check
+      label: Verificación
+    -
+      value: list
+      label: Lista
+    -
+      value: dollar
+      label: Finanzas
+    -
+      value: clock
+      label: Horario
+    -
+      value: education
+      label: Educación
+    -
+      value: health
+      label: Salud
+    -
+      value: security
+      label: Seguridad
+    -
+      value: transport
+      label: Transporte
+    -
+      value: information
+      label: Información
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

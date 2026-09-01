@@ -1,0 +1,22 @@
+uuid: 3e8d7fcb-a05f-4d57-8800-51635c71a1b7
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: VZDxR0xdW-n-VWQRlRQjsiN-dgDS3-1Es-s1vXLfgsI
+id: soft_themeA_messages
+theme: soft_themeA
+region: topbar
+weight: -6
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

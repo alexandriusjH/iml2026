@@ -1,0 +1,9 @@
+uuid: 32db0765-5444-4ea8-be75-cfdc3620abe7
+langcode: en
+status: true
+dependencies: {  }
+name: Servicios
+vid: servicios
+description: 'Servicios del GAD Municipal de Loja'
+weight: 0
+new_revision: false

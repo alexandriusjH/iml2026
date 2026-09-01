@@ -1,0 +1,34 @@
+uuid: c92e1103-97ae-4406-b931-3a7f0d1da0f6
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_view
+    - paragraphs.paragraphs_type.project_latest
+  module:
+    - viewsreference
+_core:
+  default_config_hash: Kz5l1iriV-D8LqhJog20iM34c6eq55ix02yp602KeyA
+id: paragraph.project_latest.field_view
+field_name: field_view
+entity_type: paragraph
+bundle: project_latest
+label: Ver
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+  plugin_types:
+    default: default
+  preselect_views:
+    project_latest: project_latest
+  enabled_settings:
+    argument: argument
+    title: '1'
+field_type: viewsreference

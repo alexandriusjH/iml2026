@@ -1,0 +1,21 @@
+uuid: a9be58e7-c536-469c-9269-c09b33882f29
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_icon
+    - paragraphs.paragraphs_type.korix_cta
+  module:
+    - options
+id: paragraph.korix_cta.field_korix_icon
+field_name: field_korix_icon
+entity_type: paragraph
+bundle: korix_cta
+label: Icono
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

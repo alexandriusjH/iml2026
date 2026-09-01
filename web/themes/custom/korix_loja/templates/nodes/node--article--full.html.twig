@@ -1,0 +1,52 @@
+<article{{ attributes.addClass('node-article') }}>
+  {% if content.field_image %}
+    <div class="article-hero">
+      {{ content.field_image }}
+    </div>
+  {% endif %}
+
+  {% if date or author_name %}
+    <div class="article-meta">
+      {% if date %}
+        <span class="article-date">{{ date }}</span>
+      {% endif %}
+      {% if author_name %}
+        <span class="article-author">{{ author_name }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if label %}
+    <h1 class="article-title">{{ label }}</h1>
+  {% endif %}
+
+  {% if content.field_components %}
+    <div class="article-components">
+      {{ content.field_components }}
+    </div>
+  {% endif %}
+
+  {% if content.body %}
+    <div class="article-body">
+      {{ content.body }}
+    </div>
+  {% endif %}
+
+  {% if content.field_tags %}
+    <div class="article-tags">
+      {{ content.field_tags }}
+    </div>
+  {% endif %}
+
+  {% if content.links %}
+    <div class="article-links">
+      {{ content.links }}
+    </div>
+  {% endif %}
+
+  {% if content.comment %}
+    <div class="article-comments">
+      {{ content.comment }}
+    </div>
+  {% endif %}
+</article>

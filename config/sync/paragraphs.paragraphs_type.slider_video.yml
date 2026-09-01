@@ -1,0 +1,17 @@
+uuid: 6a7a74b3-c87f-4fd7-b556-ae1d1f388ac7
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: EKo-p-o9dP4Qw_1jHI8wrLv725Yv0SwAlCp1dcRA3so
+id: slider_video
+label: 'Slider video'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

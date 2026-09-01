@@ -1,0 +1,23 @@
+uuid: 90c6e6a7-06f3-4ab4-b2ee-0adb3d123c9f
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - loja25
+_core:
+  default_config_hash: Wjl9RFU0xPYJBTyNG0hPVEKYe7UhozJgog-oG5sNkus
+id: loja25_search_form_narrow
+theme: loja25
+region: sidebar_first
+weight: -7
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (narrow)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

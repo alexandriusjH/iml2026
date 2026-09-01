@@ -1,0 +1,19 @@
+uuid: 284d131f-c9d0-4da9-ae3e-bf0d5244cb97
+langcode: es
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_korix_dept_schedule
+field_name: field_korix_dept_schedule
+entity_type: taxonomy_term
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

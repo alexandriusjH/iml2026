@@ -1,0 +1,34 @@
+{#
+/**
+ * KORIX LOJA — Hero general reutilizable.
+ *
+ * Fondo: fijo desde el theme.
+ * Título: label real del nodo Drupal.
+ * Subtítulo: field_korix_subtitle.
+ *
+ * El nodo conserva attributes/title_suffix para que Drupal
+ * mantenga su edición contextual nativa.
+ */
+#}
+
+<article{{ attributes.addClass(
+  'korix-general-hero-content',
+  'contextual-region'
+) }}>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {% if label %}
+    <h1 class="korix-general-hero-content__title">
+      {{ label }}
+    </h1>
+  {% endif %}
+
+  {% if content.field_korix_subtitle|render|trim %}
+    <div class="korix-general-hero-content__subtitle">
+      {{ content.field_korix_subtitle }}
+    </div>
+  {% endif %}
+
+</article>

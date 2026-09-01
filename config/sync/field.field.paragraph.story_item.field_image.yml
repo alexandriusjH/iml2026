@@ -1,0 +1,30 @@
+uuid: e4581ae5-6d4a-47ef-88f1-f7d4cb11b0e0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.story_item
+_core:
+  default_config_hash: KB3KI3a4q6648Wt8DtCD4ZYOJFY-29vnXAkkRa7QSKU
+id: paragraph.story_item.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: story_item
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

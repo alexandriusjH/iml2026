@@ -1,0 +1,25 @@
+uuid: 45c1e91a-9fe8-4bef-a4c2-7c4f7756a133
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:848623a3-3e35-4eb7-9ce2-d2b5d72971ce'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_sel_05
+theme: korix_loja
+region: content
+weight: 4
+provider: null
+plugin: 'block_content:848623a3-3e35-4eb7-9ce2-d2b5d72971ce'
+settings:
+  id: 'block_content:848623a3-3e35-4eb7-9ce2-d2b5d72971ce'
+  label: 'Servicio en línea: Ordenanzas'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

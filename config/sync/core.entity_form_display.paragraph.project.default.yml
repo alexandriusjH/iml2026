@@ -1,0 +1,41 @@
+uuid: 5d2ed036-601c-42f1-890c-9884e8f11b15
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project.field_view
+    - paragraphs.paragraphs_type.project
+  module:
+    - field_group
+    - viewsreference
+third_party_settings:
+  field_group:
+    group_content:
+      children:
+        - field_view
+      label: Contenido
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+_core:
+  default_config_hash: Za1xeob7B0_oWPWBraTm258TyFMczQKtdwrHnwpo3I8
+id: paragraph.project.default
+targetEntityType: paragraph
+bundle: project
+mode: default
+content:
+  field_view:
+    type: viewsreference_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

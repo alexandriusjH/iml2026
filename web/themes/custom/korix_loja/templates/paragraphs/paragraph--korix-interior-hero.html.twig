@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Párrafo Hero de página interior.
+ *
+ * Fondo visual de ancho completo (imagen del campo o imagen por defecto),
+ * título y descripción. Editable desde Drupal.
+ *
+ * Marca: Korix
+ */
+#}
+
+{%
+  set hero_media = paragraph.field_korix_image.entity
+%}
+{%
+  set hero_file = hero_media and hero_media.hasField('field_media_image') and not hero_media.field_media_image.isEmpty()
+    ? hero_media.field_media_image.entity
+    : null
+%}
+{%
+  set hero_url = hero_file
+    ? file_url(hero_file.uri.value)
+    : (base_path ~ directory) ~ '/images/lojafondo.png'
+%}
+{%
+  set hero_alt = hero_media and hero_media.hasField('field_media_image') and not hero_media.field_media_image.isEmpty()
+    ? hero_media.field_media_image.alt
+    : ''
+%}
+
+<section{{ attributes.addClass('korix-interior-hero__visual', 'contextual-region') }}>
+  {{ title_suffix }}
+
+  <div
+    class="korix-interior-hero__fallback"
+    role="img"
+    {% if hero_alt %}aria-label="{{ hero_alt }}"{% endif %}
+    style="background-image:url('{{ hero_url }}')"
+  ></div>
+
+  <div class="korix-interior-hero__shade" aria-hidden="true"></div>
+
+</section>
+
+
+<div class="korix-interior-hero__content korix-container">
+
+  {% if content.field_korix_title|render|trim %}
+    <h1 class="korix-interior-hero__title">
+      {{ content.field_korix_title|render|striptags|trim }}
+    </h1>
+  {% endif %}
+
+  {% if content.field_korix_description|render|trim %}
+    <p class="korix-interior-hero__desc">
+      {{ content.field_korix_description|render|striptags|trim }}
+    </p>
+  {% endif %}
+
+</div>

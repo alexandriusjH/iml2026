@@ -1,0 +1,28 @@
+{#
+  Korix — Hero general.
+  Fondo fijo desde el theme.
+  Título y subtítulo editables desde Drupal.
+#}
+
+<div{{ attributes.addClass('korix-general-hero-block', 'contextual-region') }}>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="korix-general-hero-block__content">
+
+    {% if content.field_korix_title|render|trim %}
+      <h1 class="korix-general-hero-block__title">
+        {{ content.field_korix_title|render|striptags|trim }}
+      </h1>
+    {% endif %}
+
+    {% if content.field_korix_description|render|trim %}
+      <p class="korix-general-hero-block__subtitle">
+        {{ content.field_korix_description|render|striptags|trim }}
+      </p>
+    {% endif %}
+
+  </div>
+
+</div>

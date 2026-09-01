@@ -1,0 +1,22 @@
+uuid: 12460926-ba49-423a-91f6-e5a2d78305bd
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: uHGQeXpjudF5HkwGniQ_zzUngqcc3iAzzE7fdjWJiyA
+id: korix_loja_powered
+theme: korix_loja
+region: header
+weight: -7
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

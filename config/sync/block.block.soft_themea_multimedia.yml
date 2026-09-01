@@ -1,0 +1,25 @@
+uuid: 1f003d38-f0a8-4773-b2c9-be6a28555873
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:ad256391-687c-47ed-871c-913bd0248d18'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_multimedia
+theme: soft_themeA
+region: multimedia
+weight: 0
+provider: null
+plugin: 'block_content:ad256391-687c-47ed-871c-913bd0248d18'
+settings:
+  id: 'block_content:ad256391-687c-47ed-871c-913bd0248d18'
+  label: 'Multimedia + Departamentos'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

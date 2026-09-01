@@ -1,0 +1,43 @@
+uuid: bd39251d-5157-4f9d-a26b-6d66ff1555ae
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_view
+    - paragraphs.paragraphs_type.blog_latest
+  module:
+    - viewsreference
+_core:
+  default_config_hash: jHsh8_SojGbQTt8qEx8bH3WHlzGEGdn_91jiCVsHwTM
+id: paragraph.blog_latest.field_view
+field_name: field_view
+entity_type: paragraph
+bundle: blog_latest
+label: Ver
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    target_uuid: 5fa11bff-7d11-4cd8-a956-37ba2075028d
+    display_id: default
+    data: null
+    options:
+      title: 0
+      argument: ''
+    argument: null
+    title: 0
+default_value_callback: ''
+settings:
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+  plugin_types:
+    default: default
+  preselect_views:
+    blog_latest: blog_latest
+  enabled_settings:
+    argument: argument
+    title: '1'
+field_type: viewsreference

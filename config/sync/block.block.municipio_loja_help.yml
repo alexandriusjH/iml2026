@@ -1,0 +1,22 @@
+uuid: 5d48ca9f-90a6-4791-b8fd-f692797df19d
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: ApKfkwBgv42dZTro9QfSWvvkUwYM6JooRjAlMq06Gqw
+id: municipio_loja_help
+theme: municipio_loja
+region: topbar
+weight: -2
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

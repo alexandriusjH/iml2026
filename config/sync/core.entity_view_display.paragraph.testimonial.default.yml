@@ -1,0 +1,64 @@
+uuid: a67e15bc-40b8-4c61-9b63-ebef05b5e1da
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.testimonial.field_background_image
+    - field.field.paragraph.testimonial.field_hilite_black
+    - field.field.paragraph.testimonial.field_hilite_strong
+    - field.field.paragraph.testimonial.field_items
+    - field.field.paragraph.testimonial.field_title
+    - paragraphs.paragraphs_type.testimonial
+  module:
+    - entity_reference_revisions
+    - media
+_core:
+  default_config_hash: 11_xin7JNpmujyLtFATvL6tVabXiMhCXMbpiNCgwlTs
+id: paragraph.testimonial.default
+targetEntityType: paragraph
+bundle: testimonial
+mode: default
+content:
+  field_background_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_hilite_black:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_hilite_strong:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

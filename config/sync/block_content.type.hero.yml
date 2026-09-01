@@ -1,0 +1,8 @@
+uuid: 798e9b81-24b6-48b6-aea9-196ff59bbb21
+langcode: en
+status: true
+dependencies: {  }
+id: hero
+label: Hero
+revision: true
+description: 'Hero principal editable de la nueva portada Korix Loja.'

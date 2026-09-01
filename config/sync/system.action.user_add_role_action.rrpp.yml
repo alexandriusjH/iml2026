@@ -1,0 +1,14 @@
+uuid: 66790948-186c-48f7-b6a4-4e0ca100e5d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.rrpp
+  module:
+    - user
+id: user_add_role_action.rrpp
+label: 'Add the rrpp role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: rrpp

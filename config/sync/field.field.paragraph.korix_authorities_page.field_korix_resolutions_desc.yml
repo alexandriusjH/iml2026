@@ -1,0 +1,19 @@
+uuid: 43b125df-64c6-4933-967d-c5221843f597
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_resolutions_desc
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_resolutions_desc
+field_name: field_korix_resolutions_desc
+entity_type: paragraph
+bundle: korix_authorities_page
+label: 'Descripción — Resoluciones'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

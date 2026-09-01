@@ -1,0 +1,17 @@
+uuid: 0d3f1562-f191-4894-8585-f5401ce704fe
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: TRg2OFdFDh0vZ7KA12al3t3nDYgc1vXMH8UE51soCy0
+id: heading
+label: Encabezado
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

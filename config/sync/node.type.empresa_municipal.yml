@@ -1,0 +1,11 @@
+uuid: ad25ae04-047c-4701-8e81-3a58def2cffc
+langcode: en
+status: true
+dependencies: {  }
+name: 'Empresa municipal'
+type: empresa_municipal
+description: 'Empresas e instituciones municipales mostradas en la portada Korix Loja.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

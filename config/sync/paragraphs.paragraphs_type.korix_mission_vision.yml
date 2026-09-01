@@ -1,0 +1,10 @@
+uuid: 484befcc-07c0-4a00-aef1-42118e6017ac
+langcode: en
+status: true
+dependencies: {  }
+id: korix_mission_vision
+label: 'Korix — Misión y Visión'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

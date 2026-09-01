@@ -1,0 +1,41 @@
+uuid: b97e8a4c-0227-4e49-be3c-a290b6f29981
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.blog.field_view
+    - paragraphs.paragraphs_type.blog
+  module:
+    - field_group
+    - viewsreference
+third_party_settings:
+  field_group:
+    group_content:
+      children:
+        - field_view
+      label: Contenido
+      region: content
+      parent_name: ''
+      weight: 0
+      format_type: fieldset
+      format_settings:
+        classes: ''
+        id: ''
+        description: ''
+        required_fields: true
+_core:
+  default_config_hash: Ln2B4DXgqmkJj297fbMjphRGrEts3n6o3kkM9dnfoqQ
+id: paragraph.blog.default
+targetEntityType: paragraph
+bundle: blog
+mode: default
+content:
+  field_view:
+    type: viewsreference_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

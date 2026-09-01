@@ -1,0 +1,17 @@
+uuid: 1805ab61-5d84-4846-a8c8-cfb0663d2ec1
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: bp2mYpDTvohDIAB1YTmD46jcwteXn8Ay_Z5FNO6L2oE
+name: project_image
+label: 'Project image (1920x1080)'
+effects:
+  2b6d6c9e-b385-40e5-8565-0a25363ec80f:
+    uuid: 2b6d6c9e-b385-40e5-8565-0a25363ec80f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1920
+      height: 1080
+      anchor: center-center

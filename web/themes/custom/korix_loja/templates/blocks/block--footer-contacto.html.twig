@@ -1,0 +1,23 @@
+{% if url %}
+<a href="{{ url }}" class="fcc-card">
+{% else %}
+<div class="fcc-card">
+{% endif %}
+
+  {% if icon %}
+    <div class="fcc-icon">{{ icon }}</div>
+  {% endif %}
+
+  {% if title %}
+    <div class="fcc-label">{{ title }}</div>
+  {% endif %}
+
+  {% if description %}
+    <div class="fcc-value">{{ description }}</div>
+  {% endif %}
+
+{% if url %}
+</a>
+{% else %}
+</div>
+{% endif %}

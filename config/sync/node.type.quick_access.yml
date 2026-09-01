@@ -1,0 +1,11 @@
+uuid: e5d80b9c-94dc-401c-8cab-b670d23c8a4d
+langcode: en
+status: true
+dependencies: {  }
+name: 'Acceso rápido'
+type: quick_access
+description: 'Tarjetas de acceso rápido de la portada Korix Loja.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

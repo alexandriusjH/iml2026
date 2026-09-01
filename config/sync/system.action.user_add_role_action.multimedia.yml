@@ -1,0 +1,14 @@
+uuid: da5faffa-1d40-468d-9832-ac2bfd22af72
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.multimedia
+  module:
+    - user
+id: user_add_role_action.multimedia
+label: 'Add the multimedia role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: multimedia

@@ -1,0 +1,14 @@
+uuid: a387400c-72c8-4e89-b4c5-51c617488215
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.cultura
+  module:
+    - user
+id: user_remove_role_action.cultura
+label: 'Remove the cultura role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: cultura

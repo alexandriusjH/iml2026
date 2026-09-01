@@ -1,0 +1,20 @@
+uuid: 1dfd018b-a92a-405c-96fc-6c2dd64eed0d
+langcode: en
+status: true
+dependencies:
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: ouz-Jr5EfrE6iN708-53o8J41W-9mqW2ELMpI9jYMAA
+id: soft_themeA_page_title
+theme: soft_themeA
+region: content
+weight: -7
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

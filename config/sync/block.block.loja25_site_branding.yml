@@ -1,0 +1,25 @@
+uuid: 6229e3b0-ce4d-407f-ae0a-dd2221b7e7e0
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: Zme0YeHWtNEomyXyQpufkBdGhFJDaTEH4Uh50kCG3vk
+id: loja25_site_branding
+theme: loja25
+region: header
+weight: -7
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

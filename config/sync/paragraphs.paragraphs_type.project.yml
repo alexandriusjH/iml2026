@@ -1,0 +1,17 @@
+uuid: d0878679-63df-4927-bff6-0c2b5953bf02
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: S_wBEoE29fpVJoXLm0HocBCv29Ch_ac8hFsVtaObzUY
+id: project
+label: 'Project views'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

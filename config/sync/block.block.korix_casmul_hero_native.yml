@@ -1,0 +1,30 @@
+uuid: 666338f9-d962-4a47-98f5-470bdd0da04d
+langcode: es
+status: true
+dependencies:
+  content:
+    - 'block_content:korix_general_hero:7edf00f8-2c70-4701-a48c-c5fe7b7595c9'
+  module:
+    - block_content
+    - system
+  theme:
+    - korix_loja
+id: korix_casmul_hero_native
+theme: korix_loja
+region: general_hero
+weight: 0
+provider: block_content
+plugin: 'block_content:7edf00f8-2c70-4701-a48c-c5fe7b7595c9'
+settings:
+  id: 'block_content:7edf00f8-2c70-4701-a48c-c5fe7b7595c9'
+  label: 'Hero CASMUL'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contenido/casmul-0

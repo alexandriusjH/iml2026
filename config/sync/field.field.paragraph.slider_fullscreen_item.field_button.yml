@@ -1,0 +1,21 @@
+uuid: 1894ef46-a6db-4ba5-a001-8c8c9534de5a
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button
+    - paragraphs.paragraphs_type.slider_fullscreen_item
+_core:
+  default_config_hash: XOan7Z6V2GdcgYiglCqEDFBj49guNNUYW2pdwFSQQLQ
+id: paragraph.slider_fullscreen_item.field_button
+field_name: field_button
+entity_type: paragraph
+bundle: slider_fullscreen_item
+label: botón
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

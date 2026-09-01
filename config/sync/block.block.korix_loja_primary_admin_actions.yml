@@ -1,0 +1,26 @@
+uuid: 96b710a3-c968-4488-8e47-a919804c0bd8
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: MY-b6RFbUcofefyaeI8uMqaPh2bJOasn2y1bvGVF4dw
+id: korix_loja_primary_admin_actions
+theme: korix_loja
+region: content
+weight: -6
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

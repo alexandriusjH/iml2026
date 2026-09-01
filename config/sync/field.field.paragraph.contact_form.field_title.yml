@@ -1,0 +1,21 @@
+uuid: 2e055977-ce14-460c-884c-d0cfb152bf48
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.contact_form
+_core:
+  default_config_hash: mC7Vt4G9kjIqRVkUzAJHSa2kWQTpiT_s9F0wCccceiA
+id: paragraph.contact_form.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: contact_form
+label: Título
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

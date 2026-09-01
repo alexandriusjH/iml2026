@@ -1,0 +1,21 @@
+uuid: f5544823-3122-448b-a1d3-8d8fa2df7cfe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_icon
+    - node.type.korix_commission
+  module:
+    - options
+id: node.korix_commission.field_korix_icon
+field_name: field_korix_icon
+entity_type: node
+bundle: korix_commission
+label: Icono
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

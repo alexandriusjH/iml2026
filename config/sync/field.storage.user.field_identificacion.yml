@@ -1,0 +1,21 @@
+uuid: 696d39b9-f0a2-4ed2-808c-4c9c0728f9c8
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_identificacion
+field_name: field_identificacion
+entity_type: user
+type: string
+settings:
+  max_length: 20
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

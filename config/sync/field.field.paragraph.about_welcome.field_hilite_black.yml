@@ -1,0 +1,21 @@
+uuid: 74a52c2a-5be5-4ecd-a34d-3e50297dca87
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hilite_black
+    - paragraphs.paragraphs_type.about_welcome
+_core:
+  default_config_hash: 5x_TgsvHTrGdM_BCrcVOFWoBtcku2xIocQF9cQu1cSg
+id: paragraph.about_welcome.field_hilite_black
+field_name: field_hilite_black
+entity_type: paragraph
+bundle: about_welcome
+label: 'Hilite black'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

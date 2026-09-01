@@ -1,0 +1,30 @@
+uuid: ec3559b0-0f2e-4292-b446-de040cb0b839
+langcode: es
+status: false
+dependencies:
+  content:
+    - 'block_content:korix_general_hero:ddab608a-b219-4a30-ada2-a152f119d678'
+  module:
+    - block_content
+    - system
+  theme:
+    - korix_loja
+id: korix_general_hero_loja
+theme: korix_loja
+region: general_hero
+weight: 0
+provider: block_content
+plugin: 'block_content:ddab608a-b219-4a30-ada2-a152f119d678'
+settings:
+  id: 'block_content:ddab608a-b219-4a30-ada2-a152f119d678'
+  label: 'Hero general Loja'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /contenido/loja

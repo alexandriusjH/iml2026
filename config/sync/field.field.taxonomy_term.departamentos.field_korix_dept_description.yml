@@ -1,0 +1,22 @@
+uuid: e1322891-0033-4ac6-a9a3-cd6ac6a07db9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_description
+    - taxonomy.vocabulary.departamentos
+  module:
+    - text
+id: taxonomy_term.departamentos.field_korix_dept_description
+field_name: field_korix_dept_description
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Descripción del departamento'
+description: 'Breve descripción de las funciones o servicios del departamento.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

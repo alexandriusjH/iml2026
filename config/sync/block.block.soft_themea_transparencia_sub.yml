@@ -1,0 +1,25 @@
+uuid: 4d3c8e8e-c3b7-452c-b414-681930191ad6
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_transparencia_sub
+theme: soft_themeA
+region: seccion_three
+weight: 10
+provider: null
+plugin: 'block_content:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+settings:
+  id: 'block_content:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+  label: 'Transparencia subsecciones'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

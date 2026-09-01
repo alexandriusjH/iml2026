@@ -1,0 +1,32 @@
+uuid: 5fb6cc5a-2775-49a3-8676-1b852117b8cb
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.socials.field_icon
+    - field.field.paragraph.socials.field_url
+    - paragraphs.paragraphs_type.socials
+_core:
+  default_config_hash: ZXfHUlkYmkhFInRm4uzSHF_iDivWXz6KaTPIsWuRvOE
+id: paragraph.socials.default
+targetEntityType: paragraph
+bundle: socials
+mode: default
+content:
+  field_icon:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_url:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

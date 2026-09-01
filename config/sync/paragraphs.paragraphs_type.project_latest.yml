@@ -1,0 +1,17 @@
+uuid: 95fe8079-9a80-4b44-b33c-fdd1ac830a24
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: ibw4eLTaOSQ2BjOHvZ-twXsaX14qdtjOZZ7P_y-vSaE
+id: project_latest
+label: 'Project latest'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

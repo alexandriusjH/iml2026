@@ -1,0 +1,110 @@
+uuid: 304404be-d5d8-4c9b-974d-a091d41b7362
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_8821
+title: 'Hospedaje en Hogares Anfitriones'
+description: null
+categories: {  }
+elements: |-
+  names_pro:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos de proponente'
+    '#description': 'Nombres y Apellidos completos del proponente del hospejda'
+    '#required': true
+  ced_pro:
+    '#type': textfield
+    '#title': 'Cédula / DNI'
+    '#description': 'Cédula del proponente que será verificada'
+    '#required': true
+  fieldset_contacto:
+    '#type': fieldset
+    '#open': true
+    '#title': Contacto
+    telf_fijo_3:
+      '#type': textfield
+      '#title': Telefóno
+    celular_3:
+      '#type': textfield
+      '#size': 10
+      '#title': Celular
+    email_pro_3:
+      '#type': email
+      '#size': 20
+      '#title': 'Correo Electrónico'
+  fieldset_info_casa:
+    '#type': fieldset
+    '#open': true
+    '#title': 'Información Casa Disponible'
+    sector_7:
+      '#type': textfield
+      '#title': Sector
+      '#description': 'Sector en donde esta ubicada la residencia'
+    barrio_cdla_7:
+      '#type': textfield
+      '#title': Barrio/Cdla
+    calle_principal_7:
+      '#type': textfield
+      '#title': 'Calle Principal'
+    num_casa_7:
+      '#type': textfield
+      '#title': 'Num. Casa'
+    calle_secundaria_7:
+      '#type': textfield
+      '#title': 'Calle Secundaria'
+    referencia_7:
+      '#type': textfield
+      '#title': Referencia
+      '#description': 'Color de casa, Número de pisos, frente a, junto a, cerca de'
+  fieldset_capacidad_de_hospedaje:
+    '#type': fieldset
+    '#open': true
+    '#title': 'Capacidad de Hospedaje'
+    individuales_con_bano_14:
+      '#type': textfield
+      '#title': 'Individuales con baño privado'
+    individuales_sin_bano_14:
+      '#type': textfield
+      '#title': 'Individuales sin baño privado'
+    bipersonales_con_bano_14:
+      '#type': textfield
+      '#title': 'Bipersonales con baño privado'
+    bipersonales_sin_bano_14:
+      '#type': textfield
+      '#title': 'Bipersonales sin baño privado'
+    tripersonales_con_bano_14:
+      '#type': textfield
+      '#title': 'Tripersonales con baño privado'
+    tripersonales_sin_bano_14:
+      '#type': textfield
+      '#title': 'Tripersonales sin baño privado'
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: ''
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers: {  }
+variants: {  }

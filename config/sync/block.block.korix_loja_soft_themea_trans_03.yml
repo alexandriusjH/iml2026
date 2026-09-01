@@ -1,0 +1,25 @@
+uuid: 96b6523d-11a4-4b8c-9006-3b4315fba5dc
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_trans_03
+theme: korix_loja
+region: content
+weight: 2
+provider: null
+plugin: 'block_content:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+settings:
+  id: 'block_content:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+  label: 'Transparencia: Ejecución Presupuestaria'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

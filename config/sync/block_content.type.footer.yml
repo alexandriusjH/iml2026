@@ -1,0 +1,8 @@
+uuid: cf0aa850-3d2b-402b-a295-7a477dfa3987
+langcode: en
+status: true
+dependencies: {  }
+id: footer
+label: Footer
+revision: true
+description: 'Pie de página institucional de la nueva portada Korix Loja.'

@@ -1,0 +1,21 @@
+uuid: 2a61a2ff-64c2-4ee7-9da1-090d56997e2d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_korix_icon
+field_name: field_korix_icon
+entity_type: node
+type: list_string
+settings:
+  allowed_values: {  }
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

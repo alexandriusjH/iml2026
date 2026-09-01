@@ -1,0 +1,25 @@
+uuid: 7580fd72-d022-4920-a490-8f3dd4c3e555
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:11690d13-d435-4b45-944e-927ba10878e6'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_sm_09
+theme: soft_themeA
+region: seccion_two
+weight: 8
+provider: null
+plugin: 'block_content:11690d13-d435-4b45-944e-927ba10878e6'
+settings:
+  id: 'block_content:11690d13-d435-4b45-944e-927ba10878e6'
+  label: 'Servicio municipal: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

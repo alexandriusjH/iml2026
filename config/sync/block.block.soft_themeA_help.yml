@@ -1,0 +1,22 @@
+uuid: 70c6940c-ade0-4d6e-b506-885782122047
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: b6CHwczHyuqKRuf-Oi4zY6q-9HCsLyWRGkk8-reVCfk
+id: soft_themeA_help
+theme: soft_themeA
+region: topbar
+weight: -2
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

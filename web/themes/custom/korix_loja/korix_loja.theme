@@ -1,0 +1,2552 @@
+<?php
+
+/**
+ * @file
+ * Korix Loja.
+ *
+ * Tema personalizado para el Gobierno Autónomo
+ * Descentralizado Municipal de Loja.
+ *
+ * Diseño, interfaz y experiencia: Korix.
+ * Plataforma: Drupal 10.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function korix_loja_preprocess_page(array &$variables): void {
+
+  /* KORIX CASMUL HERO */
+  $variables['korix_is_casmul'] = FALSE;
+  $variables['korix_casmul_subtitle'] = '';
+
+  $korix_casmul_node = \Drupal::routeMatch()->getParameter('node');
+
+  if ($korix_casmul_node instanceof \Drupal\node\NodeInterface) {
+    $alias = \Drupal::service('path_alias.manager')
+      ->getAliasByPath('/node/' . $korix_casmul_node->id());
+
+    if ($alias === '/contenido/casmul-0') {
+      $variables['korix_is_casmul'] = TRUE;
+
+      if (
+        $korix_casmul_node->hasField('field_korix_subtitle') &&
+        !$korix_casmul_node->get('field_korix_subtitle')->isEmpty()
+      ) {
+        $variables['korix_casmul_subtitle'] =
+          $korix_casmul_node->get('field_korix_subtitle')->value;
+      }
+    }
+  }
+
+
+
+  /* KORIX GENERAL HERO NATIVE CONTEXTUAL */
+  $variables['korix_general_hero_native_contextual'] = NULL;
+
+  $korix_hero_node = \Drupal::routeMatch()->getParameter('node');
+
+  if (
+    $korix_hero_node instanceof \Drupal\node\NodeInterface &&
+    $korix_hero_node->bundle() === 'page' &&
+    $korix_hero_node->hasField('field_general_hero') &&
+    !$korix_hero_node->get('field_general_hero')->isEmpty()
+  ) {
+    $variables['korix_general_hero_native_contextual'] = [
+      '#type' => 'container',
+
+      '#attributes' => [
+        'class' => [
+          'korix-general-page__hero-contextual-host',
+        ],
+      ],
+
+      /*
+       * Esto es lo que hace que Drupal genere
+       * su contextual nativo automáticamente.
+       */
+      '#contextual_links' => [
+        'node' => [
+          'route_parameters' => [
+            'node' => $korix_hero_node->id(),
+          ],
+        ],
+      ],
+
+      '#cache' => [
+        'tags' => $korix_hero_node->getCacheTags(),
+        'contexts' => [
+          'route',
+          'user.permissions',
+        ],
+      ],
+    ];
+  }
+
+
+
+  /* KORIX GENERAL HERO BACKGROUND URL */
+  $variables['korix_general_hero_bg'] = NULL;
+
+  $korix_bg_node = \Drupal::routeMatch()->getParameter('node');
+
+  if (
+    $korix_bg_node instanceof \Drupal\node\NodeInterface &&
+    $korix_bg_node->bundle() === 'page' &&
+    $korix_bg_node->hasField('field_general_hero') &&
+    !$korix_bg_node->get('field_general_hero')->isEmpty()
+  ) {
+    $hero = $korix_bg_node->get('field_general_hero')->first()->entity;
+
+    if (
+      $hero instanceof \Drupal\paragraphs\ParagraphInterface &&
+      $hero->hasField('field_korix_image') &&
+      !$hero->get('field_korix_image')->isEmpty()
+    ) {
+      $media = $hero->get('field_korix_image')->entity;
+
+      if ($media) {
+        $media_type = \Drupal\media\Entity\MediaType::load($media->bundle());
+
+        if ($media_type) {
+          $source_field = $media_type
+            ->getSource()
+            ->getSourceFieldDefinition($media_type)
+            ->getName();
+
+          if (
+            $media->hasField($source_field) &&
+            !$media->get($source_field)->isEmpty()
+          ) {
+            $file = $media->get($source_field)->entity;
+
+            if ($file) {
+              $variables['korix_general_hero_bg'] =
+                \Drupal::service('file_url_generator')
+                  ->generateString($file->getFileUri());
+            }
+          }
+        }
+      }
+    }
+  }
+
+
+
+  /* KORIX GENERAL HERO EDIT LINK */
+  $variables['korix_general_hero_edit_url'] = NULL;
+
+  $korix_edit_node = \Drupal::routeMatch()->getParameter('node');
+
+  if (
+    $korix_edit_node instanceof \Drupal\node\NodeInterface &&
+    $korix_edit_node->bundle() === 'page' &&
+    $korix_edit_node->hasField('field_general_hero') &&
+    !$korix_edit_node->get('field_general_hero')->isEmpty() &&
+    $korix_edit_node->access('update')
+  ) {
+    $variables['korix_general_hero_edit_url'] =
+      $korix_edit_node->toUrl('edit-form')->toString();
+  }
+
+
+
+  /* KORIX GENERAL HERO NODE CONTEXTUAL */
+  $variables['korix_general_hero_contextual'] = NULL;
+
+  $korix_context_node = \Drupal::routeMatch()->getParameter('node');
+
+  if (
+    $korix_context_node instanceof \Drupal\node\NodeInterface &&
+    $korix_context_node->bundle() === 'page' &&
+    $korix_context_node->hasField('field_general_hero') &&
+    !$korix_context_node->get('field_general_hero')->isEmpty()
+  ) {
+    $variables['korix_general_hero_contextual'] = [
+      '#type' => 'contextual_links',
+      '#contextual_links' => [
+        'node' => [
+          'route_parameters' => [
+            'node' => $korix_context_node->id(),
+          ],
+        ],
+      ],
+    ];
+  }
+
+
+
+  /* KORIX GENERAL HERO RENDER */
+  $variables['korix_general_hero'] = NULL;
+
+  $general_node = \Drupal::routeMatch()->getParameter('node');
+
+  if (
+    $general_node instanceof \Drupal\node\NodeInterface &&
+    $general_node->bundle() === 'page' &&
+    $general_node->hasField('field_general_hero') &&
+    !$general_node->get('field_general_hero')->isEmpty()
+  ) {
+    $general_hero = $general_node
+      ->get('field_general_hero')
+      ->first()
+      ->entity;
+
+    if (
+      $general_hero instanceof \Drupal\paragraphs\ParagraphInterface &&
+      $general_hero->bundle() === 'korix_interior_hero'
+    ) {
+      $variables['korix_general_hero'] =
+        \Drupal::entityTypeManager()
+          ->getViewBuilder('paragraph')
+          ->view($general_hero, 'default');
+    }
+  }
+
+
+
+  /*
+   * Hero del molde general.
+   *
+   * La imagen pertenece al nodo Drupal.
+   * El tema únicamente expone su URL para presentación.
+   */
+  $route_node = \Drupal::routeMatch()->getParameter('node');
+
+  $variables['korix_general_hero_image'] = '';
+
+  if (
+    $route_node instanceof \Drupal\node\NodeInterface &&
+    $route_node->bundle() === 'page' &&
+    $route_node->hasField('field_general_hero_image') &&
+    !$route_node->get('field_general_hero_image')->isEmpty()
+  ) {
+    $image = $route_node->get('field_general_hero_image')->first();
+
+    if ($image && $image->entity) {
+      $variables['korix_general_hero_image'] =
+        \Drupal::service('file_url_generator')
+          ->generateString($image->entity->getFileUri());
+    }
+  }
+
+
+
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  if (
+    $route_name === 'view.departamentos.page' ||
+    $route_name === 'view.korix_departamento_detalle.page_1'
+  ) {
+    unset($variables['page']['highlighted']);
+  }
+
+  // En el detalle de departamento el H1 lo renderiza el propio
+  // hero (con el lápiz contextual). Se suprime el bloque de título
+  // por defecto para evitar un <h1> vacío.
+  if ($route_name === 'view.korix_departamento_detalle.page_1') {
+    unset($variables['page']['content']['korix_loja_page_title']);
+  }
+
+  $site_config = \Drupal::config('system.site');
+
+  // Información general proporcionada por Drupal.
+  $variables['current_year'] = date('Y');
+  $variables['site_name'] = $site_config->get('name');
+  $variables['site_slogan'] = $site_config->get('slogan');
+
+  // Logo configurado desde Drupal.
+  $variables['site_logo'] = theme_get_setting('logo.url');
+
+  /*
+   * Respaldo reutilizable del contenido principal para el molde general.
+   * Algunos layouts no exponen el bloque system_main como hijo nombrado
+   * de la región. Se construye el nodo actual sin duplicar su Hero.
+   */
+  $variables['korix_general_node_content'] = NULL;
+
+  if (
+    $route_node instanceof \Drupal\node\NodeInterface &&
+    $route_node->bundle() === 'page'
+  ) {
+    $node_build = \Drupal::entityTypeManager()
+      ->getViewBuilder('node')
+      ->view($route_node, 'full');
+
+    if (isset($node_build['field_general_hero'])) {
+      $node_build['field_general_hero']['#access'] = FALSE;
+    }
+
+    $variables['korix_general_node_content'] = $node_build;
+  }
+
+  /*
+   * Redes sociales.
+   *
+   * Temporalmente se conservan desde la configuración
+   * del tema. Posteriormente pueden ser sustituidas
+   * por bloques administrables desde Drupal.
+   */
+  $variables['facebook_url'] = theme_get_setting('social_facebook_url') ?: '';
+  $variables['instagram_url'] = theme_get_setting('social_instagram_url') ?: '';
+  $variables['youtube_url'] = theme_get_setting('social_youtube_url') ?: '';
+  $variables['twitter_url'] = theme_get_setting('social_twitter_url') ?: '';
+}
+
+
+/**
+ * Implements hook_preprocess_page() para la portada.
+ *
+ * Procesa el Hero con slides editables desde Drupal.
+ */
+function korix_loja_preprocess_page__front(array &$variables): void {
+
+  // Buscar el bloque del Hero en la región highlighted.
+  $block_storage = \Drupal::entityTypeManager()
+    ->getStorage('block');
+
+  $blocks = $block_storage->loadByProperties([
+    'plugin' => 'korix_loja_hero',
+    'theme' => 'korix_loja',
+  ]);
+
+  // Si no se encuentra como bloque propio, buscar por contenido.
+  if (empty($blocks)) {
+    $blocks = $block_storage->loadByProperties([
+      'theme' => 'korix_loja',
+    ]);
+  }
+
+  $hero_block = NULL;
+  foreach ($blocks as $block) {
+    $block_id = $block->id();
+    if (
+      str_contains($block_id, 'hero') ||
+      str_contains($block_id, 'slider')
+    ) {
+      $hero_block = $block;
+      break;
+    }
+  }
+
+  // Si no se encuentra bloque específico, intentar cargar
+  // el contenido del hero_slide content type.
+  $variables['hero_slides'] = korix_loja_get_hero_slides();
+}
+
+
+/**
+ * Obtiene los slides del Hero desde Drupal.
+ *
+ * IMPORTANTE (TEMPORAL - NUEVA PORTADA):
+ * --------------------------------------
+ * Los nodos tipo hero_slide existentes en la base de datos
+ * contienen contenido de la página anterior:
+ *
+ *   - VIVEM 2025
+ *   - Fauna Urbana 2026
+ *   - CASMUL
+ *   - Patente Municipal 2026
+ *
+ * Por decisión de diseño estos contenidos NO pertenecen a la
+ * NUEVA portada y no deben mostrarse.
+ *
+ * Por eso esta función devuelve un array vacío y la plantilla
+ * page--front.html.twig muestra contenido DEMO coherente con
+ * la referencia visual (docs/referencia-home.png).
+ *
+ * Cuando existan slides definitivos del nuevo Hero:
+ *   1. Crear/actualizar Block Content o nodos hero_slide con
+ *      el contenido correcto (imagen, tag, título, descripción,
+ *      botón y enlace).
+ *   2. Despublicar o eliminar de la portada los nodos antiguos
+ *      (VIVEM, Fauna Urbana, CASMUL, Patente).
+ *   3. Habilitar aquí la carga de esos slides.
+ *
+ * @return array
+ *   Array de slides con: image_url, tag, title,
+ *   description, button_text, link_url.
+ */
+
+/**
+ * Obtiene los slides del Hero de la nueva portada.
+ *
+ * Los slides se administran mediante nodos del tipo hero_slide.
+ *
+ * Para evitar cargar contenido antiguo de la portada anterior,
+ * únicamente se muestran los slides que tengan valor en field_order.
+ *
+ * @return array
+ *   Array de slides preparado para page--front.html.twig.
+ */
+function korix_loja_get_hero_slides(): array {
+
+  $slides = [];
+
+  $node_storage = \Drupal::entityTypeManager()
+    ->getStorage('node');
+
+  $query = $node_storage
+    ->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'hero_slide')
+    ->condition('status', 1)
+    ->exists('field_order')
+    ->sort('field_order', 'ASC')
+    ->sort('created', 'ASC');
+
+  $nids = $query->execute();
+
+  if (empty($nids)) {
+    return [];
+  }
+
+  $nodes = $node_storage->loadMultiple($nids);
+
+  $file_url_generator = \Drupal::service(
+    'file_url_generator'
+  );
+
+  foreach ($nodes as $node) {
+
+    /* ========================================================
+       IMAGEN
+       ======================================================== */
+
+    $image_url = '';
+
+    if (
+      $node->hasField('field_image_slide') &&
+      !$node->get('field_image_slide')->isEmpty()
+    ) {
+
+      $image_item = $node
+        ->get('field_image_slide')
+        ->first();
+
+      $file = $image_item->entity;
+
+      if ($file) {
+        $image_url = $file_url_generator
+          ->generateString(
+            $file->getFileUri()
+          );
+      }
+    }
+
+
+    /* ========================================================
+       TAG
+       ======================================================== */
+
+    $tag = '';
+
+    if (
+      $node->hasField('field_icon') &&
+      !$node->get('field_icon')->isEmpty()
+    ) {
+      $tag = $node
+        ->get('field_icon')
+        ->value;
+    }
+
+
+    /* ========================================================
+       DESCRIPCIÓN
+       ======================================================== */
+
+    $description = '';
+
+    if (
+      $node->hasField('field_descripcion_corta') &&
+      !$node->get('field_descripcion_corta')->isEmpty()
+    ) {
+      $description = $node
+        ->get('field_descripcion_corta')
+        ->value;
+    }
+
+
+    /* ========================================================
+       TEXTO DEL BOTÓN
+       ======================================================== */
+
+    $button_text = '';
+
+    if (
+      $node->hasField('field_button_text') &&
+      !$node->get('field_button_text')->isEmpty()
+    ) {
+      $button_text = $node
+        ->get('field_button_text')
+        ->value;
+    }
+
+
+    /* ========================================================
+       ENLACE
+       ======================================================== */
+
+    $link_url = '';
+
+    if (
+      $node->hasField('field_link') &&
+      !$node->get('field_link')->isEmpty()
+    ) {
+
+      $link_item = $node
+        ->get('field_link')
+        ->first();
+
+      try {
+        $link_url = $link_item
+          ->getUrl()
+          ->toString();
+      }
+      catch (\Exception $exception) {
+        $link_url = '';
+      }
+    }
+
+
+    /* ========================================================
+       ORDEN
+       ======================================================== */
+
+    $order = 0;
+
+    if (
+      $node->hasField('field_order') &&
+      !$node->get('field_order')->isEmpty()
+    ) {
+      $order = (int) $node
+        ->get('field_order')
+        ->value;
+    }
+
+
+    /* ========================================================
+       SLIDE FINAL
+       ======================================================== */
+
+    $slides[] = [
+      'id' => $node->id(),
+      'title' => $node->label(),
+      'tag' => $tag,
+      'description' => $description,
+      'image_url' => $image_url,
+      'button_text' => $button_text,
+      'link_url' => $link_url,
+      'order' => $order,
+    ];
+  }
+
+  return $slides;
+}
+
+
+/**
+ * Obtiene de forma segura el valor de un campo.
+ *
+ * @param object $entity
+ *   Entidad Drupal.
+ * @param string $field_name
+ *   Nombre máquina del campo.
+ *
+ * @return mixed
+ *   Valor encontrado o una cadena vacía.
+ */
+function korix_loja_get_field_value($entity, string $field_name) {
+
+  if (
+    !$entity ||
+    !$entity->hasField($field_name) ||
+    $entity->get($field_name)->isEmpty()
+  ) {
+    return '';
+  }
+
+  $field = $entity->get($field_name);
+  $item = $field->first();
+  $type = $field->getFieldDefinition()->getType();
+
+  if ($type === 'link') {
+    return $item->uri ?? '';
+  }
+
+  if (isset($item->value)) {
+    return $item->value;
+  }
+
+  if (isset($item->target_id)) {
+    return $item->target_id;
+  }
+
+  return '';
+}
+
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function korix_loja_preprocess_block(array &$variables): void {
+
+  /*
+   * Identificador del bloque.
+   *
+   * Se expone a Twig para poder aplicar presentación
+   * específica sin programar el contenido manualmente.
+   */
+  $block_id = $variables['elements']['#id'] ?? NULL;
+
+  if ($block_id) {
+    $variables['block_machine_name'] = $block_id;
+  }
+
+  /*
+   * Bloques personalizados administrados por Drupal.
+   */
+  $entity =
+    $variables['elements']['content']['#block_content']
+    ?? $variables['content']['#block_content']
+    ?? NULL;
+
+  if (!$entity) {
+    return;
+  }
+
+  $variables['block_content'] = $entity;
+
+  // KORIX_QUICK_ACCESS_RECOVERY
+  // Si el bloque de Accesos rápidos perdió sus referencias,
+  // reconstruir el render dinámicamente desde nodos quick_access.
+  if (
+    $entity->hasField('field_quick_access_items') &&
+    $entity->get('field_quick_access_items')->isEmpty()
+  ) {
+    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+
+    $query = $node_storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'quick_access')
+      ->condition('status', 1);
+
+    $field_definitions = \Drupal::service('entity_field.manager')
+      ->getFieldDefinitions('node', 'quick_access');
+
+    if (isset($field_definitions['field_order'])) {
+      $query->sort('field_order', 'ASC');
+    }
+
+    $query->sort('created', 'ASC');
+
+    $nids = $query->execute();
+
+    if ($nids) {
+      $nodes = $node_storage->loadMultiple($nids);
+
+      $variables['content']['field_quick_access_items'] =
+        \Drupal::entityTypeManager()
+          ->getViewBuilder('node')
+          ->viewMultiple($nodes, 'full');
+    }
+  }
+
+
+  /*
+   * Hero de portada.
+   *
+   * Si el bloque Hero no tiene slides seleccionados directamente,
+   * utiliza los nodos hero_slide publicados y ordenados desde Drupal.
+   * No depende de IDs ni de una cantidad fija de elementos.
+   */
+  if (
+    $entity->bundle() === 'hero' &&
+    $entity->hasField('field_hero_slides') &&
+    $entity->get('field_hero_slides')->isEmpty()
+  ) {
+    $node_storage = \Drupal::entityTypeManager()
+      ->getStorage('node');
+
+    $nids = $node_storage
+      ->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'hero_slide')
+      ->condition('status', 1)
+      ->exists('field_order')
+      ->sort('field_order', 'ASC')
+      ->sort('created', 'ASC')
+      ->execute();
+
+    if ($nids) {
+      $nodes = $node_storage->loadMultiple($nids);
+
+      $variables['content']['field_hero_slides'] =
+        \Drupal::entityTypeManager()
+          ->getViewBuilder('node')
+          ->viewMultiple($nodes, 'full');
+    }
+  }
+
+  /*
+   * Campos reutilizables.
+   *
+   * Drupal administra los valores.
+   * Korix únicamente los expone a las plantillas
+   * para controlar su presentación.
+   */
+  $field_map = [
+    'field_title' => 'title',
+    'field_subtitle' => 'subtitle',
+    'field_description' => 'description',
+    'field_descripcion_corta' => 'description_short',
+    'field_icon' => 'icon',
+    'field_url' => 'url',
+    'field_button_text' => 'button_text',
+    'field_color' => 'color',
+    'field_gradient' => 'gradient',
+    'field_value' => 'value',
+    'field_pct' => 'pct',
+    'field_action_icon' => 'action_icon',
+    'field_action_text' => 'action_text',
+  ];
+
+  foreach ($field_map as $field => $variable) {
+
+    $value = korix_loja_get_field_value(
+      $entity,
+      $field
+    );
+
+    if ($value !== '') {
+      $variables[$variable] = $value;
+    }
+  }
+}
+
+/**
+ * Expone la cabecera administrable al directorio de departamentos.
+ *
+ * También prepara la página de detalle de departamento
+ * (view.korix_departamento_detalle.page_1).
+ */
+function korix_loja_preprocess_views_view(array &$variables): void {
+  $view = $variables['view'] ?? NULL;
+
+  if (!$view instanceof \Drupal\views\ViewExecutable) {
+    return;
+  }
+
+  /* ==========================================================
+     DETALLE DE DEPARTAMENTO
+     ========================================================== */
+
+  if (
+    $view->id() === 'korix_departamento_detalle' &&
+    $view->current_display === 'page_1'
+  ) {
+    korix_loja_build_department_detail($variables);
+    return;
+  }
+
+  if (
+    $view->id() !== 'departamentos' ||
+    $view->current_display !== 'page'
+  ) {
+    return;
+  }
+
+  $ids = \Drupal::entityQuery('block_content')
+    ->accessCheck(FALSE)
+    ->condition('type', 'korix_directory_header')
+    ->sort('changed', 'DESC')
+    ->range(0, 1)
+    ->execute();
+
+  if (!$ids) {
+    return;
+  }
+
+  $header = \Drupal::entityTypeManager()
+    ->getStorage('block_content')
+    ->load(reset($ids));
+
+  if (!$header) {
+    return;
+  }
+
+  $variables['directory_header'] = [
+    'title' => korix_loja_get_field_value($header, 'field_korix_title'),
+    'description' => korix_loja_get_field_value($header, 'field_korix_description'),
+    'search_placeholder' => korix_loja_get_field_value($header, 'field_korix_search_placeholder'),
+  ];
+
+  if ($header->hasField('field_image') && !$header->get('field_image')->isEmpty()) {
+    $file = $header->get('field_image')->entity;
+    if ($file) {
+      $image_url = \Drupal::service('file_url_generator')
+        ->generateString($file->getFileUri());
+      $variables['directory_header']['image_url'] = $image_url;
+      $variables['directory_background_image'] = $image_url;
+    }
+  }
+
+  // Lápiz contextual nativo de Drupal: permite editar la cabecera (y su
+  // imagen) desde Drupal. Solo se emite para usuarios con el permiso
+  // 'access contextual links'; el enlace "Editar" exige además permiso
+  // para editar el propio bloque (entity.block_content.edit_form).
+  $variables['directory_header'] += [
+    'title_prefix' => [],
+    'title_suffix' => [],
+  ];
+  $variables['#cache']['contexts'][] = 'user.permissions';
+  if (\Drupal::currentUser()->hasPermission('access contextual links')) {
+    $variables['directory_header']['title_suffix']['contextual_links'] = [
+      '#type' => 'contextual_links_placeholder',
+      '#id' => _contextual_links_to_id([
+        'block_content' => [
+          'route_parameters' => ['block_content' => $header->id()],
+          'metadata' => ['changed' => $header->getChangedTime()],
+        ],
+      ]),
+    ];
+  }
+
+  // Los metadatos de caché del bloque de cabecera invalidan la página
+  // del directorio al editar field_image u otro campo desde Drupal.
+  $variables['#cache']['tags'] = array_merge(
+    $variables['#cache']['tags'] ?? [],
+    $header->getCacheTags()
+  );
+}
+
+/**
+ * Ajusta el buscador expuesto del directorio con textos administrables.
+ */
+function korix_loja_form_views_exposed_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, string $form_id): void {
+  $view = $form_state->get('view');
+
+  // Guía de trámites (/tramites).
+  //
+  // Los dos filtros expuestos basados en campos list_string
+  // (field_modalidad_value y field_costo_value) pierden el widget durante el
+  // procesado del formulario expuesto de Views (el elemento queda sin '#type'
+  // ni opciones). Se reconstruyen aquí desde los allowed_values de los campos,
+  // por lo que siguen siendo 100% administrables desde Drupal.
+  if (
+    $view instanceof \Drupal\views\ViewExecutable &&
+    $view->id() === 'tramites' &&
+    $view->current_display === 'page'
+  ) {
+
+    $repairs = [
+      'field_modalidad_value' => 'modalidad',
+      'field_costo_value' => 'costo',
+    ];
+
+    foreach ($repairs as $filter_id => $identifier) {
+      if (empty($form[$identifier]['#type']) && isset($view->filter[$filter_id])) {
+        $handler = $view->filter[$filter_id];
+
+        $options = [];
+        foreach ($handler->getValueOptions() as $value => $label) {
+          $options[$value] = (string) $label;
+        }
+
+        $expose = $handler->options['expose'] ?? [];
+        $identifier = $expose['identifier'] ?? $identifier;
+
+        // Valor seleccionado: el enviado por la URL (si corresponde), si no el
+        // valor por defecto 'All'.
+        $request_value = $view->getRequest()->query->get($identifier);
+        $selected = is_string($request_value) && isset($options[$request_value])
+          ? $request_value
+          : 'All';
+
+        $form[$identifier] = [
+          '#type' => 'select',
+          '#title' => $expose['label'] ?? $filter_id,
+          '#options' => ['All' => (string) t('- Any -')] + $options,
+          '#default_value' => 'All',
+          '#value' => $selected,
+          '#parents' => [$identifier],
+          '#name' => $identifier,
+          '#title_display' => 'before',
+          '#id' => \Drupal\Component\Utility\Html::getUniqueId('edit-' . $identifier),
+          '#attributes' => [
+            'data-drupal-selector' => 'edit-' . $identifier,
+          ],
+        ];
+      }
+    }
+
+    return;
+  }
+
+  if (
+    !$view instanceof \Drupal\views\ViewExecutable ||
+    $view->id() !== 'departamentos' ||
+    $view->current_display !== 'page'
+  ) {
+    return;
+  }
+
+  $placeholder = (string) t('Buscar por nombre o servicio');
+  $ids = \Drupal::entityQuery('block_content')
+    ->accessCheck(FALSE)
+    ->condition('type', 'korix_directory_header')
+    ->sort('changed', 'DESC')
+    ->range(0, 1)
+    ->execute();
+
+  if ($ids) {
+    $header = \Drupal::entityTypeManager()
+      ->getStorage('block_content')
+      ->load(reset($ids));
+    if ($header) {
+      $configured_placeholder = korix_loja_get_field_value($header, 'field_korix_search_placeholder');
+      if ($configured_placeholder !== '') {
+        $placeholder = $configured_placeholder;
+      }
+    }
+  }
+
+  if (isset($form['name'])) {
+    $form['name']['#attributes']['placeholder'] = $placeholder;
+    $form['name']['#title'] = t('Buscar departamento');
+  }
+
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('Buscar');
+  }
+}
+
+/**
+ * Prepara las tarjetas reutilizables de las Views dinámicas.
+ */
+function korix_loja_preprocess_views_view_unformatted(array &$variables): void {
+  $view = $variables['view'] ?? NULL;
+
+  if (!$view instanceof \Drupal\views\ViewExecutable) {
+    return;
+  }
+
+  if ($view->id() === 'departamentos' && $view->current_display === 'page') {
+    $icon_classes = [
+      'building' => 'bi-buildings',
+      'administration' => 'bi-building',
+      'territory' => 'bi-geo-alt',
+      'public_services' => 'bi-house-gear',
+      'social' => 'bi-people',
+      'security' => 'bi-shield-check',
+      'planning' => 'bi-bar-chart',
+      'environment' => 'bi-leaf',
+      'mobility' => 'bi-bus-front',
+      'technology' => 'bi-pc-display',
+      'water' => 'bi-droplet',
+      'property' => 'bi-house-check',
+      'document' => 'bi-file-text',
+    ];
+
+    foreach ($variables['rows'] as $index => &$row) {
+      $result = $view->result[$index] ?? NULL;
+      $term = $result->_entity ?? NULL;
+
+      if (!$term instanceof \Drupal\taxonomy\TermInterface) {
+        continue;
+      }
+
+      $icon = korix_loja_get_field_value($term, 'field_korix_department_icon') ?: 'document';
+      $detail_url = \Drupal\Core\Url::fromRoute(
+        'view.korix_departamento_detalle.page_1',
+        ['arg_0' => $term->id()]
+      )->toString();
+      $url = $detail_url;
+      $link_item = $term->get('field_korix_department_link')->first();
+
+      if ($link_item && !$link_item->isEmpty()) {
+        try {
+          $url = $link_item->getUrl()->toString();
+        }
+        catch (\InvalidArgumentException $exception) {
+          $url = $detail_url;
+        }
+      }
+
+      $description = '';
+      if (!$term->get('field_korix_dept_description')->isEmpty()) {
+        $description = trim(strip_tags($term->get('field_korix_dept_description')->value));
+      }
+
+      $category = '';
+      if (!$term->get('field_korix_department_category')->isEmpty()) {
+        $category_term = $term->get('field_korix_department_category')->entity;
+        if ($category_term instanceof \Drupal\taxonomy\TermInterface) {
+          $category = $category_term->label();
+        }
+      }
+
+      $row['department'] = [
+        'title' => $term->label(),
+        'description' => $description,
+        'category' => $category,
+        'url' => $url,
+        'icon_class' => $icon_classes[$icon] ?? 'bi-file-text',
+        'phone' => korix_loja_get_field_value($term, 'field_korix_department_phone'),
+        'extension' => korix_loja_get_field_value($term, 'field_korix_department_extension'),
+      ];
+    }
+
+    return;
+  }
+
+  if ($view->id() === 'tramites' && $view->current_display === 'page') {
+    $accentos = [
+      'blue' => '#075bd8',
+      'green' => '#1a9e5c',
+      'purple' => '#7c5cff',
+      'orange' => '#f06a2a',
+    ];
+
+    $descripciones_costo = $view->filter['field_costo_value']->getValueOptions() ?? [];
+    $descripciones_modalidad = $view->filter['field_modalidad_value']->getValueOptions() ?? [];
+
+    foreach ($variables['rows'] as $index => &$row) {
+      $result = $view->result[$index] ?? NULL;
+      $node = $result->_entity ?? NULL;
+
+      if (!$node instanceof \Drupal\node\NodeInterface) {
+        continue;
+      }
+
+      $color = korix_loja_get_field_value($node, 'field_color');
+      if (!isset($accentos[$color])) {
+        $color = 'blue';
+      }
+
+      $icon = trim((string) korix_loja_get_field_value($node, 'field_icon'));
+      if ($icon === '') {
+        $icon = 'bi bi-file-earmark-text';
+      }
+
+      $departamento = '';
+      if (!$node->get('field_korix_dept')->isEmpty()) {
+        $termino = $node->get('field_korix_dept')->first()->entity;
+        if ($termino instanceof \Drupal\taxonomy\TermInterface) {
+          $departamento = $termino->label();
+        }
+      }
+
+      $description = '';
+      if (!$node->get('field_description')->isEmpty()) {
+        $description = trim(strip_tags($node->get('field_description')->value));
+      }
+
+      $modalidad = korix_loja_get_field_value($node, 'field_modalidad');
+      $costo = korix_loja_get_field_value($node, 'field_costo');
+      $tiempo = (string) korix_loja_get_field_value($node, 'field_tiempo_respuesta');
+
+      $row['tramite'] = [
+        'title' => $node->label(),
+        'url' => $node->toUrl()->toString(),
+        'icon' => $icon,
+        'accent' => $accentos[$color],
+        'accent_key' => $color,
+        'department' => $departamento,
+        'description' => $description,
+        'modalidad' => $modalidad !== '' ? ($descripciones_modalidad[$modalidad] ?? $modalidad) : '',
+        'costo' => $costo !== '' ? ($descripciones_costo[$costo] ?? $costo) : '',
+        'tiempo' => $tiempo,
+      ];
+    }
+
+    return;
+  }
+
+  if (
+    $view->id() !== 'servicios' ||
+    !in_array($view->current_display, ['block', 'general_sidebar'], TRUE)
+  ) {
+    return;
+  }
+
+  $icon_classes = [
+    'building' => 'bi-building',
+    'check' => 'bi-check-circle',
+    'list' => 'bi-card-list',
+    'dollar' => 'bi-currency-dollar',
+    'clock' => 'bi-clock',
+    'education' => 'bi-mortarboard',
+    'health' => 'bi-heart-pulse',
+    'security' => 'bi-shield-check',
+    'transport' => 'bi-bus-front',
+    'information' => 'bi-info-circle',
+  ];
+
+  foreach ($variables['rows'] as $index => &$row) {
+    $result = $view->result[$index] ?? NULL;
+    $term = $result->_entity ?? NULL;
+
+    if (!$term instanceof \Drupal\taxonomy\TermInterface) {
+      continue;
+    }
+
+    $icon = $term->get('field_servicio_icono')->value ?: 'building';
+
+    if (!isset($icon_classes[$icon])) {
+      $icon = 'building';
+    }
+
+    $color = $term->get('field_servicio_color')->value ?: '#2563eb';
+
+    if (!preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+      $color = '#2563eb';
+    }
+
+    $url = $term->toUrl()->toString();
+    $link_item = $term->get('field_servicio_enlace')->first();
+
+    if ($link_item && !$link_item->isEmpty()) {
+      try {
+        $url = $link_item->getUrl()->toString();
+      }
+      catch (\InvalidArgumentException $exception) {
+        $url = $term->toUrl()->toString();
+      }
+    }
+
+    $description = NULL;
+
+    if (!$term->get('description')->isEmpty()) {
+      $description_item = $term->get('description')->first();
+
+      $description = [
+        '#type' => 'processed_text',
+        '#text' => $description_item->value,
+        '#format' => $description_item->format,
+      ];
+    }
+
+    $row['servicio'] = [
+      'title' => $term->label(),
+      'description' => $description,
+      'url' => $url,
+      'icon' => $icon,
+      'icon_class' => $icon_classes[$icon],
+      'color' => strtolower($color),
+    ];
+  }
+}
+
+
+/**
+ * ============================================================
+ * KORIX LOJA
+ * SUGERENCIAS TWIG PERSONALIZADAS
+ * ============================================================
+ */
+
+
+/**
+ * Fuerza plantillas específicas para nodos.
+ */
+function korix_loja_theme_suggestions_node_alter(
+  array &$suggestions,
+  array $variables
+): void {
+
+  $node = $variables['elements']['#node'] ?? NULL;
+
+  if (!$node) {
+    return;
+  }
+
+
+  $bundle = $node->bundle();
+
+  $view_mode =
+    $variables['elements']['#view_mode']
+    ?? NULL;
+
+
+  /*
+   * Trámites.
+   *
+   * Template:
+   * node--tramite--teaser.html.twig
+   */
+  if (
+    $bundle === 'tramite' &&
+    $view_mode === 'teaser'
+  ) {
+
+    $suggestions[] =
+      'node__tramite__teaser';
+
+  }
+
+
+  /*
+   * Empresas municipales.
+   *
+   * Lo utilizaremos después.
+   *
+   * Template:
+   * node--empresa-municipal--teaser.html.twig
+   */
+  if (
+    $bundle === 'empresa_municipal' &&
+    $view_mode === 'teaser'
+  ) {
+
+    $suggestions[] =
+      'node__empresa_municipal__teaser';
+
+  }
+
+
+  /*
+   * Página interior Korix.
+   *
+   * Se activa de forma genérica para todo nodo tipo "page"
+   * cuyo campo field_components (Paragraphs) contenga al menos
+   * un párrafo korix_interior_hero.
+   *
+   * Template:
+   * node--korix-interior.html.twig
+   */
+  if (korix_loja_is_interior($node)) {
+
+    $suggestions[] =
+      'node__korix_interior';
+
+  }
+
+}
+
+
+/**
+ * Determina si un nodo es una página interior Korix.
+ *
+ * Se considera página interior a todo nodo del content type "page"
+ * que contenga en su campo field_components un párrafo del tipo
+ * korix_interior_hero.
+ *
+ * @param \Drupal\node\NodeInterface|null $node
+ *   Nodo a comprobar.
+ *
+ * @return bool
+ *   TRUE si el nodo es una página interior Korix.
+ */
+function korix_loja_is_interior($node): bool {
+
+  if (
+    !$node instanceof \Drupal\node\NodeInterface ||
+    $node->bundle() !== 'page' ||
+    !$node->hasField('field_components') ||
+    $node->get('field_components')->isEmpty()
+  ) {
+    return FALSE;
+  }
+
+  foreach ($node->get('field_components') as $component) {
+
+    $target = $component->entity;
+
+    if (
+      $target instanceof \Drupal\paragraphs\ParagraphInterface &&
+      $target->bundle() === 'korix_interior_hero'
+    ) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
+
+/**
+ * Fuerza plantillas específicas para páginas interiores Korix.
+ */
+function korix_loja_theme_suggestions_page_alter(
+  array &$suggestions,
+  array $variables
+): void {
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  // Las páginas interiores Korix mantienen su diseño especializado.
+  if ($node && korix_loja_is_interior($node)) {
+    $suggestions[] = 'page__korix_interior';
+    return;
+  }
+
+  // Todo lo demás que no tenga un molde especializado
+  // utiliza la plantilla general Korix.
+  if (function_exists('korix_loja_is_general_page') && korix_loja_is_general_page()) {
+    $suggestions[] = 'page__korix_general';
+  }
+
+}
+
+
+/**
+ * Preprocess de párrafos.
+ *
+ * Expone el valor bruto del icono (field_korix_icon) para que las
+ * plantillas de tarjetas (valores y CTA) resuelvan el icono por
+ * valor de campo y no por posición.
+ */
+function korix_loja_preprocess_paragraph(array &$variables): void {
+
+  $paragraph = $variables['paragraph']
+    ?? $variables['elements']['#paragraph']
+    ?? NULL;
+
+  if (!$paragraph instanceof \Drupal\paragraphs\ParagraphInterface) {
+    return;
+  }
+
+  if (
+    $paragraph->hasField('field_korix_icon') &&
+    !$paragraph->get('field_korix_icon')->isEmpty()
+  ) {
+    $variables['korix_icon'] =
+      $paragraph->get('field_korix_icon')->value;
+  }
+
+  if (
+    $paragraph->hasField('field_korix_dept_icon') &&
+    !$paragraph->get('field_korix_dept_icon')->isEmpty()
+  ) {
+    $variables['korix_dept_icon'] =
+      $paragraph->get('field_korix_dept_icon')->value;
+  }
+
+  /*
+   * Cifras destacadas de departamento (korix_stat_item).
+   *
+   * Se exponen los valores en crudo para que las plantillas
+   * resuelvan número, etiqueta y secundario sin wrappers Drupal.
+   */
+  if ($paragraph->bundle() === 'korix_stat_item') {
+
+    $variables['korix_stat_value'] =
+      korix_loja_get_field_value($paragraph, 'field_korix_dept_stat_value');
+
+    $variables['korix_stat_label'] =
+      korix_loja_get_field_value($paragraph, 'field_korix_dept_stat_label');
+
+    $variables['korix_stat_secondary'] =
+      korix_loja_get_field_value($paragraph, 'field_korix_dept_stat_secondary');
+
+  }
+
+  /*
+   * Funciones de departamento (korix_function_item).
+   *
+   * Título, descripción, icono y enlace opcional con texto
+   * administrable desde Drupal.
+   */
+  if ($paragraph->bundle() === 'korix_function_item') {
+
+    $variables['korix_func_title'] =
+      korix_loja_get_field_value($paragraph, 'field_korix_title');
+
+    $variables['korix_func_desc'] =
+      korix_loja_get_field_value($paragraph, 'field_korix_description');
+
+    $link_url = '';
+    $link_text = '';
+
+    $link_item = $paragraph->get('field_korix_link')->first();
+
+    if ($link_item && !$link_item->isEmpty()) {
+      try {
+        $link_url = $link_item->getUrl()->toString();
+      }
+      catch (\Exception $exception) {
+        $link_url = '';
+      }
+      $link_text = $link_item->title ?: 'Ver más';
+    }
+
+    $variables['korix_func_link_url'] = $link_url;
+    $variables['korix_func_link_text'] = $link_text;
+
+  }
+}
+
+
+/**
+ * Preprocess de nodos: separa Hero y componentes de página interior.
+ *
+ * Para las páginas interiores Korix se construyen tres variables
+ * reutilizables y administrables desde Drupal:
+ *
+ *  - korix_interior_hero:       primer párrafo korix_interior_hero.
+ *  - korix_interior_components: resto de párrafos en su orden.
+ *  - korix_interior_menu:       menú lateral del contenido "Municipio".
+ *  - panel_title:               título del panel del menú.
+ */
+function korix_loja_preprocess_node(array &$variables): void {
+
+  $node = $variables['node']
+    ?? $variables['elements']['#node']
+    ?? NULL;
+
+  if (!$node instanceof \Drupal\node\NodeInterface) {
+    return;
+  }
+
+  $bundle = $node->bundle();
+
+  /*
+   * Proyecto municipal (korix_project).
+   *
+   * Expone imagen, enlace y etiqueta de estado administrables
+   * desde Drupal para las tarjetas y el detalle del proyecto.
+   */
+  if ($bundle === 'korix_project') {
+
+    $view_mode = $variables['elements']['#view_mode'] ?? 'full';
+
+    if ($view_mode === 'teaser' || $view_mode === 'full') {
+
+      $image_url = '';
+
+      if (
+        $node->hasField('field_korix_image') &&
+        !$node->get('field_korix_image')->isEmpty()
+      ) {
+        $media = $node->get('field_korix_image')->entity;
+        if ($media instanceof \Drupal\media\MediaInterface) {
+          $file = $media->get('field_media_image')->entity;
+          if ($file) {
+            $image_url = \Drupal::service('file_url_generator')
+              ->generateString($file->getFileUri());
+          }
+        }
+      }
+
+      $variables['project_image_url'] = $image_url;
+
+      $project_link = $node->toUrl()->toString();
+      $link_item = $node->get('field_korix_link')->first();
+
+      if ($link_item && !$link_item->isEmpty()) {
+        try {
+          $project_link = $link_item->getUrl()->toString();
+        }
+        catch (\Exception $exception) {
+          $project_link = $node->toUrl()->toString();
+        }
+      }
+
+      $variables['project_link'] = $project_link;
+
+      $status = $node->get('field_korix_project_status')->value ?? '';
+
+      $status_labels = [
+        'planning' => 'Planificación',
+        'in_progress' => 'En ejecución',
+        'completed' => 'Concluido',
+        'paused' => 'Pausado',
+      ];
+
+      $variables['project_status_label'] =
+        $status_labels[$status] ?? $status;
+
+      /* Fecha administrable del proyecto (editable en Drupal). */
+      $variables['project_date'] = '';
+
+      if (
+        $node->hasField('field_korix_date') &&
+        !$node->get('field_korix_date')->isEmpty()
+      ) {
+        $date_value = $node->get('field_korix_date')->value;
+        try {
+          $date = new \Drupal\Core\Datetime\DrupalDateTime($date_value);
+          $variables['project_date'] = $date->format('d/m/Y');
+        }
+        catch (\Exception $exception) {
+          $variables['project_date'] = '';
+        }
+      }
+
+    }
+
+  }
+
+  /*
+   * Documento (tramite/document).
+   *
+   * Expone la URL del archivo y si su destino es externo para
+   * las tarjetas de la sección de documentación.
+   */
+  if (
+    $bundle === 'document' &&
+    $node->hasField('field_file_document') &&
+    !$node->get('field_file_document')->isEmpty()
+  ) {
+
+    $media = $node->get('field_file_document')->entity;
+
+    if ($media instanceof \Drupal\media\MediaInterface) {
+      $file = $media->get('field_media_document')->entity;
+      if ($file) {
+        $uri = $file->getFileUri();
+
+        $variables['document_url'] =
+          \Drupal::service('file_url_generator')->generateString($uri);
+
+        $variables['document_is_external'] =
+          !(bool) preg_match('#^(public|private)://#', (string) $uri);
+      }
+    }
+
+  }
+
+  if (!korix_loja_is_interior($node)) {
+    return;
+  }
+
+  $view_mode = $variables['elements']['#view_mode'] ?? 'full';
+
+  if ($view_mode !== 'full') {
+    return;
+  }
+
+  $paragraph_view_builder = \Drupal::entityTypeManager()
+    ->getViewBuilder('paragraph');
+
+  $components = $node->get('field_components');
+
+  if ($components->isEmpty()) {
+    return;
+  }
+
+  $hero_build = NULL;
+  $components_build = [];
+
+  foreach ($components as $component) {
+
+    $target = $component->entity;
+
+    if (!$target instanceof \Drupal\paragraphs\ParagraphInterface) {
+      continue;
+    }
+
+    $build = $paragraph_view_builder->view($target, 'full');
+
+    if ($target->bundle() === 'korix_interior_hero') {
+      if ($hero_build === NULL) {
+        $hero_build = $build;
+      }
+      else {
+        $components_build[] = $build;
+      }
+      continue;
+    }
+
+    $components_build[] = $build;
+  }
+
+  if ($hero_build !== NULL) {
+    $variables['korix_interior_hero'] = $hero_build;
+  }
+
+  $variables['korix_interior_components'] = $components_build;
+
+  // El campo field_components se renderiza por separado en la
+  // plantilla de página interior; se evita su salida duplicada.
+  unset($variables['content']['field_components']);
+
+  // Menú lateral dinámico desde el menú principal.
+  $variables['korix_interior_menu'] =
+    korix_loja_build_interior_menu();
+
+  // Conserva los metadatos de caché del menú principal en el
+  // render del nodo para invalidar correctamente la página.
+  $menu_cache_tags =
+    $variables['korix_interior_menu']['cache_tags'] ?? [];
+
+  if (!empty($menu_cache_tags)) {
+    $variables['#cache']['tags'] =
+      array_merge(
+        $variables['#cache']['tags'] ?? [],
+        $menu_cache_tags
+      );
+  }
+
+  // Migas de pan renderizadas dentro de la zona visual del Hero.
+  // Se construyen con el servicio estándar de Drupal para
+  // conservar contexto de caché y contenido administrable.
+  try {
+    $breadcrumb_service = \Drupal::service('breadcrumb');
+    $route_match = \Drupal::service('current_route_match');
+
+    $breadcrumb = $breadcrumb_service->build($route_match);
+
+    $variables['korix_interior_breadcrumb'] = [
+      '#theme' => 'breadcrumb',
+      '#links' => $breadcrumb->getLinks(),
+      '#cache' => [
+        'contexts' => ['url.path'],
+      ],
+    ];
+  }
+  catch (\Exception $exception) {
+    $variables['korix_interior_breadcrumb'] = NULL;
+  }
+}
+
+
+/**
+ * Construye el menú lateral de las páginas interiores Korix.
+ *
+ * Toma el elemento de primer nivel del menú principal "main"
+ * cuyo título es "Municipio" y prepara sus hijos para mostrarlos
+ * como navegación lateral. Conserva los metadatos de caché.
+ *
+ * @return array
+ *   Render array con el panel del menú y el árbol de enlaces.
+ */
+function korix_loja_build_interior_menu(): array {
+
+  $menu_name = 'main';
+  $cache_tags = ['config:system.menu.' . $menu_name];
+
+  $storage = \Drupal::entityTypeManager()
+    ->getStorage('menu_link_content');
+
+  $links = $storage->loadByProperties(['menu_name' => $menu_name]);
+
+  if (empty($links)) {
+    return [
+      'panel_title' => '',
+      'items' => [],
+      'cache_tags' => $cache_tags,
+    ];
+  }
+
+  // Buscar el elemento de primer nivel "Municipio".
+  $panel_title = '';
+  $root_plugin_id = NULL;
+
+  foreach ($links as $link) {
+    if (
+      $link->get('parent')->isEmpty() &&
+      mb_strtolower((string) $link->getTitle()) === 'municipio'
+    ) {
+      $panel_title = $link->getTitle();
+      $root_plugin_id = 'menu_link_content:' . $link->uuid();
+      break;
+    }
+  }
+
+  if (!$root_plugin_id) {
+    return [
+      'panel_title' => '',
+      'items' => [],
+      'cache_tags' => $cache_tags,
+    ];
+  }
+
+  // Mapa plano de enlaces del menú principal.
+  $map = [];
+  foreach ($links as $link) {
+    $map[$link->id()] = [
+      'title' => $link->getTitle(),
+      'parent' => $link->get('parent')->value,
+      'uri' => $link->get('link')->uri,
+      'enabled' => (bool) $link->get('enabled')->value,
+    ];
+  }
+
+  // Construir el árbol recursivo bajo "Municipio".
+  // Nodo actual para resaltar el elemento activo del menú lateral.
+  $current_nid = NULL;
+  $route_node = \Drupal::routeMatch()->getParameter('node');
+
+  if ($route_node instanceof \Drupal\node\NodeInterface) {
+    $current_nid = $route_node->id();
+  }
+
+  $items = korix_loja_interior_menu_children(
+    $map,
+    $root_plugin_id,
+    $current_nid
+  );
+
+  return [
+    'panel_title' => $panel_title,
+    'items' => $items,
+    'cache_tags' => $cache_tags,
+  ];
+}
+
+
+/**
+ * Construye recursivamente los hijos de un elemento de menú.
+ *
+ * @param array $map
+ *   Mapa de todos los enlaces del menú principal.
+ * @param string $parent
+ *   Referencia del elemento padre.
+ * @param int|null $current_nid
+ *   Id del nodo actual para el estado activo.
+ *
+ * @return array
+ *   Árbol de items: title, url, active, in_trail, children.
+ */
+function korix_loja_interior_menu_children(
+  array $map,
+  string $parent,
+  ?int $current_nid = NULL
+): array {
+
+  $items = [];
+
+  foreach ($map as $id => $link) {
+
+    if (
+      $link['parent'] !== $parent ||
+      !$link['enabled']
+    ) {
+      continue;
+    }
+
+    try {
+      $url = \Drupal\Core\Url::fromUri($link['uri'])->toString();
+    }
+    catch (\Exception $e) {
+      $url = '#';
+    }
+
+    // Determinar el nodo de destino para el estado activo.
+    $target_nid = NULL;
+    if (preg_match('/^entity:node\/(\d+)$/', $link['uri'], $m)) {
+      $target_nid = (int) $m[1];
+    }
+
+    $active = ($target_nid !== NULL && $target_nid === $current_nid);
+
+    $children = korix_loja_interior_menu_children(
+      $map,
+      'menu_link_content:' . $id,
+      $current_nid
+    );
+
+    $in_trail = $active || korix_loja_menu_contains_active($children);
+
+    $items[] = [
+      'title' => $link['title'],
+      'url' => $url,
+      'active' => $active,
+      'in_trail' => $in_trail,
+      'children' => $children,
+    ];
+  }
+
+  return $items;
+}
+
+
+/**
+ * Indica si un subárbol de menú contiene un elemento activo.
+ */
+function korix_loja_menu_contains_active(array $items): bool {
+
+  foreach ($items as $item) {
+    if ($item['active'] || korix_loja_menu_contains_active($item['children'])) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
+
+/**
+ * Preprocess HTML: página interior Korix.
+ *
+ * - Adjunta la librería aislada interior-page (solo CSS).
+ * - Añade la clase korix-interior-page al <body>.
+ *
+ * Ambas cosas se aplican únicamente cuando el nodo actual
+ * es una página interior Korix (ver korix_loja_is_interior()).
+ */
+function korix_loja_preprocess_html(array &$variables): void {
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  if (function_exists('korix_loja_is_general_page') && korix_loja_is_general_page()) {
+    $variables['#attached']['library'][] = 'korix_loja/general-page';
+    $variables['attributes']['class'][] = 'korix-general-route';
+  }
+
+  if ($route_name === 'view.departamentos.page') {
+    $variables['attributes']['class'][] = 'korix-directory-route';
+  }
+
+  /*
+   * Página de detalle de departamento:
+   * - adjunta la librería aislada department-detail;
+   * - añade la clase korix-department-detail-route al <body>.
+   */
+  if ($route_name === 'view.korix_departamento_detalle.page_1') {
+    $variables['#attached']['library'][] =
+      'korix_loja/department-detail';
+
+    $variables['attributes']['class'][] =
+      'korix-department-detail-route';
+  }
+
+  if ($node && korix_loja_is_interior($node)) {
+
+    $variables['#attached']['library'][] =
+      'korix_loja/interior-page';
+
+    $variables['attributes']['class'][] =
+      'korix-interior-page';
+
+  }
+
+}
+
+
+/**
+ * Fuerza plantillas específicas para Views.
+ */
+function korix_loja_theme_suggestions_views_view_alter(
+  array &$suggestions,
+  array $variables
+): void {
+
+  $view = $variables['view'] ?? NULL;
+
+  if (!$view) {
+    return;
+  }
+
+
+  $view_id =
+    $view->id();
+
+
+  /*
+   * View Trámites.
+   *
+   * Templates:
+   * views-view--tramites.html.twig    (sección de la portada)
+   * views-view--tramites--page.html.twig  (página /tramites)
+   */
+  if ($view_id === 'tramites') {
+
+    $suggestions[] =
+      'views_view__tramites';
+
+    if ($view->current_display === 'page') {
+      $suggestions[] =
+        'views_view__tramites__page';
+    }
+
+  }
+
+
+  /*
+   * View Servicios.
+   */
+  if ($view_id === 'servicios') {
+
+    $suggestions[] =
+      'views_view__servicios';
+
+    /*
+     * Dentro del molde general utiliza una presentación compacta
+     * específica para el sidebar.
+     *
+     * No depende de IDs de nodos ni de cantidades de elementos.
+     */
+    if (
+      function_exists('korix_loja_is_general_page') &&
+      korix_loja_is_general_page()
+    ) {
+      $suggestions[] =
+        'views_view__servicios__general_sidebar';
+    }
+
+  }
+
+
+  /*
+   * View Noticias.
+   */
+  if ($view_id === 'noticias_home') {
+
+    $suggestions[] =
+      'views_view__noticias_home';
+
+  }
+
+
+  /*
+   * View Departamentos.
+   */
+  if ($view_id === 'departamentos') {
+
+    $suggestions[] =
+      'views_view__departamentos';
+
+    if ($view->current_display === 'page') {
+      $suggestions[] =
+        'views_view__departamentos__page';
+    }
+
+  }
+
+
+  /*
+   * View Detalle de Departamento.
+   *
+   * Template:
+   * views-view--korix-department-detail.html.twig
+   */
+  if ($view_id === 'korix_departamento_detalle') {
+
+    $suggestions[] =
+      'views_view__korix_department_detail';
+
+  }
+
+
+  /*
+   * Views de sección del detalle de departamento.
+   *
+   * Templates:
+   * views-view--korix-proyectos-departamento.html.twig
+   * views-view--korix-tramites-departamento.html.twig
+   * views-view--korix-noticias-departamento.html.twig
+   * views-view--korix-documentos-departamento.html.twig
+   */
+  $korix_department_sections = [
+    'korix_proyectos_departamento',
+    'korix_tramites_departamento',
+    'korix_noticias_departamento',
+    'korix_documentos_departamento',
+  ];
+
+  if (in_array($view_id, $korix_department_sections, TRUE)) {
+
+    $suggestions[] = 'views_view__' . $view_id;
+
+  }
+
+
+  /*
+   * View Empresas.
+   */
+  if ($view_id === 'empresas_home') {
+
+    $suggestions[] =
+      'views_view__empresas_home';
+
+  }
+
+}
+
+
+/**
+ * Fuerza plantillas específicas para las filas
+ * "unformatted" de Views.
+ */
+function korix_loja_theme_suggestions_views_view_unformatted_alter(
+  array &$suggestions,
+  array $variables
+): void {
+
+  $view = $variables['view'] ?? NULL;
+
+  if (!$view) {
+    return;
+  }
+
+
+  $view_id =
+    $view->id();
+
+
+  if ($view_id === 'tramites') {
+
+    $suggestions[] =
+      'views_view_unformatted__tramites';
+
+  }
+
+
+  if ($view_id === 'servicios') {
+
+    $suggestions[] =
+      'views_view_unformatted__servicios';
+
+  }
+
+
+  if ($view_id === 'noticias_home') {
+
+    $suggestions[] =
+      'views_view_unformatted__noticias_home';
+
+  }
+
+
+  if ($view_id === 'departamentos') {
+
+    $suggestions[] =
+      'views_view_unformatted__departamentos';
+
+    if ($view->current_display === 'page') {
+      $suggestions[] =
+        'views_view_unformatted__departamentos__page';
+    }
+
+  }
+
+
+  if ($view_id === 'empresas_home') {
+
+    $suggestions[] =
+      'views_view_unformatted__empresas_home';
+
+  }
+
+}
+
+
+/**
+ * ============================================================
+ * KORIX LOJA
+ * PÁGINA AUTORIDADES Y CONCEJO CANTONAL
+ * ============================================================
+ */
+
+
+/**
+ * Preprocess del párrafo korix_authorities_page.
+ *
+ * Carga los renders de las Views reutilizables que alimentan cada
+ * bloque de la página (alcalde, concejales y comisiones). Todo el
+ * contenido se administra desde Drupal; esta función únicamente
+ * expone los renders a la plantilla del párrafo.
+ *
+ *  - authorities_principal:  View korix_authorities (display principal)
+ *  - authorities_councilors: View korix_authorities (display councilors)
+ *  - authorities_commissions: View korix_commissions (display commission_cards)
+ *
+ * Cada render conserva sus metadatos de caché.
+ */
+function korix_loja_preprocess_paragraph__korix_authorities_page(
+  array &$variables
+): void {
+
+  $variables['authorities_principal'] =
+    views_embed_view('korix_authorities', 'principal');
+
+  $variables['authorities_councilors'] =
+    views_embed_view('korix_authorities', 'councilors');
+
+  $variables['authorities_commissions'] =
+    views_embed_view('korix_commissions', 'commission_cards');
+
+}
+
+
+/**
+ * ============================================================
+ * KORIX LOJA
+ * PÁGINA DE DETALLE DE DEPARTAMENTO
+ * ============================================================
+ */
+
+/**
+ * Construye las variables de la página de detalle de un departamento.
+ *
+ * Toda la información se administra desde Drupal (término del
+ * vocabulario "departamentos" + paragraph types + views de sección).
+ * Esta función únicamente expone los renders a la plantilla
+ * views-view--korix-department-detail.html.twig.
+ *
+ * @param array $variables
+ *   Variables del preprocess de la view.
+ */
+function korix_loja_build_department_detail(array &$variables): void {
+
+  $view = $variables['view'];
+
+  $tid = $view->args[0] ?? NULL;
+
+  if ($tid === NULL) {
+    return;
+  }
+
+  $term = \Drupal::entityTypeManager()
+    ->getStorage('taxonomy_term')
+    ->load($tid);
+
+  if (!$term instanceof \Drupal\taxonomy\TermInterface) {
+    return;
+  }
+
+  $variables['department_title'] = $term->label();
+
+  /* ----------------------------------------------------------
+     Lápiz contextual para administrar el término desde Drupal.
+     ---------------------------------------------------------- */
+
+  $variables['department_edit'] = [];
+
+  $variables['#cache']['contexts'][] = 'user.permissions';
+
+  if (\Drupal::currentUser()->hasPermission('access contextual links')) {
+    $variables['department_edit'] = [
+      '#type' => 'contextual_links_placeholder',
+      '#id' => _contextual_links_to_id([
+        'taxonomy_term' => [
+          'route_parameters' => ['taxonomy_term' => $term->id()],
+        ],
+      ]),
+    ];
+  }
+
+  /* ----------------------------------------------------------
+     HERO: imagen de fondo y título.
+     ---------------------------------------------------------- */
+
+  $variables['department_has_image'] = FALSE;
+  $variables['department_hero_image'] = [];
+
+  if (
+    $term->hasField('field_korix_dept_image') &&
+    !$term->get('field_korix_dept_image')->isEmpty()
+  ) {
+    $variables['department_hero_image'] =
+      $term->get('field_korix_dept_image')->view('full');
+    $variables['department_has_image'] = TRUE;
+  }
+
+  /* ----------------------------------------------------------
+     HERO: introducción.
+     ---------------------------------------------------------- */
+
+  $variables['department_intro'] = [];
+
+  if (
+    $term->hasField('field_korix_dept_intro') &&
+    !$term->get('field_korix_dept_intro')->isEmpty()
+  ) {
+    $variables['department_intro'] =
+      $term->get('field_korix_dept_intro')->view('full');
+  }
+
+  /* ----------------------------------------------------------
+     Cifras destacadas.
+     ---------------------------------------------------------- */
+
+  $variables['department_stats_items'] =
+    korix_loja_department_paragraph_items(
+      $term,
+      'field_korix_dept_stats'
+    );
+
+  /* ----------------------------------------------------------
+     Información general.
+     ---------------------------------------------------------- */
+
+  $variables['department_about'] = [];
+
+  if (
+    $term->hasField('field_korix_dept_about') &&
+    !$term->get('field_korix_dept_about')->isEmpty()
+  ) {
+    $variables['department_about'] =
+      $term->get('field_korix_dept_about')->view('full');
+  }
+
+  /* ----------------------------------------------------------
+     Funciones.
+     ---------------------------------------------------------- */
+
+  $variables['department_functions_items'] =
+    korix_loja_department_paragraph_items(
+      $term,
+      'field_korix_dept_functions'
+    );
+
+  /* ----------------------------------------------------------
+     Contacto y responsable.
+     ---------------------------------------------------------- */
+
+  $variables['department_contact_rows'] =
+    korix_loja_department_contact_rows($term);
+
+  $variables['department_responsible'] =
+    korix_loja_department_responsible($term);
+
+  /* ----------------------------------------------------------
+     Secciones dinámicas y navegación lateral.
+     ---------------------------------------------------------- */
+
+  $variables['department_sections'] = [];
+
+  $variables['department_nav'] = [];
+  $variables['department_nav'][] = [
+    'id' => 'informacion-general',
+    'label' => (string) t('Información general'),
+  ];
+
+  $sections = [
+    'proyectos' => [
+      'view' => 'korix_proyectos_departamento',
+      'label' => (string) t('Proyectos'),
+    ],
+    'tramites' => [
+      'view' => 'korix_tramites_departamento',
+      'label' => (string) t('Trámites'),
+    ],
+    'noticias' => [
+      'view' => 'korix_noticias_departamento',
+      'label' => (string) t('Noticias'),
+    ],
+    'documentos' => [
+      'view' => 'korix_documentos_departamento',
+      'label' => (string) t('Documentos'),
+    ],
+  ];
+
+  foreach ($sections as $key => $section) {
+
+    $embedded = korix_loja_embed_section_view(
+      $section['view'],
+      (int) $term->id()
+    );
+
+    $variables['department_sections'][$key] = [
+      'render' => $embedded['render'],
+      'count' => $embedded['count'],
+      'label' => $section['label'],
+    ];
+
+    if (!empty($embedded['cache_tags'])) {
+      $variables['#cache']['tags'] = array_merge(
+        $variables['#cache']['tags'] ?? [],
+        $embedded['cache_tags']
+      );
+    }
+
+    if ($embedded['count'] > 0) {
+      $variables['department_nav'][] = [
+        'id' => $key,
+        'label' => $section['label'],
+      ];
+    }
+
+  }
+
+  if (!empty($variables['department_functions_items'])) {
+    array_splice($variables['department_nav'], 1, 0, [[
+      'id' => 'funciones',
+      'label' => (string) t('Funciones'),
+    ]]);
+  }
+
+  if (
+    $variables['department_responsible']['has'] ||
+    !empty($variables['department_contact_rows'])
+  ) {
+    $variables['department_nav'][] = [
+      'id' => 'contacto',
+      'label' => (string) t('Contacto'),
+    ];
+  }
+
+  /* ----------------------------------------------------------
+     Caché.
+     ---------------------------------------------------------- */
+
+  $variables['#cache']['tags'] = array_merge(
+    $variables['#cache']['tags'] ?? [],
+    $term->getCacheTags()
+  );
+
+}
+
+
+/**
+ * Renderiza los paragraphs de un campo de Entity Reference Revisions.
+ *
+ * @param \Drupal\taxonomy\TermInterface $term
+ *   Término del departamento.
+ * @param string $field_name
+ *   Nombre del campo de párrafos.
+ *
+ * @return array
+ *   Lista de render arrays, en el orden administrado en Drupal.
+ */
+function korix_loja_department_paragraph_items(
+  \Drupal\taxonomy\TermInterface $term,
+  string $field_name
+): array {
+
+  $items = [];
+
+  if (
+    !$term->hasField($field_name) ||
+    $term->get($field_name)->isEmpty()
+  ) {
+    return $items;
+  }
+
+  $view_builder = \Drupal::entityTypeManager()
+    ->getViewBuilder('paragraph');
+
+  foreach ($term->get($field_name) as $reference) {
+
+    $paragraph = $reference->entity;
+
+    if ($paragraph instanceof \Drupal\paragraphs\ParagraphInterface) {
+      $items[] = $view_builder->view($paragraph, 'default');
+    }
+
+  }
+
+  return $items;
+}
+
+
+/**
+ * Ejecuta una view de sección del detalle y prepara su render.
+ *
+ * @param string $view_id
+ *   Id de la view (display "seccion").
+ * @param int $tid
+ *   Id del término del departamento.
+ *
+ * @return array
+ *   render (array), count (int) y cache_tags (array).
+ */
+function korix_loja_embed_section_view(string $view_id, int $tid): array {
+
+  $view = \Drupal\views\Views::getView($view_id);
+
+  if (!$view) {
+    return [
+      'render' => [],
+      'count' => 0,
+      'cache_tags' => [],
+    ];
+  }
+
+  $view->setDisplay('seccion');
+  $view->setArguments([$tid]);
+  $view->preExecute();
+  $view->execute();
+
+  $count = count($view->result);
+
+  $render = $view->render('seccion');
+
+  return [
+    'render' => $render,
+    'count' => $count,
+    'cache_tags' => $render['#cache']['tags'] ?? [],
+  ];
+}
+
+
+/**
+ * Prepara las filas de contacto del departamento.
+ *
+ * @param \Drupal\taxonomy\TermInterface $term
+ *   Término del departamento.
+ *
+ * @return array
+ *   Filas: icon, label, value (string o render) y type.
+ */
+function korix_loja_department_contact_rows(
+  \Drupal\taxonomy\TermInterface $term
+): array {
+
+  $rows = [];
+
+  if (
+    $term->hasField('field_korix_department_phone') &&
+    !$term->get('field_korix_department_phone')->isEmpty()
+  ) {
+    $rows[] = [
+      'icon' => 'bi-telephone',
+      'label' => (string) t('Teléfono'),
+      'value' => $term->get('field_korix_department_phone')->value,
+      'type' => 'text',
+    ];
+  }
+
+  if (
+    $term->hasField('field_korix_department_extension') &&
+    !$term->get('field_korix_department_extension')->isEmpty()
+  ) {
+    $rows[] = [
+      'icon' => 'bi-telephone-outbound',
+      'label' => (string) t('Extensión'),
+      'value' => $term->get('field_korix_department_extension')->value,
+      'type' => 'text',
+    ];
+  }
+
+  if (
+    $term->hasField('field_korix_dept_email') &&
+    !$term->get('field_korix_dept_email')->isEmpty()
+  ) {
+    $rows[] = [
+      'icon' => 'bi-envelope',
+      'label' => (string) t('Correo'),
+      'value' => $term->get('field_korix_dept_email')->value,
+      'type' => 'mail',
+    ];
+  }
+
+  if (
+    $term->hasField('field_korix_dept_address') &&
+    !$term->get('field_korix_dept_address')->isEmpty()
+  ) {
+    $rows[] = [
+      'icon' => 'bi-geo-alt',
+      'label' => (string) t('Dirección'),
+      'value' => $term->get('field_korix_dept_address')->value,
+      'type' => 'text',
+    ];
+  }
+
+  if (
+    $term->hasField('field_korix_dept_schedule') &&
+    !$term->get('field_korix_dept_schedule')->isEmpty()
+  ) {
+    $rows[] = [
+      'icon' => 'bi-clock',
+      'label' => (string) t('Horario'),
+      'value' => $term->get('field_korix_dept_schedule')->value,
+      'type' => 'text',
+    ];
+  }
+
+  if (
+    $term->hasField('field_korix_dept_map_link') &&
+    !$term->get('field_korix_dept_map_link')->isEmpty()
+  ) {
+    $link_item = $term->get('field_korix_dept_map_link')->first();
+    $rows[] = [
+      'icon' => 'bi-map',
+      'label' => (string) t('Ubicación'),
+      'value' => $link_item->uri,
+      'type' => 'link',
+    ];
+  }
+
+  return $rows;
+}
+
+
+/**
+ * Prepara la información del responsable del departamento.
+ *
+ * @param \Drupal\taxonomy\TermInterface $term
+ *   Término del departamento.
+ *
+ * @return array
+ *   has, photo (render), name y role.
+ */
+function korix_loja_department_responsible(
+  \Drupal\taxonomy\TermInterface $term
+): array {
+
+  $photo = [];
+  $name = '';
+  $role = '';
+
+  if (
+    $term->hasField('field_korix_dept_photo') &&
+    !$term->get('field_korix_dept_photo')->isEmpty()
+  ) {
+    $photo = $term->get('field_korix_dept_photo')->view('full');
+  }
+
+  if (
+    $term->hasField('field_korix_dept_responsible') &&
+    !$term->get('field_korix_dept_responsible')->isEmpty()
+  ) {
+    $name = $term->get('field_korix_dept_responsible')->value;
+  }
+
+  if (
+    $term->hasField('field_korix_dept_role') &&
+    !$term->get('field_korix_dept_role')->isEmpty()
+  ) {
+    $role = $term->get('field_korix_dept_role')->value;
+  }
+
+  return [
+    'has' => !empty($photo) || $name !== '' || $role !== '',
+    'photo' => $photo,
+    'name' => $name,
+    'role' => $role,
+  ];
+}
+
+/**
+ * Determina si la ruta actual debe utilizar el fallback general Korix.
+ *
+ * Las páginas con moldes especializados quedan excluidas.
+ */
+function korix_loja_is_general_page(): bool {
+  $route_match = \Drupal::routeMatch();
+  $route_name = $route_match->getRouteName();
+
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    return FALSE;
+  }
+
+  $node = $route_match->getParameter('node');
+
+  if ($node && korix_loja_is_interior($node)) {
+    return FALSE;
+  }
+
+  $view = $route_match->getParameter('view_id');
+  $display = $route_match->getParameter('display_id');
+
+  $special_views = [
+    'tramites',
+    'departamentos',
+    'korix_departamento_detalle',
+  ];
+
+  if ($view && in_array($view, $special_views, TRUE)) {
+    return FALSE;
+  }
+
+  return TRUE;
+}
+
+/**
+ * Añade el molde general Korix como fallback.
+ */
+function korix_loja_theme_suggestions_page_general_alter(
+  array &$suggestions,
+  array $variables
+): void {
+  if (korix_loja_is_general_page()) {
+    $suggestions[] = 'page__korix_general';
+  }
+}

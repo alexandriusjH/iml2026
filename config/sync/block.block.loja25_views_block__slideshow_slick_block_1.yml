@@ -1,0 +1,29 @@
+uuid: ead26f96-29b4-40a8-82c3-930b942837cd
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.slideshow_slick
+  module:
+    - system
+    - views
+  theme:
+    - loja25
+id: loja25_views_block__slideshow_slick_block_1
+theme: loja25
+region: highlighted
+weight: 0
+provider: null
+plugin: 'views_block:slideshow_slick-block_1'
+settings:
+  id: 'views_block:slideshow_slick-block_1'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

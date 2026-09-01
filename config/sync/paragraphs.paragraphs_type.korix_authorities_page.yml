@@ -1,0 +1,10 @@
+uuid: 7bf03e36-ac8f-4a5e-a370-a552f0b65a89
+langcode: en
+status: true
+dependencies: {  }
+id: korix_authorities_page
+label: 'Korix — Directorio de autoridades'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

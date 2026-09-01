@@ -1,0 +1,11 @@
+uuid: 3cb5e71b-567d-45dd-b197-4aa4e0677f4d
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.featured
+label: Destacado
+description: ''
+targetEntityType: node
+cache: true

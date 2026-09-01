@@ -1,0 +1,19 @@
+uuid: afa758ee-68ca-4d8b-b4de-729b2af4d06b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_directory_header
+    - field.storage.block_content.field_korix_title
+id: block_content.korix_directory_header.field_korix_title
+field_name: field_korix_title
+entity_type: block_content
+bundle: korix_directory_header
+label: Título
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

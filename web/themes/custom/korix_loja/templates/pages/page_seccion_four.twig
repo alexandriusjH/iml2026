@@ -1,0 +1,26 @@
+{#
+  Región: Section Four
+  Contenido editable desde Drupal.
+  El tema controla únicamente estructura y apariencia.
+#}
+
+{% if page.seccion_four %}
+
+<div class="block block--section-four">
+  <div class="section-four">
+    <div class="section-four-inner">
+      <div class="container">
+        <div class="services-title">
+          <h2>
+            {{ 'Empresas y Entidades Adscritas'|t }}
+          </h2>
+        </div>
+        {{ page.seccion_four }}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="block block--divider">
+  <div class="section-divider"></div>
+</div>
+{% endif %}

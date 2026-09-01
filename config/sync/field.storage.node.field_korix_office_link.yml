@@ -1,0 +1,19 @@
+uuid: 7dc00d3c-dc63-4e75-96ed-623af7a42103
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - node
+id: node.field_korix_office_link
+field_name: field_korix_office_link
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

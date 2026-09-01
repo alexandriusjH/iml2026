@@ -1,0 +1,19 @@
+uuid: b9661a51-718c-4648-852c-53cb8e302ed8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_dept_icon
+    - paragraphs.paragraphs_type.korix_function_item
+id: paragraph.korix_function_item.field_korix_dept_icon
+field_name: field_korix_dept_icon
+entity_type: paragraph
+bundle: korix_function_item
+label: Icono
+description: 'Clave de icono. Opciones: chart, road, building, tree, map, people, wallet, document, target, tools, phone, alert, water, bus.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

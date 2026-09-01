@@ -1,0 +1,19 @@
+uuid: 5c3425f8-2e0e-43d8-b3f6-f1b9fab8057f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_mission_title
+    - paragraphs.paragraphs_type.korix_mission_vision
+id: paragraph.korix_mission_vision.field_korix_mission_title
+field_name: field_korix_mission_title
+entity_type: paragraph
+bundle: korix_mission_vision
+label: 'Título de Misión'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,17 @@
+uuid: 75e5c48c-a2ab-4cae-9a68-03a311ce2a28
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: dw2ofIctlQncS0z404L9cfDcbLHpL3TZt99dVpLvpS8
+id: service_item
+label: 'Service item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

@@ -1,0 +1,95 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * View: tramites
+ *
+ * Sección Guía de trámites.
+ * Drupal administra los elementos.
+ * Korix controla la presentación.
+ */
+#}
+
+<section
+  class="korix-section korix-tramites"
+  aria-label="{{ 'Guía de trámites'|t }}"
+>
+
+  <div class="korix-tramites__panel korix-container">
+
+    <div class="korix-section__header">
+
+      <div class="korix-section__heading">
+
+        <span
+          class="korix-section__title-bar"
+          aria-hidden="true"
+        ></span>
+
+        <div>
+          <h2 class="korix-section__title">
+            {{ title|default('Guía de trámites'|t) }}
+          </h2>
+
+          <p class="korix-section__subtitle">
+            {{ 'Encuentra información y requisitos para realizar tus trámites municipales.'|t }}
+          </p>
+        </div>
+
+      </div>
+
+
+      <a
+        href="/tramites"
+        class="korix-section__link"
+      >
+        {{ 'Ver todos los trámites'|t }}
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line
+            x1="5"
+            y1="12"
+            x2="19"
+            y2="12"
+          />
+
+          <polyline
+            points="12 5 19 12 12 19"
+          />
+        </svg>
+      </a>
+
+    </div>
+
+
+    {% if rows %}
+
+      <div class="tramites-grid">
+        {{ rows }}
+      </div>
+
+    {% endif %}
+
+
+    {% if empty %}
+
+      <div class="korix-view-empty">
+        {{ empty }}
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>
+

@@ -1,0 +1,25 @@
+uuid: 15857793-35f6-49cd-a31b-51c0109017ed
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:daca4e0b-3a56-4bb0-9f66-89e6cd879e3f'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_sel_01
+theme: korix_loja
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:daca4e0b-3a56-4bb0-9f66-89e6cd879e3f'
+settings:
+  id: 'block_content:daca4e0b-3a56-4bb0-9f66-89e6cd879e3f'
+  label: 'Servicio en línea: Servicios Electrónicos'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

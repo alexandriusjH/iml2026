@@ -1,0 +1,26 @@
+uuid: f6d84d3b-9b13-470e-9937-7009c3788091
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: GuQlH3j65O5SXgAliLjf1Ben7XBU6qxvW7xXUo6q0rk
+id: korix_loja_content
+theme: korix_loja
+region: content
+weight: -3
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '<front>'

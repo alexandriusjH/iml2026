@@ -1,0 +1,39 @@
+uuid: c68637b3-ca97-4f4f-975e-00082aef9b5c
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - captcha
+    - comment
+    - contact
+    - contextual
+    - node
+    - path
+    - pathauto
+    - search
+    - system
+    - taxonomy
+id: rrpp
+label: rrpp
+weight: 0
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access comments'
+  - 'access content'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access site-wide contact form'
+  - 'administer comments'
+  - 'administer taxonomy'
+  - 'create url aliases'
+  - 'edit any page content'
+  - 'edit own page content'
+  - 'notify of path changes'
+  - 'post comments'
+  - 'search content'
+  - 'skip CAPTCHA'
+  - 'skip comment approval'
+  - 'view the administration theme'

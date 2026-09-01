@@ -1,0 +1,26 @@
+uuid: 80c6ca67-e64c-471b-85ac-0816a3c9369c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_text_center.field_items
+    - paragraphs.paragraphs_type.slider_text_center
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: yoJFA4c_hXPByO3SrXGNFSf4lvXMt3oWkQ22l2BG90c
+id: paragraph.slider_text_center.default
+targetEntityType: paragraph
+bundle: slider_text_center
+mode: default
+content:
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

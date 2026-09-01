@@ -1,0 +1,644 @@
+/*
+ * ============================================================
+ * KORIX LOJA - PÁGINA AUTORIDADES Y CONCEJO CANTONAL
+ * ============================================================
+ *
+ * Estilos aislados del componente korix_authorities_page.
+ * Todo el CSS vive bajo el contenedor .korix-authorities-page
+ * para no interferir con otras secciones de la página interior.
+ *
+ * Ancho: usa el sistema global Korix (--korix-max-width).
+ * Transiciones: 180ms - 250ms.
+ * Accesibilidad: foco visible.
+ *
+ * Marca: Korix
+ */
+
+/* ============================================================
+   CONTENEDOR GENERAL
+   ============================================================ */
+
+.korix-authorities-page {
+    width: 100%;
+    padding: clamp(40px, 6vw, 84px) 0;
+}
+
+.korix-authorities-page .korix-container {
+    width: min(
+        calc(100% - (var(--korix-side-space) * 2)),
+        var(--korix-max-width, 1320px)
+    );
+    margin-inline: auto;
+    padding-inline: var(--korix-side-space, 16px);
+}
+
+
+/* ============================================================
+   A. INTRODUCCIÓN
+   ============================================================ */
+
+.korix-authorities__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.korix-authorities__intro-media img {
+    width: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.korix-authorities__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--korix-blue, #0d3474);
+}
+
+.korix-authorities__title {
+    margin: 0 0 16px;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    line-height: 1.15;
+    color: var(--korix-text, #172844);
+}
+
+.korix-authorities__desc {
+    max-width: 60ch;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--korix-text, #172844);
+    opacity: 0.82;
+}
+
+
+/* ============================================================
+   SECCIONES (cabecera de bloque)
+   ============================================================ */
+
+.korix-authorities__section-head {
+    margin-bottom: 28px;
+}
+
+.korix-authorities__section-title {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.2;
+    color: var(--korix-text, #172844);
+}
+
+.korix-authorities__section-sub {
+    margin: 6px 0 0;
+    color: var(--korix-text, #172844);
+    opacity: 0.72;
+}
+
+
+/* ============================================================
+   B. ALCALDE / DIGNIDAD (tarjeta destacada)
+   ============================================================ */
+
+.korix-authorities__mayor {
+    margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+.korix-authority--featured {
+    display: grid;
+    grid-template-columns: minmax(260px, 420px) 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: 20px;
+    background: var(--korix-glass, rgba(255, 255, 255, 0.94));
+    border: 1px solid var(--korix-border, rgba(211, 222, 235, 0.88));
+    box-shadow: 0 18px 45px -25px rgba(13, 52, 116, 0.35);
+}
+
+.korix-authority--featured .korix-authority__media {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.korix-authority--featured .korix-authority__img {
+    display: block;
+    width: 100%;
+    height: clamp(320px, 42vw, 460px);
+    object-fit: cover;
+    object-position: center top;
+}
+
+.korix-authority--featured .korix-authority__role {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--korix-blue, #0d3474);
+}
+
+.korix-authority--featured .korix-authority__name {
+    margin: 0 0 10px;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.15;
+    color: var(--korix-text, #172844);
+}
+
+.korix-authority--featured .korix-authority__period {
+    margin: 0 0 18px;
+    font-size: 0.95rem;
+    color: var(--korix-text, #172844);
+    opacity: 0.72;
+}
+
+.korix-authority--featured .korix-authority__contacts {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 22px;
+}
+
+.korix-authority--featured .korix-authority__contact {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    font-size: 0.95rem;
+}
+
+.korix-authority--featured .korix-authority__contact-label {
+    margin: 0;
+    font-weight: 700;
+    color: var(--korix-blue-dark, #071d47);
+}
+
+.korix-authority--featured .korix-authority__contact-value {
+    margin: 0;
+    color: var(--korix-text, #172844);
+}
+
+.korix-authority--featured .korix-authority__contact-value a {
+    color: var(--korix-blue, #0d3474);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.korix-authority--featured .korix-authority__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.korix-authority__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background: var(--korix-blue, #0d3474);
+    color: #ffffff;
+    transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.korix-authority__btn:hover,
+.korix-authority__btn:focus-visible {
+    background: var(--korix-blue-dark, #071d47);
+    transform: translateY(-2px);
+}
+
+.korix-authority__btn--ghost {
+    background: transparent;
+    color: var(--korix-blue, #0d3474);
+    border: 1px solid var(--korix-blue, #0d3474);
+}
+
+.korix-authority__btn--ghost:hover,
+.korix-authority__btn--ghost:focus-visible {
+    background: rgba(13, 52, 116, 0.08);
+}
+
+
+/* ============================================================
+   C. CONCEJALES (cuadrícula + buscador)
+   ============================================================ */
+
+.korix-authorities__councilors {
+    margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+.korix-authorities__filter {
+    position: relative;
+    max-width: 420px;
+    margin-bottom: 28px;
+}
+
+.korix-authorities__filter-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.korix-authorities__filter-icon {
+    position: absolute;
+    left: 16px;
+    color: var(--korix-blue, #0d3474);
+    pointer-events: none;
+}
+
+.korix-authorities__filter-input {
+    width: 100%;
+    padding: 13px 18px 13px 44px;
+    border-radius: 12px;
+    border: 1px solid var(--korix-border, rgba(211, 222, 235, 0.88));
+    background: var(--korix-glass, rgba(255, 255, 255, 0.94));
+    color: var(--korix-text, #172844);
+    font-size: 1rem;
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.korix-authorities__filter-input:focus-visible {
+    outline: none;
+    border-color: var(--korix-blue, #0d3474);
+    box-shadow: 0 0 0 3px rgba(13, 52, 116, 0.18);
+}
+
+.korix-authorities__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.korix-authority--teaser {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    text-align: center;
+
+    padding: 26px 22px;
+    border-radius: 16px;
+    background: var(--korix-glass, rgba(255, 255, 255, 0.94));
+    border: 1px solid var(--korix-border, rgba(211, 222, 235, 0.88));
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.korix-authority--teaser:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px -22px rgba(13, 52, 116, 0.4);
+}
+
+.korix-authority--teaser .korix-authority__media {
+    width: 116px;
+    height: 116px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid rgba(13, 52, 116, 0.12);
+}
+
+.korix-authority--teaser .korix-authority__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.korix-authority--teaser .korix-authority__avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: var(--korix-background, #f3f6fa);
+    border: 3px solid rgba(13, 52, 116, 0.12);
+    color: var(--korix-blue, #0d3474);
+}
+
+.korix-authority--teaser .korix-authority__role {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--korix-blue, #0d3474);
+}
+
+.korix-authority--teaser .korix-authority__name {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--korix-text, #172844);
+}
+
+.korix-authority--teaser .korix-authority__period {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--korix-text, #172844);
+    opacity: 0.68;
+}
+
+.korix-authorities__no-results {
+    margin: 24px 0 0;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--korix-background, #f3f6fa);
+    color: var(--korix-text, #172844);
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   D. COMISIONES
+   ============================================================ */
+
+.korix-authorities__commissions {
+    margin-bottom: clamp(48px, 7vw, 80px);
+}
+
+.korix-authorities__commission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.korix-commission {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 16px;
+    background: var(--korix-glass, rgba(255, 255, 255, 0.94));
+    border: 1px solid var(--korix-border, rgba(211, 222, 235, 0.88));
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.korix-commission:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px -22px rgba(13, 52, 116, 0.4);
+}
+
+.korix-commission__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.korix-commission__icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(13, 52, 116, 0.1);
+    color: var(--korix-blue, #0d3474);
+    font-size: 1.4rem;
+}
+
+.korix-commission__name {
+    margin: 2px 0 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    color: var(--korix-text, #172844);
+}
+
+.korix-commission__desc,
+.korix-commission__members {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--korix-text, #172844);
+    opacity: 0.82;
+    white-space: pre-line;
+}
+
+.korix-commission__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--korix-blue, #0d3474);
+    text-decoration: none;
+    transition: gap 200ms ease;
+}
+
+.korix-commission__link:hover,
+.korix-commission__link:focus-visible {
+    gap: 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* ============================================================
+   E. LLAMADAS A LA ACCIÓN
+   ============================================================ */
+
+.korix-authorities__cta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.korix-authorities__cta-card {
+    display: flex;
+    gap: 18px;
+    padding: 26px;
+    border-radius: 16px;
+    background: var(--korix-blue, #0d3474);
+    color: #ffffff;
+}
+
+.korix-authorities__cta-icon {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.korix-authorities__cta-title {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.korix-authorities__cta-desc {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.korix-authorities__cta-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #ffffff;
+    color: var(--korix-blue, #0d3474);
+    text-decoration: none;
+    transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.korix-authorities__cta-link a:hover,
+.korix-authorities__cta-link a:focus-visible {
+    background: rgba(255, 255, 255, 0.92);
+    transform: translateY(-2px);
+}
+
+
+/* ============================================================
+   FOCO ACCESIBLE GLOBAL DEL COMPONENTE
+   ============================================================ */
+
+.korix-authorities-page a:focus-visible,
+.korix-authorities-page input:focus-visible {
+    outline: 3px solid rgba(13, 52, 116, 0.45);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1199px) {
+
+    .korix-authority--featured {
+        grid-template-columns: minmax(240px, 360px) 1fr;
+    }
+
+}
+
+@media (max-width: 991px) {
+
+    .korix-authority--featured {
+        grid-template-columns: 1fr;
+    }
+
+    .korix-authority--featured .korix-authority__img {
+        height: clamp(300px, 60vw, 420px);
+    }
+
+    .korix-authorities__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .korix-authorities__grid,
+    .korix-authorities__commission-grid,
+    .korix-authorities__cta {
+        grid-template-columns: 1fr;
+    }
+
+    .korix-authorities__cta-card {
+        flex-direction: column;
+    }
+
+    .korix-authority--featured .korix-authority__contact {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+}
+
+
+/* ============================================================
+   CORRECCIÓN — CARDS APILADAS (wrappers de Views)
+   ============================================================
+   Estructura REAL servida por Views (confirmada en HTML):
+     .korix-authorities__grid
+       > .views-element-container
+         > .view (js-view-dom-id-...)
+           > div (view-content, anónimo)
+             > article (tarjeta)
+
+   Los wrappers intermedios rompen la cuadrícula. Se hacen
+   transparentes para el layout con display: contents, de modo
+   que las tarjetas reales sean los items del grid.
+   ============================================================ */
+
+.korix-authorities-page .korix-authorities__grid,
+.korix-authorities-page .korix-authorities__commission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.korix-authorities-page .korix-authorities__grid > .views-element-container,
+.korix-authorities-page .korix-authorities__grid > .views-element-container > .view,
+.korix-authorities-page .korix-authorities__grid > .views-element-container > .view > div,
+.korix-authorities-page .korix-authorities__grid .view-content,
+.korix-authorities-page .korix-authorities__grid .views-view-unformatted,
+.korix-authorities-page .korix-authorities__grid .views-row,
+
+.korix-authorities-page .korix-authorities__commission-grid > .views-element-container,
+.korix-authorities-page .korix-authorities__commission-grid > .views-element-container > .view,
+.korix-authorities-page .korix-authorities__commission-grid > .views-element-container > .view > div,
+.korix-authorities-page .korix-authorities__commission-grid .view-content,
+.korix-authorities-page .korix-authorities__commission-grid .views-view-unformatted,
+.korix-authorities-page .korix-authorities__commission-grid .views-row {
+    display: contents;
+}
+
+.korix-authorities-page .korix-authority--teaser,
+.korix-authorities-page .korix-commission {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+@media (max-width: 1199px) {
+
+    .korix-authorities-page .korix-authorities__grid,
+    .korix-authorities-page .korix-authorities__commission-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .korix-authorities-page .korix-authorities__grid,
+    .korix-authorities-page .korix-authorities__commission-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/*
+ * Autoridades y comisiones:
+ * liberar el contenedor dinámico generado por Drupal Views.
+ */
+.korix-authorities-page
+  .korix-authorities__grid
+  > .views-element-container
+  > div,
+.korix-authorities-page
+  .korix-authorities__commission-grid
+  > .views-element-container
+  > div {
+  display: contents;
+}

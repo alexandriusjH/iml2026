@@ -1,0 +1,23 @@
+uuid: 03b3a530-212c-48ac-8cf9-0699927b7f00
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_youtube
+  module:
+    - link
+id: block_content.footer.field_youtube
+field_name: field_youtube
+entity_type: block_content
+bundle: footer
+label: YouTube
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 17
+field_type: link

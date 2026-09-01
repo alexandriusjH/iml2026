@@ -1,0 +1,14 @@
+uuid: 450f0878-1e6d-4ae7-8dc1-9ef81ca9ccb7
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.ciudadano
+  module:
+    - user
+id: user_add_role_action.ciudadano
+label: 'Add the ciudadano role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: ciudadano

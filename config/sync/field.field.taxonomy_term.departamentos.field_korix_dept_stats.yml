@@ -1,0 +1,23 @@
+uuid: 328b35cb-4628-49dd-9ce3-327c60855654
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_stats
+    - taxonomy.vocabulary.departamentos
+  module:
+    - entity_reference_revisions
+id: taxonomy_term.departamentos.field_korix_dept_stats
+field_name: field_korix_dept_stats
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Datos estadísticos'
+description: 'Cifras destacadas del departamento. Se ordenan con el campo "Orden".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings: {  }
+field_type: entity_reference_revisions

@@ -1,0 +1,14 @@
+uuid: 857e66ca-bc7a-452e-a761-2c0a28a99d11
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.cabildo
+  module:
+    - user
+id: user_remove_role_action.cabildo
+label: 'Remove the cabildo role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: cabildo

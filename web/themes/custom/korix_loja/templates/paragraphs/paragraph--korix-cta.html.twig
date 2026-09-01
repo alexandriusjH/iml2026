@@ -1,0 +1,60 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Llamada a la acción (CTA).
+ *
+ * Franja clara con icono, texto y botón. Título, descripción, icono
+ * y enlace son editables desde Drupal.
+ *
+ * Marca: Korix
+ */
+#}
+
+{% set cta_icons = {
+  'documents': 'bi-files',
+  'download': 'bi-download',
+  'information': 'bi-info-circle',
+  'arrow': 'bi-arrow-right'
+} %}
+
+{% set icon_class = cta_icons[korix_icon]|default('bi-circle') %}
+
+<section class="korix-interior-cta korix-component">
+
+  <div class="korix-container">
+
+    <div class="korix-interior-cta__inner">
+
+      {% if korix_icon %}
+        <span class="korix-interior-cta__icon" aria-hidden="true">
+          <i class="bi {{ icon_class }}"></i>
+        </span>
+      {% endif %}
+
+      <div class="korix-interior-cta__text">
+
+        {% if content.field_korix_title|render|trim %}
+          <h2 class="korix-interior-cta__title">
+            {{ content.field_korix_title|render|striptags|trim }}
+          </h2>
+        {% endif %}
+
+        {% if content.field_korix_description|render|trim %}
+          <p class="korix-interior-cta__desc">
+            {{ content.field_korix_description|render|striptags|trim }}
+          </p>
+        {% endif %}
+
+      </div>
+
+      {% if content.field_korix_link|render|trim %}
+        <div class="korix-interior-cta__btn">
+          {{ content.field_korix_link }}
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</section>

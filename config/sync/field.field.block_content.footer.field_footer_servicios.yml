@@ -1,0 +1,23 @@
+uuid: 59ffe087-b048-4ba3-bdae-145f31527cc4
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_footer_servicios
+  module:
+    - link
+id: block_content.footer.field_footer_servicios
+field_name: field_footer_servicios
+entity_type: block_content
+bundle: footer
+label: Servicios
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 2
+  link_type: 17
+field_type: link

@@ -1,0 +1,19 @@
+uuid: c594f21c-a257-44f6-afd7-4a7d0eb973fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_position
+    - node.type.korix_authority
+id: node.korix_authority.field_korix_position
+field_name: field_korix_position
+entity_type: node
+bundle: korix_authority
+label: Cargo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

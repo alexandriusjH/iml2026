@@ -1,0 +1,20 @@
+korix_loja.settings:
+  type: theme_settings
+  label: 'Korix Loja settings'
+
+  mapping:
+    social_twitter_url:
+      type: uri
+      label: 'X / Twitter URL'
+
+    social_facebook_url:
+      type: uri
+      label: 'Facebook URL'
+
+    social_instagram_url:
+      type: uri
+      label: 'Instagram URL'
+
+    social_youtube_url:
+      type: uri
+      label: 'YouTube URL'

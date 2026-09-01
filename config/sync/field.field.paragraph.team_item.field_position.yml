@@ -1,0 +1,21 @@
+uuid: 1e71d4f7-f1af-45b1-b341-c54f4c0f1c88
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_position
+    - paragraphs.paragraphs_type.team_item
+_core:
+  default_config_hash: iMQY6gSAmKlIChyUtcDttpwoViUNIlapEgeBr3MtRQc
+id: paragraph.team_item.field_position
+field_name: field_position
+entity_type: paragraph
+bundle: team_item
+label: Posición
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

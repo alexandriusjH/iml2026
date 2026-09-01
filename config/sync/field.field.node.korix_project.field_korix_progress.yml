@@ -1,0 +1,23 @@
+uuid: 19715c36-8270-4d24-8221-fcfafea36f35
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_progress
+    - node.type.korix_project
+id: node.korix_project.field_korix_progress
+field_name: field_korix_progress
+entity_type: node
+bundle: korix_project
+label: 'Avance (%)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

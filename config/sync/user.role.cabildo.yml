@@ -1,0 +1,18 @@
+uuid: 6ee4a118-bf35-4088-ac8a-3afef0037c08
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+    - system
+id: cabildo
+label: cabildo
+weight: 1
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'edit own page content'
+  - 'view the administration theme'

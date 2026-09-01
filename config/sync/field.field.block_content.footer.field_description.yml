@@ -1,0 +1,19 @@
+uuid: 9983f78d-7d08-4572-a482-275d62ac711b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_description
+id: block_content.footer.field_description
+field_name: field_description
+entity_type: block_content
+bundle: footer
+label: Descripción
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

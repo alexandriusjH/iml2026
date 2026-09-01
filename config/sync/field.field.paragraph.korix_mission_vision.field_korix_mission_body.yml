@@ -1,0 +1,22 @@
+uuid: 3ae9482f-3dfd-4499-a125-b812d373a9a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_mission_body
+    - paragraphs.paragraphs_type.korix_mission_vision
+  module:
+    - text
+id: paragraph.korix_mission_vision.field_korix_mission_body
+field_name: field_korix_mission_body
+entity_type: paragraph
+bundle: korix_mission_vision
+label: 'Texto de Misión'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

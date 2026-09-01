@@ -1,0 +1,30 @@
+uuid: 539ee52f-c9b1-43d9-a4ef-6104cd1607ae
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.slider_text_item
+_core:
+  default_config_hash: Qa-I8cKjbeczQZOjdssmyXTqSX_HPRw7nMUq89PeTss
+id: paragraph.slider_text_item.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: slider_text_item
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

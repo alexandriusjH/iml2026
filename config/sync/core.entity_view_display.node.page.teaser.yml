@@ -1,0 +1,36 @@
+uuid: 463e37ba-fbb3-4bd4-ad10-3d61cafdbd91
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.page.body
+    - field.field.node.page.field_anuncio_tipo
+    - field.field.node.page.field_components
+    - field.field.node.page.field_dependencias
+    - field.field.node.page.field_general_hero
+    - field.field.node.page.field_general_hero_image
+    - field.field.node.page.field_korix_subtitle
+    - field.field.node.page.field_servicios
+    - node.type.page
+  module:
+    - user
+_core:
+  default_config_hash: 8BgdRtLbtQ0F__o0FHSH0Mx5fvXOra9tfT1GmNKbRYw
+id: node.page.teaser
+targetEntityType: node
+bundle: page
+mode: teaser
+content:
+  links:
+    weight: 101
+    region: content
+hidden:
+  body: true
+  field_anuncio_tipo: true
+  field_components: true
+  field_dependencias: true
+  field_general_hero: true
+  field_general_hero_image: true
+  field_korix_subtitle: true
+  field_servicios: true

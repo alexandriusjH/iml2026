@@ -1,0 +1,21 @@
+uuid: de87a4a2-c6b5-4877-963c-0cb10c844c8c
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sub_title
+    - paragraphs.paragraphs_type.counter
+_core:
+  default_config_hash: 4SOUlragwHMgsytea1XQwTLNUCD7yVd5ki2LaaJDwdA
+id: paragraph.counter.field_sub_title
+field_name: field_sub_title
+entity_type: paragraph
+bundle: counter
+label: 'Sub title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

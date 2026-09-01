@@ -1,0 +1,25 @@
+uuid: 8a11b26a-019a-4114-8c45-1f07ca8b0bad
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:c465fd9c-579c-4027-84e8-9eb69f5c3f60'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_sel_06
+theme: korix_loja
+region: content
+weight: 5
+provider: null
+plugin: 'block_content:c465fd9c-579c-4027-84e8-9eb69f5c3f60'
+settings:
+  id: 'block_content:c465fd9c-579c-4027-84e8-9eb69f5c3f60'
+  label: 'Servicio en línea: Sistema Información Local'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

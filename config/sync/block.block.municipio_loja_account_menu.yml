@@ -1,0 +1,27 @@
+uuid: 26d4e156-5e01-47e0-8bed-f2611afb0a5e
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: VouCWMr63gTixNAxyNt2agjqyb3ISQXJTmlabHeDq7k
+id: municipio_loja_account_menu
+theme: municipio_loja
+region: topbar
+weight: -7
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'User account menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

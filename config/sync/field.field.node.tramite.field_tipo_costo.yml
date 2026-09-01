@@ -1,0 +1,21 @@
+uuid: f0b51f38-09b9-49cc-8965-aa2021039ec7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tipo_costo
+    - node.type.tramite
+  module:
+    - options
+id: node.tramite.field_tipo_costo
+field_name: field_tipo_costo
+entity_type: node
+bundle: tramite
+label: 'Tipo de costo'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

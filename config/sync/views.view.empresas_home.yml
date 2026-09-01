@@ -1,0 +1,131 @@
+uuid: 1e8a9945-0a71-4d84-b0a0-646538f72113
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - node.type.empresa_municipal
+  module:
+    - node
+    - user
+id: empresas_home
+label: 'Empresas municipales'
+module: views
+description: 'Empresas municipales mostradas en la nueva portada Korix Loja.'
+tag: ''
+base_table: node_field_data
+base_field: nid
+display:
+  default:
+    id: default
+    display_title: Master
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Empresas municipales'
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 8
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty: {  }
+      sorts:
+        field_order_value:
+          id: field_order_value
+          table: node__field_order
+          field: field_order_value
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          order: ASC
+          expose:
+            label: ''
+          exposed: false
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          value:
+            empresa_municipal: empresa_municipal
+          group: 1
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+      row:
+        type: 'entity:node'
+        options:
+          relationship: none
+          view_mode: teaser
+      query:
+        type: views_query
+        options:
+          query_comment: ''
+          disable_sql_rewrite: false
+          distinct: false
+          replica: false
+          query_tags: {  }
+      header: {  }
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
+  block:
+    id: block
+    display_title: 'Empresas portada'
+    display_plugin: block
+    position: 1
+    display_options:
+      defaults:
+        empty: true
+        access: true
+        cache: true
+        query: true
+        title: true
+        pager: true
+        style: true
+        row: true
+        fields: true
+        sorts: true
+        filters: true
+        filter_groups: true
+        header: true
+        footer: true
+      display_description: 'Bloque Empresas municipales para la portada Korix.'
+      display_extenders: {  }
+      block_description: 'Empresas municipales — Korix'
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }

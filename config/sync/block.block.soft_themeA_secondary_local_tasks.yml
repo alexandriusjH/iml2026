@@ -1,0 +1,22 @@
+uuid: 6128279e-e37b-4a73-9ee6-a48fe95571b5
+langcode: en
+status: true
+dependencies:
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: lpVq_Qyojss-EfQ_LgUPkPSbXcUD9ojyNZgmUZP4d7I
+id: soft_themeA_secondary_local_tasks
+theme: soft_themeA
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Secondary tabs'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

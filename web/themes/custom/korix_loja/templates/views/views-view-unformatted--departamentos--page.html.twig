@@ -1,0 +1,22 @@
+{% for row in rows %}
+  {% set item = row.department|default({}) %}
+  <article{{ row.attributes.addClass('korix-directory-card') }}>
+    <a class="korix-directory-card__link" href="{{ item.url|default('#') }}">
+      <span class="korix-directory-card__icon" aria-hidden="true">
+        <i class="bi {{ item.icon_class|default('bi-file-text') }}"></i>
+      </span>
+      <span class="korix-directory-card__body">
+        {% if item.category %}<span class="korix-directory-card__category">{{ item.category }}</span>{% endif %}
+        <strong>{{ item.title|default(row.content) }}</strong>
+        {% if item.description %}<span>{{ item.description }}</span>{% endif %}
+      </span>
+      {% if item.phone or item.extension %}
+        <span class="korix-directory-card__contact">
+          {% if item.phone %}<span><i class="bi bi-telephone"></i> {{ item.phone }}</span>{% endif %}
+          {% if item.extension %}<span>{{ 'Ext.'|t }} {{ item.extension }}</span>{% endif %}
+        </span>
+      {% endif %}
+      <i class="bi bi-arrow-right korix-directory-card__arrow" aria-hidden="true"></i>
+    </a>
+  </article>
+{% endfor %}

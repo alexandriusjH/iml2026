@@ -1,0 +1,21 @@
+uuid: ddda791f-a898-437b-9b93-f1d203e4f20d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_dept
+    - node.type.document
+id: node.document.field_korix_dept
+field_name: field_korix_dept
+entity_type: node
+bundle: document
+label: Departamento
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings: {  }
+field_type: entity_reference

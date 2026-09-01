@@ -1,0 +1,17 @@
+uuid: 29b5828f-cb9f-4491-be80-406063abb968
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: PGAikebisLHdD4RGMzZ-7JzcBXcVu0slTbCoS0RBc98
+id: partner_title
+label: 'Partner has title'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

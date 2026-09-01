@@ -1,0 +1,17 @@
+uuid: f7f6d885-1e92-4c7d-8b6c-b14d35bc2496
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: qtfeHCwgMwADbTmZLoR2uL3YsaFdRkt3RiHQFdd-syU
+id: story
+label: Story
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: true
+    available_layouts: {  }

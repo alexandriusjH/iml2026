@@ -1,0 +1,50 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Cifra destacada del departamento.
+ *
+ * Editable desde Drupal: valor, etiqueta, secundario y icono.
+ * Los iconos disponibles se declaran con claves administrables:
+ * chart, road, building, tree, map, people, wallet, document,
+ * target, tools, phone, alert, water, bus.
+ */
+#}
+
+{%
+  set korix_icons = {
+    chart: 'bi-bar-chart',
+    road: 'bi-signpost',
+    building: 'bi-buildings',
+    tree: 'bi-tree',
+    map: 'bi-geo-alt',
+    people: 'bi-people',
+    wallet: 'bi-wallet2',
+    document: 'bi-file-text',
+    target: 'bi-bullseye',
+    tools: 'bi-tools',
+    phone: 'bi-telephone',
+    alert: 'bi-exclamation-triangle',
+    water: 'bi-droplet',
+    bus: 'bi-bus-front'
+  }
+%}
+
+{% set korix_icon_class =
+  korix_dept_icon is defined and korix_icons[korix_dept_icon] is defined
+    ? korix_icons[korix_dept_icon]
+    : 'bi-stars'
+%}
+
+<article class="korix-stat">
+  <i class="korix-stat__icon bi {{ korix_icon_class }}" aria-hidden="true"></i>
+  {% if korix_stat_value is defined and korix_stat_value is not empty %}
+    <div class="korix-stat__value">{{ korix_stat_value }}</div>
+  {% endif %}
+  {% if korix_stat_label is defined and korix_stat_label is not empty %}
+    <div class="korix-stat__label">{{ korix_stat_label }}</div>
+  {% endif %}
+  {% if korix_stat_secondary is defined and korix_stat_secondary is not empty %}
+    <div class="korix-stat__secondary">{{ korix_stat_secondary }}</div>
+  {% endif %}
+</article>

@@ -1,0 +1,25 @@
+uuid: 9b2a9e4a-e3fb-4120-9e98-fc359ece5174
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_trans_03
+theme: soft_themeA
+region: seccion_three
+weight: 2
+provider: null
+plugin: 'block_content:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+settings:
+  id: 'block_content:5a0769fb-9a33-439b-9ebb-ad1012130dee'
+  label: 'Transparencia: Ejecución Presupuestaria'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

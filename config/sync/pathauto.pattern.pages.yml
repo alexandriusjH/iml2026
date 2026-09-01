@@ -1,0 +1,23 @@
+uuid: dae2eb2e-a777-4ae2-a6b6-f155278b4462
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: pages
+label: Pages
+type: 'canonical_entities:node'
+pattern: '/contenido/[node:title]'
+selection_criteria:
+  9ced74e7-1303-43f8-9bb3-c43c2c0dd438:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+selection_logic: and
+weight: -5
+relationships: {  }

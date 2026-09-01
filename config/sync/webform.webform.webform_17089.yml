@@ -1,0 +1,196 @@
+uuid: 98bedeff-bbb0-4778-afa8-d8af7480b08a
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_17089
+title: 'Soporte infracciones'
+description: null
+categories: {  }
+elements: |-
+  nombres_y_apellidos:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos'
+    '#description': 'Nombres y Apellidos del propietario del vehículo'
+    '#required': true
+  cedula:
+    '#type': textfield
+    '#title': Cédula
+    '#required': true
+  correo_electronico:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  celular:
+    '#type': textfield
+    '#title': Celular
+    '#description': 'Teléfono de contacto'
+  asunto:
+    '#type': textfield
+    '#title': Asunto
+    '#required': true
+  detalle:
+    '#type': textarea
+    '#title': Detalle
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por contactarnos.</p>\r\n<p>Responderemos su inquietud en el menor tiempo posible.</p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: soporteinfracciones@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Soporte Infracciones de Tránsito'
+      body: |-
+        Enviado el [webform_submission:completed_date:long]
+        Usuario: [webform_submission:user]
+        Submitted values are:
+        [webform_submission:values]
+
+        Los resultados de este envío pueden ser vistos en:
+        [webform_submission:url]
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+  email_2:
+    id: email
+    handler_id: email_2
+    label: 'Email 2'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 2
+    settings:
+      states:
+        - completed
+      to_mail: mobility-yoveri@questservicios.com
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Soporte Infracciones de Tránsito'
+      body: |-
+        Enviado el [webform_submission:completed_date:long]
+        Usuario: [webform_submission:user]
+        Submitted values are:
+        [webform_submission:values]
+
+        Los resultados de este envío pueden ser vistos en:
+        [webform_submission:url]
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+  email_3:
+    id: email
+    handler_id: email_3
+    label: 'Email 3'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 3
+    settings:
+      states:
+        - completed
+      to_mail: mobility-yoveri@servicioquest.com
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Soporte Infracciones de Tránsito'
+      body: |-
+        Enviado el [webform_submission:completed_date:long]
+        Usuario: [webform_submission:user]
+        Submitted values are:
+        [webform_submission:values]
+
+        Los resultados de este envío pueden ser vistos en:
+        [webform_submission:url]
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

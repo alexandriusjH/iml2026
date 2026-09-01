@@ -1,0 +1,25 @@
+uuid: bda50505-e68a-48c2-ba57-0b5acbaec637
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_footer_transparencia
+theme: korix_loja
+region: footer
+weight: 13
+provider: null
+plugin: 'block_content:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+settings:
+  id: 'block_content:fddd33c5-b93a-4214-97ca-0d2e178a8ec5'
+  label: 'Footer: Transparencia links'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

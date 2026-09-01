@@ -1,0 +1,13 @@
+uuid: d1aa7a07-9cd0-4888-a47c-3bd54f3d1d1b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - devel
+_core:
+  default_config_hash: 3V-l1uuTcyirYOGLPZV5HWaDfr02uEbWZJIwc8Byz-c
+id: devel
+label: Desarrollo
+description: 'Development link'
+locked: true

@@ -1,0 +1,11 @@
+uuid: a65176a3-9e53-4adb-b711-a32e56eb5ded
+langcode: en
+status: true
+dependencies: {  }
+name: 'Korix — Autoridad'
+type: korix_authority
+description: 'Autoridad o concejal del Municipio de Loja (reutilizable en Views).'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

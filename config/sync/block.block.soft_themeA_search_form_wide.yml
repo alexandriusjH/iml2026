@@ -1,0 +1,23 @@
+uuid: d3a1f9da-997a-4abc-a654-2ea19f7e456a
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: yLgqPzgEDODuqWtULettk0_f5ef8CbiNGY3xcDTEGwk
+id: soft_themeA_search_form_wide
+theme: soft_themeA
+region: topbar
+weight: -7
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

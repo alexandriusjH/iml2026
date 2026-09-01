@@ -1,0 +1,30 @@
+uuid: a04c8141-0738-4d50-8fa7-0dba91b05b79
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:conoce_loja:8b9fd91d-a8e9-40a3-a5e4-5bf74a518ce2'
+  module:
+    - block_content
+    - system
+  theme:
+    - korix_loja
+id: korix_loja_conoce_loja
+theme: korix_loja
+region: content
+weight: -50
+provider: null
+plugin: 'block_content:8b9fd91d-a8e9-40a3-a5e4-5bf74a518ce2'
+settings:
+  id: 'block_content:8b9fd91d-a8e9-40a3-a5e4-5bf74a518ce2'
+  label: 'Conoce Loja'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

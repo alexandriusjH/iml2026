@@ -1,0 +1,24 @@
+uuid: 8e1b46fc-f93b-4ade-84ed-7f94e55321b3
+langcode: es
+status: true
+dependencies:
+  config:
+    - views.view.convocatorias
+  module:
+    - views
+  theme:
+    - korix_loja
+id: korix_general_convocatorias
+theme: korix_loja
+region: general_sidebar
+weight: -10
+provider: null
+plugin: 'views_block:convocatorias-block'
+settings:
+  id: 'views_block:convocatorias-block'
+  label: Convocatorias
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility: {  }

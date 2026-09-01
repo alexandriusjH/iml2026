@@ -1,0 +1,124 @@
+uuid: 9c231acf-914c-42b3-91dc-92071b572add
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_9489
+title: 'Inscripción de pruebas para simert'
+description: null
+categories: {  }
+elements: |-
+  ced_simert:
+    '#type': textfield
+    '#title': 'Cédula / DNI'
+    '#description': 'Ingresar únicamente números'
+    '#required': true
+  name_simert:
+    '#type': textfield
+    '#title': Nombres
+    '#description': 'Ingrese sus nombres'
+  apellidos_simert:
+    '#type': textfield
+    '#title': Apellidos
+  direccion_simert:
+    '#type': textfield
+    '#title': Dirección
+  email_simert:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+  fieldset_datos_del_vehiculo:
+    '#type': fieldset
+    '#open': true
+    '#title': 'Datos del Vehiculo'
+    placa_simert_10:
+      '#type': textfield
+      '#title': Placa
+      '#required': true
+    marca_simert_10:
+      '#type': textfield
+      '#title': Marca
+      '#required': true
+    modelo_simert_10:
+      '#type': textfield
+      '#title': Modelo
+      '#required': true
+    color_simert_10:
+      '#type': textfield
+      '#title': Color
+      '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por ser parte del voluntariado para realizar las pruebas del nuevo sistema de SIMERT.</p>\r\n<p>&nbsp;</p>\r\n<p>Municipio de Loja</p>\r\n"
+  limit_total: 30
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: jsamaniego@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: 'SIMERT Voluntarios'
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Voluntarios SIMERT'
+      body: |-
+        Enviado en [webform_submission:date:long]
+        Enviado por usuario: [webform_submission:user]
+        Los valores enviados son:
+        [webform_submission:values]
+
+        Los resultados de este envió pueden ser visualizados en:
+        [webform_submission:url]
+
+        Municipio de Loja
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

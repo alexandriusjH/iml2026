@@ -1,0 +1,39 @@
+uuid: 3015be8d-aae9-4f9b-8464-734c8ba54ea1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.korix_interior_hero.field_korix_description
+    - field.field.paragraph.korix_interior_hero.field_korix_image
+    - field.field.paragraph.korix_interior_hero.field_korix_title
+    - paragraphs.paragraphs_type.korix_interior_hero
+id: paragraph.korix_interior_hero.default
+targetEntityType: paragraph
+bundle: korix_interior_hero
+mode: default
+content:
+  field_korix_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_image:
+    type: entity_reference_entity_view
+    label: above
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_korix_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

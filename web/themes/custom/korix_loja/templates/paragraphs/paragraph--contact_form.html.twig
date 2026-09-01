@@ -1,0 +1,14 @@
+{% set title = content.field_title|render %}
+{% set form = content.field_form|render %}
+
+<div class="para-contact-form">
+  {% if title %}
+    <h2 class="contact-title">{{ title }}</h2>
+  {% endif %}
+
+  {% if form %}
+    <div class="contact-form-wrapper">
+      {{ form }}
+    </div>
+  {% endif %}
+</div>

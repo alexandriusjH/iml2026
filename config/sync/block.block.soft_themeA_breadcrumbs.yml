@@ -1,0 +1,22 @@
+uuid: 6355a5d0-1c74-4f2b-ab34-382c4372cb56
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: xk8HAWIUZCzYFsUX2sNmTNDUxSoCdwrEI1tpTT5LW9s
+id: soft_themeA_breadcrumbs
+theme: soft_themeA
+region: topbar
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

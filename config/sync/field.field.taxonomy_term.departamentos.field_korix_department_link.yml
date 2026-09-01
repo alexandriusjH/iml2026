@@ -1,0 +1,23 @@
+uuid: cc832287-5424-44b0-b6ce-8de2e38ddf77
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_department_link
+    - taxonomy.vocabulary.departamentos
+  module:
+    - link
+id: taxonomy_term.departamentos.field_korix_department_link
+field_name: field_korix_department_link
+entity_type: taxonomy_term
+bundle: departamentos
+label: Enlace
+description: 'Enlace a la página individual o información del departamento.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

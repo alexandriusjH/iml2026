@@ -1,0 +1,33 @@
+{#
+/**
+ * @file
+ * Korix Loja.
+ *
+ * View Servicios dentro del lateral de la plantilla general.
+ *
+ * No modifica la presentación del Home ni de /servicios.
+ * Los datos continúan procediendo de Drupal Views.
+ *
+ * Marca: Korix
+ */
+#}
+
+<div class="korix-general-services-sidebar">
+
+  {% if rows %}
+    <div class="korix-general-services-sidebar__grid">
+      {{ rows }}
+    </div>
+  {% endif %}
+
+  {% if more %}
+    <div class="korix-general-services-sidebar__more">
+      {{ more }}
+    </div>
+  {% endif %}
+
+  {% if empty %}
+    {{ empty }}
+  {% endif %}
+
+</div>

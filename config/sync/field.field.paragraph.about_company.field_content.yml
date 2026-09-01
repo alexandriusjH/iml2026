@@ -1,0 +1,24 @@
+uuid: 8be9dbf7-9b91-4b2d-903c-2228081a6ae2
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_content
+    - paragraphs.paragraphs_type.about_company
+  module:
+    - text
+_core:
+  default_config_hash: qt01vna5DWvcLJ_vLW-3k1W2IBkoub4pekwiy1K5Iww
+id: paragraph.about_company.field_content
+field_name: field_content
+entity_type: paragraph
+bundle: about_company
+label: Contenido
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

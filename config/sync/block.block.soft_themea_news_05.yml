@@ -1,0 +1,25 @@
+uuid: 31147730-474c-4047-9e0d-2febf3bc8485
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:4d3fe81c-378a-402a-8c89-d77e7d7ce997'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_news_05
+theme: soft_themeA
+region: news
+weight: 4
+provider: null
+plugin: 'block_content:4d3fe81c-378a-402a-8c89-d77e7d7ce997'
+settings:
+  id: 'block_content:4d3fe81c-378a-402a-8c89-d77e7d7ce997'
+  label: 'Noticia: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

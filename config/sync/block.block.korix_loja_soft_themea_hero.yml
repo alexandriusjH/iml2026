@@ -1,0 +1,25 @@
+uuid: 323f97b6-1907-42b7-accb-e7115e945fc5
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:6d6c246b-78d5-418a-ad5a-a9b2ca2cd547'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_hero
+theme: korix_loja
+region: highlighted
+weight: 0
+provider: null
+plugin: 'block_content:6d6c246b-78d5-418a-ad5a-a9b2ca2cd547'
+settings:
+  id: 'block_content:6d6c246b-78d5-418a-ad5a-a9b2ca2cd547'
+  label: 'Hero slider slides'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,19 @@
+uuid: 006f68d6-260a-4bba-86c9-65c0e0ec5161
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.footer
+    - field.storage.block_content.field_email
+id: block_content.footer.field_email
+field_name: field_email
+entity_type: block_content
+bundle: footer
+label: 'Correo electrónico'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

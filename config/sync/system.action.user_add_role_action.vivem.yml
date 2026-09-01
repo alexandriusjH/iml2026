@@ -1,0 +1,14 @@
+uuid: 3f9ab268-dc4e-49e7-8acc-926455538f6a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.vivem
+  module:
+    - user
+id: user_add_role_action.vivem
+label: 'Add the vivem role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: vivem

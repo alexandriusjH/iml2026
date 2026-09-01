@@ -1,0 +1,17 @@
+uuid: 4a0b18ab-7086-4f21-b7b2-b3aa4d7e4a60
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: EGaodHDf10p7dQvSIowojpVOmJQHVDS8G1z_nH3YgC4
+id: slider_text_left
+label: 'Slider text left'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

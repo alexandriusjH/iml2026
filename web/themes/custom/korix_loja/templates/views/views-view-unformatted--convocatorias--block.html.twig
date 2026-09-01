@@ -1,0 +1,14 @@
+{#
+/**
+ * Filas reutilizables de Convocatorias.
+ * Cada row procede directamente de Drupal Views.
+ */
+#}
+
+{% if rows %}
+  {% for row in rows %}
+    <div{{ row.attributes.addClass('korix-general-convocatoria-row') }}>
+      {{ row.content }}
+    </div>
+  {% endfor %}
+{% endif %}

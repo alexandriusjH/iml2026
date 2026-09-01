@@ -1,0 +1,92 @@
+uuid: b140d48c-876f-4d94-a47c-f7e4e0fbc5a8
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_showcase.field_background_image
+    - field.field.paragraph.project_showcase.field_hilite_black
+    - field.field.paragraph.project_showcase.field_hilite_strong
+    - field.field.paragraph.project_showcase.field_image
+    - field.field.paragraph.project_showcase.field_sub_title
+    - field.field.paragraph.project_showcase.field_text
+    - field.field.paragraph.project_showcase.field_title
+    - field.field.paragraph.project_showcase.field_view
+    - image.style.slider_corner
+    - paragraphs.paragraphs_type.project_showcase
+  module:
+    - media
+    - viewsreference
+_core:
+  default_config_hash: BPHrWd-HN2adOtBLjGXonOl23KV9X-amD9nK1nN2MZ0
+id: paragraph.project_showcase.default
+targetEntityType: paragraph
+bundle: project_showcase
+mode: default
+content:
+  field_background_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_hilite_black:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_hilite_strong:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: slider_corner
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_sub_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        - block
+    third_party_settings: {  }
+    weight: 7
+    region: content
+hidden: {  }

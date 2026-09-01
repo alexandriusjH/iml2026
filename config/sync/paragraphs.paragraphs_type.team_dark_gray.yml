@@ -1,0 +1,17 @@
+uuid: 9bd28953-95ca-4ff3-b146-b2becdf536fd
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: zQ9JxQ8V-fIoHWXwUqlG0nkOJb50Lfb0okoTKZJJeT4
+id: team_dark_gray
+label: 'Team half dark gray'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

@@ -1,0 +1,32 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Párrafo de Valores.
+ *
+ * Muestra un título de sección y una cuadrícula responsiva con las
+ * tarjetas de valores (párrafos korix_value_item). Editable desde
+ * Drupal: se pueden añadir, quitar, editar y reordenar valores.
+ *
+ * Marca: Korix
+ */
+#}
+
+<section class="korix-values korix-component">
+
+  <div class="korix-container">
+
+    {% if content.field_korix_section_title|render|trim %}
+      <h2 class="korix-values__title">
+        {{ content.field_korix_section_title|render|striptags|trim }}
+      </h2>
+    {% endif %}
+
+    <div class="korix-values__grid">
+
+      {{ content.field_korix_value_items }}
+
+    </div>
+
+  </div>
+
+</section>

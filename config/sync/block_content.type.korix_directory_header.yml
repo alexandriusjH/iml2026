@@ -1,0 +1,8 @@
+uuid: 95b07321-55b3-4bb2-a933-201ce2367a98
+langcode: en
+status: true
+dependencies: {  }
+id: korix_directory_header
+label: 'Cabecera de directorio Korix'
+revision: true
+description: 'Cabecera editable para páginas de directorios Korix.'

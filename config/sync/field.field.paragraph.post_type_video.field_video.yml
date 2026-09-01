@@ -1,0 +1,32 @@
+uuid: 97bed751-f3a1-4fa7-be24-35268a22eac1
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_video
+    - media.type.remote_video
+    - media.type.video
+    - paragraphs.paragraphs_type.post_type_video
+_core:
+  default_config_hash: zzP48d7tgUKwrNIhWHuC9_YynBjGyr-jiNoiMJvFxl0
+id: paragraph.post_type_video.field_video
+field_name: field_video
+entity_type: paragraph
+bundle: post_type_video
+label: Vídeo
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      remote_video: remote_video
+      video: video
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: remote_video
+field_type: entity_reference

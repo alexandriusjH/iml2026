@@ -1,0 +1,123 @@
+uuid: ef03fe14-1727-4e7e-9fd1-e3d09eeb0887
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.partner
+    - paragraphs.paragraphs_type.partner_item
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: NafJdz584sY3lTTtNncc__mA1phr749QDn2T_9h6XhU
+id: paragraph.partner.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: partner
+label: Elementos
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      partner_item: partner_item
+    negate: 0
+    target_bundles_drag_drop:
+      about_us:
+        weight: 32
+        enabled: false
+      about_us_with_statistic:
+        weight: 33
+        enabled: false
+      blog:
+        weight: 34
+        enabled: false
+      contact_form:
+        weight: 35
+        enabled: false
+      contact_info:
+        weight: 36
+        enabled: false
+      contact_info_item:
+        weight: 37
+        enabled: false
+      creative_card:
+        weight: 38
+        enabled: false
+      creative_content:
+        weight: 39
+        enabled: false
+      creative_heading:
+        weight: 40
+        enabled: false
+      creative_partner:
+        weight: 41
+        enabled: false
+      creative_testimonial:
+        weight: 42
+        enabled: false
+      heading:
+        weight: 43
+        enabled: false
+      map:
+        weight: 44
+        enabled: false
+      partner:
+        weight: 45
+        enabled: false
+      partner_item:
+        weight: 46
+        enabled: true
+      project:
+        weight: 47
+        enabled: false
+      project_revolution:
+        weight: 48
+        enabled: false
+      section:
+        weight: 49
+        enabled: false
+      service:
+        weight: 50
+        enabled: false
+      service_item:
+        weight: 51
+        enabled: false
+      slider:
+        weight: 52
+        enabled: false
+      slider_item:
+        weight: 53
+        enabled: false
+      slider_revolution:
+        weight: 54
+        enabled: false
+      socials:
+        weight: 55
+        enabled: false
+      statistic:
+        weight: 56
+        enabled: false
+      statistic_item:
+        weight: 57
+        enabled: false
+      team:
+        weight: 58
+        enabled: false
+      team_item:
+        weight: 59
+        enabled: false
+      testimonial:
+        weight: 60
+        enabled: false
+      testimonial_item:
+        weight: 61
+        enabled: false
+      vertical_slide:
+        weight: 62
+        enabled: false
+field_type: entity_reference_revisions

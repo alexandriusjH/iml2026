@@ -1,0 +1,80 @@
+uuid: 0dfbeb2a-c48f-4be1-b0df-5c77c7e4e978
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.blog_latest.field_background_image
+    - field.field.paragraph.blog_latest.field_date_yellow
+    - field.field.paragraph.blog_latest.field_hilite_black
+    - field.field.paragraph.blog_latest.field_hilite_strong
+    - field.field.paragraph.blog_latest.field_title
+    - field.field.paragraph.blog_latest.field_view
+    - paragraphs.paragraphs_type.blog_latest
+  module:
+    - media
+    - viewsreference
+_core:
+  default_config_hash: jRrnhULq4-S8xzwqxOVOqR_t7wGsXq4A7JFUkpJJeYk
+id: paragraph.blog_latest.default
+targetEntityType: paragraph
+bundle: blog_latest
+mode: default
+content:
+  field_background_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_date_yellow:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_hilite_black:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_hilite_strong:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        default: default
+        page: '0'
+        block: '0'
+        attachment: '0'
+        feed: '0'
+        embed: '0'
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

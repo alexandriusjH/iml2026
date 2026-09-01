@@ -1,0 +1,19 @@
+uuid: 17737b49-6279-4320-9099-aa26c6d4cf94
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: 4mLPy9AxC8u8E4Dv385k3-32e6HaK1jL_iTpKO8VjQk
+id: story_item
+label: 'Story item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: true
+    available_layouts:
+      barrio_col2-equal: '2 Columns Equal'
+      barrio_col3-equal: '3 Columns Equal'

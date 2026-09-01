@@ -1,0 +1,21 @@
+uuid: 76b87a17-847e-4008-bb67-d915bce4b834
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hilite_strong
+    - paragraphs.paragraphs_type.testimonial
+_core:
+  default_config_hash: VKU-1_Zb6kQNBaz2SeVvbI4Bg8Z82kna0BjCTQehpa0
+id: paragraph.testimonial.field_hilite_strong
+field_name: field_hilite_strong
+entity_type: paragraph
+bundle: testimonial
+label: 'Hilite strong'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

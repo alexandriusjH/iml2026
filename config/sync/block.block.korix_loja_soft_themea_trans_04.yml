@@ -1,0 +1,25 @@
+uuid: a14e9292-4f53-437d-8ce4-4bf639341aa7
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:9acd4559-18d6-474d-a9c3-67fe4e997274'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_trans_04
+theme: korix_loja
+region: content
+weight: 3
+provider: null
+plugin: 'block_content:9acd4559-18d6-474d-a9c3-67fe4e997274'
+settings:
+  id: 'block_content:9acd4559-18d6-474d-a9c3-67fe4e997274'
+  label: 'Transparencia: Solicitar Información'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

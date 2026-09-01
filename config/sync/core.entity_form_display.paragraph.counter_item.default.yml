@@ -1,0 +1,41 @@
+uuid: 947df17e-41fd-46b2-93f5-57bdf0798bf7
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.counter_item.field_number
+    - field.field.paragraph.counter_item.field_number_yellow
+    - field.field.paragraph.counter_item.field_title
+    - paragraphs.paragraphs_type.counter_item
+_core:
+  default_config_hash: aQFRV3H5rup5gFJGSKm85nXPCOGmV7E-C3YDZ_ExnZI
+id: paragraph.counter_item.default
+targetEntityType: paragraph
+bundle: counter_item
+mode: default
+content:
+  field_number:
+    type: number
+    weight: 0
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_number_yellow:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

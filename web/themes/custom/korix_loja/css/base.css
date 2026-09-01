@@ -1,0 +1,207 @@
+/**
+ * ============================================================
+ * KORIX LOJA
+ * BASE GLOBAL
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ * ============================================================
+ */
+
+
+/* ============================================================
+   VARIABLES GLOBALES
+   ============================================================ */
+
+:root {
+    --korix-max-width: 1320px;
+    --korix-side-space: 16px;
+
+    --korix-blue: #0d3474;
+    --korix-blue-dark: #071d47;
+
+    --korix-text: #172844;
+
+    --korix-background: #f3f6fa;
+
+    --korix-border:
+        rgba(211, 222, 235, 0.88);
+
+    --korix-glass:
+        rgba(255, 255, 255, 0.94);
+}
+
+
+/* ============================================================
+   RESET BÁSICO
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow-x: clip;
+}
+
+
+body {
+    background: var(--korix-background);
+
+    color: var(--korix-text);
+}
+
+
+/* ============================================================
+   ELEMENTOS RESPONSIVE
+   ============================================================ */
+
+img,
+picture,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+
+img {
+    height: auto;
+}
+
+
+/* ============================================================
+   CONTENEDOR OFICIAL KORIX
+   ============================================================ */
+
+/*
+ * ESTE CONTENEDOR DEFINE EL ANCHO DE TODA LA NUEVA PÁGINA.
+ *
+ * Navbar
+ * Hero
+ * Servicios
+ * Trámites
+ * Noticias
+ * Departamentos
+ * Multimedia
+ * Empresas
+ * Footer
+ *
+ * Todos deberán utilizar esta misma medida.
+ */
+
+.korix-container {
+    width: min(
+        calc(
+            100%
+            -
+            (
+                var(--korix-side-space)
+                *
+                2
+            )
+        ),
+        var(--korix-max-width)
+    );
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* ============================================================
+   LAYOUT GENERAL
+   ============================================================ */
+
+.site-main {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+.site-layout {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+.content-region {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ============================================================
+   ENLACES
+   ============================================================ */
+
+a {
+    color: inherit;
+}
+
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1199px) {
+
+    :root {
+        --korix-side-space: 14px;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 767px) {
+
+    :root {
+        --korix-side-space: 9px;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE PEQUEÑO
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    :root {
+        --korix-side-space: 8px;
+    }
+
+}

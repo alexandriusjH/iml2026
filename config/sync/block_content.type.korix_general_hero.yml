@@ -1,0 +1,8 @@
+uuid: 5967874f-701f-47cd-8053-3ed0748ab64d
+langcode: es
+status: true
+dependencies: {  }
+id: korix_general_hero
+label: 'Korix — Hero general'
+revision: true
+description: null

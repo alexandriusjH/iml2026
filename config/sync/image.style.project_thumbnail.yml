@@ -1,0 +1,17 @@
+uuid: e9eaef5c-87c2-4fbd-af1c-9626f47ff234
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: HncOGEujWHPda8mp1kKkyMnt5RhCKldWra1CvzkSxJs
+name: project_thumbnail
+label: 'Project thumbnail (360x560)'
+effects:
+  440d7391-0a24-4bff-a982-c8071bb6625e:
+    uuid: 440d7391-0a24-4bff-a982-c8071bb6625e
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 360
+      height: 560
+      anchor: center-center

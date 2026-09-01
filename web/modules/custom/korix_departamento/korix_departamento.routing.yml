@@ -1,0 +1,8 @@
+korix_departamento.legacy:
+  path: '/category/departamentos/{slug}'
+  defaults:
+    _controller: '\Drupal\korix_departamento\Controller\RedirectController::legacyRedirect'
+    _title: 'Redirección de departamento'
+  requirements:
+    slug: '[^/]+'
+    _permission: 'access content'

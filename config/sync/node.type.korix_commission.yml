@@ -1,0 +1,11 @@
+uuid: 83a22846-060b-417a-83d4-cc4700ca115d
+langcode: en
+status: true
+dependencies: {  }
+name: 'Korix — Comisión del Concejo'
+type: korix_commission
+description: 'Comisión del Concejo Cantonal (reutilizable en Views).'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

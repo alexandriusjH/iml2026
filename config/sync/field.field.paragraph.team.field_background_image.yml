@@ -1,0 +1,30 @@
+uuid: 7af33002-0325-48c1-83eb-881232c33a27
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_background_image
+    - media.type.image
+    - paragraphs.paragraphs_type.team
+_core:
+  default_config_hash: 7p2lw69Fo-R_z802_zreDtZpH5jZF7DUBOcnCabAm0k
+id: paragraph.team.field_background_image
+field_name: field_background_image
+entity_type: paragraph
+bundle: team
+label: 'Background image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

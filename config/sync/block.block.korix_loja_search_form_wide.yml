@@ -1,0 +1,23 @@
+uuid: 5a1ca2ea-cc0c-4cb2-92fd-1077677c9e87
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - korix_loja
+_core:
+  default_config_hash: yLgqPzgEDODuqWtULettk0_f5ef8CbiNGY3xcDTEGwk
+id: korix_loja_search_form_wide
+theme: korix_loja
+region: header
+weight: -10
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

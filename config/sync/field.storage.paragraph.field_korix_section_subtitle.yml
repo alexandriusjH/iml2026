@@ -1,0 +1,21 @@
+uuid: 7033267a-c29f-4d59-8659-1bb15a9e4b96
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_korix_section_subtitle
+field_name: field_korix_section_subtitle
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

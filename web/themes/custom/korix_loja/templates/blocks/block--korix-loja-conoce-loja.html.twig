@@ -1,0 +1,210 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Bloque: Conoce Loja
+ *
+ * Drupal administra el contenido.
+ * Korix controla presentación.
+ */
+#}
+
+<div{{ attributes.addClass('korix-conoce-loja-block') }}>
+
+  {{ title_prefix }}
+
+  {% if label %}
+    <h2{{ title_attributes.addClass('visually-hidden') }}>
+      {{ label }}
+    </h2>
+  {% endif %}
+
+  {{ title_suffix }}
+
+
+  <section
+    class="korix-section korix-multimedia"
+    aria-label="{{ 'Conoce Loja'|t }}"
+  >
+
+    <div class="korix-multimedia__panel">
+
+
+      {# ======================================================
+         CABECERA
+         ====================================================== #}
+
+      <div class="korix-section__header">
+
+        <div class="korix-section__heading">
+
+          <span
+            class="korix-section__title-bar"
+            aria-hidden="true"
+          ></span>
+
+          <div>
+
+            <h2 class="korix-section__title">
+
+              {% if content.field_title %}
+                {{ content.field_title }}
+              {% else %}
+                {{ 'Conoce Loja'|t }}
+              {% endif %}
+
+            </h2>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {# ======================================================
+         CONTENIDO PRINCIPAL
+         ====================================================== #}
+
+      <div class="multimedia-layout">
+
+
+        {# ====================================================
+           VIDEO / IMAGEN
+           ==================================================== #}
+
+        <div class="multimedia-feature">
+
+          {% if content.field_image %}
+
+            <div class="multimedia-feature__image">
+              {{ content.field_image }}
+            </div>
+
+          {% else %}
+
+            <div class="multimedia-feature__image multimedia-feature__image--placeholder">
+            </div>
+
+          {% endif %}
+
+
+          <div class="multimedia-feature__overlay"></div>
+
+
+          {% if content.field_video_url %}
+
+            <a
+              href="{{ block_content.field_video_url.0.url }}"
+              class="multimedia-play"
+              target="_blank"
+              rel="noopener"
+              aria-label="{{ 'Ver multimedia de Loja'|t }}"
+            >
+
+              <span class="multimedia-play__icon">
+
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points="5 3 19 12 5 21 5 3"
+                  />
+                </svg>
+
+              </span>
+
+            </a>
+
+          {% endif %}
+
+        </div>
+
+
+        {# ====================================================
+           INFORMACIÓN
+           ==================================================== #}
+
+        <div class="multimedia-content">
+
+          {% if content.field_description %}
+
+            <div class="multimedia-content__description">
+              {{ content.field_description }}
+            </div>
+
+          {% endif %}
+
+
+          {% if content.field_video_url %}
+
+            <a
+              href="{{ block_content.field_video_url.0.url }}"
+              class="multimedia-content__button"
+              target="_blank"
+              rel="noopener"
+            >
+
+              {% if block_content.field_button_text.value %}
+
+                {{ block_content.field_button_text.value }}
+
+              {% else %}
+
+                {{ 'Ver multimedia'|t }}
+
+              {% endif %}
+
+
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+
+                <line
+                  x1="5"
+                  y1="12"
+                  x2="19"
+                  y2="12"
+                />
+
+                <polyline
+                  points="12 5 19 12 12 19"
+                />
+
+              </svg>
+
+            </a>
+
+          {% endif %}
+
+
+          {% if content.field_link %}
+
+            <div class="multimedia-content__secondary">
+              {{ content.field_link }}
+            </div>
+
+          {% endif %}
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

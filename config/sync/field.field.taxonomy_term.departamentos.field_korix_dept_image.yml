@@ -1,0 +1,21 @@
+uuid: a6e53815-6290-455f-a0ff-86020e7be9c0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_image
+    - taxonomy.vocabulary.departamentos
+id: taxonomy_term.departamentos.field_korix_dept_image
+field_name: field_korix_dept_image
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Imagen principal del departamento'
+description: 'Imagen de gran tamaño para la cabecera del departamento. Administrable desde Drupal.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings: {  }
+field_type: entity_reference

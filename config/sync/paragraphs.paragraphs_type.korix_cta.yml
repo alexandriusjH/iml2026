@@ -1,0 +1,10 @@
+uuid: 5ff5870d-286c-40e1-a360-7324e80d14e8
+langcode: en
+status: true
+dependencies: {  }
+id: korix_cta
+label: 'Korix — Llamada a la acción'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

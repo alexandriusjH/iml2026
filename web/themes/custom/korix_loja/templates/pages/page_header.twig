@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Korix Loja - Header.
+ *
+ * Estructura:
+ *
+ * TOPBAR
+ *
+ * LOGO | SUPERFISH | BUSCADOR
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+<header
+  id="site-header"
+  class="korix-header"
+  role="banner"
+>
+
+  {# =========================================================
+     TOPBAR
+     ========================================================= #}
+
+  {% if page.header.korix_loja_soft_themea_topbar %}
+    <div class="korix-header__topbar">
+      {{ page.header.korix_loja_soft_themea_topbar }}
+    </div>
+  {% endif %}
+
+
+  {# =========================================================
+     CABECERA PRINCIPAL
+     ========================================================= #}
+
+  <div class="korix-header__main">
+
+    <div class="korix-header__main-inner">
+
+      {# Logo #}
+
+      <div class="korix-header__branding">
+        {{ page.header.korix_loja_site_branding }}
+      </div>
+
+
+      {# Navegación Superfish #}
+
+      {% if page.primary_menu %}
+        <nav
+          id="primary-navigation"
+          class="primary-navigation"
+          aria-label="{{ 'Navegación principal'|t }}"
+        >
+          {{ page.primary_menu }}
+        </nav>
+      {% endif %}
+
+
+      {# Buscador #}
+
+      <div class="korix-header__search">
+        {{ page.header.korix_loja_search_form_wide }}
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

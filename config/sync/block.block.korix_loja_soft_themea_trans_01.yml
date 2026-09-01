@@ -1,0 +1,25 @@
+uuid: 50f9a8c5-9c91-4c92-9a65-46cb1a795f61
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:f8eee537-9670-4d2e-8ac7-7e489682869c'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_trans_01
+theme: korix_loja
+region: content
+weight: 0
+provider: null
+plugin: 'block_content:f8eee537-9670-4d2e-8ac7-7e489682869c'
+settings:
+  id: 'block_content:f8eee537-9670-4d2e-8ac7-7e489682869c'
+  label: 'Transparencia: Rendición de Cuentas'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

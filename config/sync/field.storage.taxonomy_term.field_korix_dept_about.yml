@@ -1,0 +1,19 @@
+uuid: 7804a773-1319-412b-96a9-e1b832166d65
+langcode: es
+status: true
+dependencies:
+  module:
+    - taxonomy
+    - text
+id: taxonomy_term.field_korix_dept_about
+field_name: field_korix_dept_about
+entity_type: taxonomy_term
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,14 @@
+uuid: 0929f83b-f9e8-463c-90a1-d814efb0af2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.patronato
+  module:
+    - user
+id: user_add_role_action.patronato
+label: 'Add the patronato role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: patronato

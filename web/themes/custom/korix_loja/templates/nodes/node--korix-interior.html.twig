@@ -1,0 +1,115 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Nodo página interior.
+ *
+ * Plantilla genérica para páginas interiores institucionales.
+ *
+ * Estructura:
+ *   - Hero (ancho completo) + breadcrumb en su zona visual.
+ *   - Contenido dividido en: menú lateral (opcional) + componentes.
+ *
+ * Los bloques de contenido son párrafos administrados desde Drupal
+ * (field_components). El menú lateral se genera dinámicamente desde
+ * el menú principal "main" (elemento "Municipio").
+ *
+ * Marca: Korix
+ */
+#}
+
+{# ============================================================
+   MACRO: árbol de menú lateral (recursivo)
+   ============================================================ #}
+
+{% macro menu_tree(items) %}
+  {% import _self as korix %}
+  <ul class="korix-interior__nav">
+    {% for item in items %}
+      <li
+        class="korix-interior__nav-item{{ item.active ? ' is-active' : '' }}{{ item.in_trail and not item.active ? ' is-trail' : '' }}"
+      >
+        <a
+          href="{{ item.url }}"
+          class="korix-interior__nav-link{{ item.active ? ' is-active' : '' }}"
+          {% if item.active %}aria-current="page"{% endif %}
+        >
+          {{ item.title }}
+        </a>
+
+        {% if item.children %}
+          {{ korix.menu_tree(item.children) }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% import _self as korix %}
+
+
+<article{{ attributes.addClass('korix-interior') }}>
+
+  {{ title_prefix }}
+
+
+  {# ========================================================
+     HERO + BREADCRUMB
+     ======================================================== #}
+
+  {% if korix_interior_hero %}
+    <div class="korix-interior-hero">
+
+      {{ korix_interior_hero }}
+
+      {% if korix_interior_breadcrumb %}
+        <div class="korix-interior-hero__breadcrumb korix-container">
+          {{ korix_interior_breadcrumb }}
+        </div>
+      {% endif %}
+
+    </div>
+  {% endif %}
+
+
+  {# ========================================================
+     CONTENIDO: SIDEBAR + COMPONENTES
+     ======================================================== #}
+
+  <div class="korix-interior__layout korix-container">
+
+    {% if korix_interior_menu and korix_interior_menu.items %}
+      <aside
+        class="korix-interior__sidebar"
+        aria-label="{{ 'Navegación de sección'|t }}"
+      >
+
+        {% if korix_interior_menu.panel_title %}
+          <p class="korix-interior__panel-title">
+            {{ korix_interior_menu.panel_title }}
+          </p>
+        {% endif %}
+
+        <nav class="korix-interior__panel">
+          {% if korix_interior_menu.items %}
+            {{ korix.menu_tree(korix_interior_menu.items) }}
+          {% endif %}
+        </nav>
+
+      </aside>
+    {% endif %}
+
+
+    <div class="korix-interior__content">
+
+      {% for component in korix_interior_components %}
+        {{ component }}
+      {% endfor %}
+
+    </div>
+
+  </div>
+
+
+  {{ title_suffix }}
+
+</article>

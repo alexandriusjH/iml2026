@@ -1,0 +1,67 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Comisión (tarjeta).
+ *
+ * Tarjeta reutilizable para la cuadrícula de comisiones del Concejo.
+ * Todo el contenido se administra desde Drupal; los campos vacíos
+ * no se imprimen. El icono es opcional y tiene un valor por defecto.
+ *
+ * Marca: Korix
+ */
+#}
+
+{% set korix_icons = {
+  'planificacion':   'bi-clipboard-data',
+  'igualdad':        'bi-people',
+  'legislacion':     'bi-journal-text',
+  'turismo':         'bi-tree',
+  'servicios':       'bi-shop',
+  'transito':        'bi-signpost-split',
+  'produccion':      'bi-basket',
+  'educacion':       'bi-mortarboard',
+  'seguridad':       'bi-shield-check',
+  'parroquias':      'bi-geo-alt'
+} %}
+
+{% set korix_icon_key  = node.field_korix_icon.value|default('planificacion') %}
+{% set korix_icon_class = korix_icons[korix_icon_key]|default('bi-diagram-3') %}
+
+<article class="korix-commission">
+
+  <div class="korix-commission__head">
+
+    <span class="korix-commission__icon" aria-hidden="true">
+      <i class="bi {{ korix_icon_class }}"></i>
+    </span>
+
+    <h3 class="korix-commission__name">
+      {{ node.label }}
+    </h3>
+
+  </div>
+
+  {% if node.field_korix_description.value is not empty %}
+    <div class="korix-commission__desc">
+      {{ content.field_korix_description }}
+    </div>
+  {% endif %}
+
+  {% if node.field_korix_members.value is not empty %}
+    <div class="korix-commission__members">
+      {{ node.field_korix_members.value|nl2br }}
+    </div>
+  {% endif %}
+
+  {% if node.field_korix_link.0.url is not empty %}
+    <a
+      class="korix-commission__link"
+      href="{{ node.field_korix_link.0.url }}"
+      {{ node.field_korix_link.0.target ? 'target="_blank" rel="noopener"' }}
+    >
+      {{ node.field_korix_link.0.title|default('Ver comisión') }}
+      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+  {% endif %}
+
+</article>

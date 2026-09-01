@@ -1,0 +1,21 @@
+uuid: 7abc65ed-a5ee-4b16-a722-32b0077088c4
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_costo
+    - node.type.tramite
+  module:
+    - options
+id: node.tramite.field_costo
+field_name: field_costo
+entity_type: node
+bundle: tramite
+label: 'Tipo de costo'
+description: 'Indica si el trámite es gratuito o tiene costo.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

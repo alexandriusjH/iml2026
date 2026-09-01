@@ -1,0 +1,8 @@
+uuid: fbb465e3-f9a5-49cb-995c-e3907560a5a9
+langcode: en
+status: true
+dependencies: {  }
+id: conoce_loja
+label: 'Conoce Loja'
+revision: true
+description: 'Bloque editable para la sección Conoce Loja / Multimedia.'

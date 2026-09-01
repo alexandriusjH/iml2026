@@ -1,0 +1,24 @@
+uuid: 0a965b1c-10b3-46c1-95ce-43ebea6ecacd
+langcode: es
+status: false
+dependencies:
+  config:
+    - views.view.servicios
+  module:
+    - views
+  theme:
+    - korix_loja
+id: korix_general_servicios_funcional
+theme: korix_loja
+region: general_sidebar
+weight: -20
+provider: null
+plugin: 'views_block:servicios-block'
+settings:
+  id: 'views_block:servicios-block'
+  label: 'Servicios en línea'
+  label_display: visible
+  provider: views
+  views_label: ''
+  items_per_page: '6'
+visibility: {  }

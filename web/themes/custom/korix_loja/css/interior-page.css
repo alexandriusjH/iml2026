@@ -1,0 +1,710 @@
+/**
+ * ============================================================
+ * KORIX LOJA - PÁGINA INTERIOR (REUTILIZABLE)
+ *
+ * Librería aislada: interior-page.
+ * Sólo se carga en páginas interiores Korix (presencia de un
+ * párrafo korix_interior_hero en field_components), de modo que
+ * no interfiere con la portada.
+ *
+ * Todos los estilos están limitados a las clases de la página
+ * interior. Utiliza el sistema global de ancho Korix:
+ * --korix-max-width, --korix-side-space y .korix-container.
+ *
+ * Breakpoints: 1440 / 1199 / 767 / 480.
+ *
+ * Marca: Korix
+ * ============================================================
+ */
+
+
+/* ============================================================
+   HELP / MENSAJES
+   ============================================================ */
+
+.korix-interior-page__help {
+    padding: 16px 0 0;
+}
+
+
+/* ============================================================
+   MAIN (sin contenedor global)
+   ============================================================ */
+
+.korix-interior-main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+
+/* ============================================================
+   ARTÍCULO DE PÁGINA INTERIOR
+   ============================================================ */
+
+.korix-interior {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* ============================================================
+   HERO
+   Fondo azul oscuro + velo navy, imagen object-fit cover.
+   ============================================================ */
+
+.korix-interior-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--korix-blue-dark);
+    color: #ffffff;
+}
+
+.korix-interior-hero__visual {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.korix-interior-hero__visual .field,
+.korix-interior-hero__visual img,
+.korix-interior-hero__fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.korix-interior-hero__fallback {
+    background-size: cover;
+    background-position: center;
+}
+
+.korix-interior-hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(7, 29, 71, 0.92) 0%,
+        rgba(13, 52, 116, 0.74) 45%,
+        rgba(7, 29, 71, 0.28) 100%
+    );
+}
+
+/* Contenido (título y descripción) superpuesto */
+.korix-interior-hero__content {
+    position: relative;
+    z-index: 3;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding-top: 56px;
+    padding-bottom: 40px;
+}
+
+.korix-interior-hero__title {
+    margin: 0;
+    max-width: 760px;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.korix-interior-hero__desc {
+    margin: 0;
+    max-width: 640px;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Migas de pan dentro de la zona visual del Hero */
+.korix-interior-hero__breadcrumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding-top: 20px;
+}
+
+.korix-interior-hero .breadcrumb,
+.korix-interior-hero nav[aria-labelledby="system-breadcrumb"] {
+    display: block;
+    font-size: 0.875rem;
+}
+
+.korix-interior-hero .breadcrumb ol,
+.korix-interior-hero nav[aria-labelledby="system-breadcrumb"] ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.korix-interior-hero .breadcrumb li,
+.korix-interior-hero nav[aria-labelledby="system-breadcrumb"] li {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.korix-interior-hero .breadcrumb li + li::before,
+.korix-interior-hero nav[aria-labelledby="system-breadcrumb"] li + li::before {
+    content: "/";
+    margin: 0 6px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.korix-interior-hero .breadcrumb a,
+.korix-interior-hero nav[aria-labelledby="system-breadcrumb"] a {
+    color: rgba(255, 255, 255, 0.84);
+    text-decoration: none;
+}
+
+.korix-interior-hero .breadcrumb a:hover,
+.korix-interior-hero .breadcrumb a:focus-visible {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   CONTENIDO: SIDEBAR + COMPONENTES
+   ============================================================ */
+
+.korix-interior__layout {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.korix-interior__sidebar {
+    position: sticky;
+    top: 24px;
+}
+
+.korix-interior__panel-title {
+    margin: 0 0 8px;
+    padding: 12px 16px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        var(--korix-blue),
+        var(--korix-blue-dark)
+    );
+    border-radius: 12px;
+}
+
+.korix-interior__panel {
+    background: #ffffff;
+    border: 1px solid var(--korix-border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px rgba(13, 52, 116, 0.06);
+}
+
+.korix-interior__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.korix-interior__nav .korix-interior__nav {
+    padding: 2px 0 2px 18px;
+}
+
+.korix-interior__nav-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border-left: 3px solid transparent;
+    color: var(--korix-text);
+    font-size: 0.95rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.korix-interior__nav-link:hover {
+    background-color: rgba(13, 52, 116, 0.06);
+    color: var(--korix-blue);
+}
+
+.korix-interior__nav-item.is-trail > .korix-interior__nav-link {
+    color: var(--korix-blue);
+    font-weight: 600;
+}
+
+.korix-interior__nav-item.is-active > .korix-interior__nav-link,
+.korix-interior__nav-link.is-active {
+    background-color: rgba(13, 52, 116, 0.1);
+    border-left-color: var(--korix-blue);
+    color: var(--korix-blue);
+    font-weight: 700;
+}
+
+/* Contenido principal */
+.korix-interior__content {
+    min-width: 0;
+}
+
+.korix-interior__content > .paragraph {
+    margin-bottom: 56px;
+}
+
+.korix-interior__content > .paragraph:last-child {
+    margin-bottom: 0;
+}
+
+.korix-interior__content .korix-component {
+    width: 100%;
+    max-width: none;
+}
+
+.korix-interior__content .korix-component > .korix-container {
+    width: 100%;
+    max-width: none;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+
+/* ============================================================
+   COMPONENTE: MISIÓN Y VISIÓN
+   ============================================================ */
+
+.korix-mv {
+    padding: 8px 0;
+}
+
+.korix-mv__intro {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.korix-mv__intro-title {
+    margin: 0 0 12px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--korix-blue-dark);
+}
+
+.korix-mv__intro-text {
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--korix-text);
+    line-height: 1.7;
+}
+
+.korix-mv__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.korix-mv__card {
+    background: #ffffff;
+    border: 1px solid var(--korix-border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 10px 30px rgba(13, 52, 116, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.korix-mv__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(13, 52, 116, 0.12);
+}
+
+.korix-mv__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: rgba(13, 52, 116, 0.1);
+    color: var(--korix-blue);
+}
+
+.korix-mv__card-title {
+    margin: 0 0 12px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--korix-blue-dark);
+}
+
+.korix-mv__card-body {
+    color: var(--korix-text);
+    line-height: 1.7;
+}
+
+.korix-mv__card-body p {
+    margin: 0 0 12px;
+}
+
+.korix-mv__card-body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   COMPONENTE: VALORES
+   ============================================================ */
+
+.korix-values {
+    padding: 8px 0;
+}
+
+.korix-values__title {
+    margin: 0 0 32px;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--korix-blue-dark);
+    text-align: center;
+}
+
+.korix-values__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.korix-values__grid > .field,
+.korix-values__grid > .field > .field__items {
+    display: contents;
+}
+
+.korix-values__grid .field__item {
+    display: flex;
+    min-width: 0;
+    margin: 0;
+}
+
+.korix-values__grid .korix-value-card {
+    width: 100%;
+    min-width: 0;
+}
+
+/* El render real del tema envuelve cada tarjeta en <div> anónimos (sin
+   classes .field/.field__item). Se hacen transparentes al grid para que
+   las tarjetas ocupen las 4 columnas. */
+.korix-values__grid > div,
+.korix-values__grid > div > div {
+    display: contents;
+}
+
+.korix-values__grid > div > div > .korix-value-card {
+    display: flex;
+    min-width: 0;
+}
+
+.korix-value-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid var(--korix-border);
+    border-radius: 16px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(13, 52, 116, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.korix-value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px rgba(13, 52, 116, 0.12);
+}
+
+.korix-value-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    background: rgba(13, 52, 116, 0.1);
+    color: var(--korix-blue);
+    font-size: 1.9rem;
+}
+
+.korix-value-card__icon .bi {
+    display: block;
+    color: currentColor;
+    font-family: "bootstrap-icons" !important;
+    font-size: 1.9rem;
+    font-style: normal;
+    line-height: 1;
+}
+
+.korix-value-card__icon .bi::before {
+    display: block;
+    line-height: 1;
+}
+
+.korix-value-card__title {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--korix-blue-dark);
+}
+
+.korix-value-card__desc {
+    color: var(--korix-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   COMPONENTE: CTA
+   ============================================================ */
+
+.korix-interior-cta {
+    padding: 8px 0;
+}
+
+.korix-interior-cta__inner {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: rgba(13, 52, 116, 0.06);
+    border: 1px solid rgba(13, 52, 116, 0.16);
+    border-radius: 18px;
+    padding: 28px 30px;
+}
+
+.korix-interior-cta__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: var(--korix-blue);
+    color: #ffffff;
+    font-size: 1.9rem;
+}
+
+.korix-interior-cta__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.korix-interior-cta__title {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--korix-blue-dark);
+}
+
+.korix-interior-cta__desc {
+    margin: 0;
+    color: var(--korix-text);
+    line-height: 1.6;
+}
+
+.korix-interior-cta__btn {
+    flex: 0 0 auto;
+}
+
+.korix-interior-cta__btn a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--korix-blue);
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 12px;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.korix-interior-cta__btn a::after {
+    content: "\2192";
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.korix-interior-cta__btn a:hover,
+.korix-interior-cta__btn a:focus-visible {
+    background: var(--korix-blue-dark);
+    box-shadow: 0 12px 24px rgba(13, 52, 116, 0.25);
+}
+
+.korix-interior-cta__btn a:hover::after {
+    transform: translateX(5px);
+}
+
+
+/* ============================================================
+   FOCO VISIBLE
+   ============================================================ */
+
+.korix-interior a:focus-visible,
+.korix-interior-cta__btn a:focus-visible {
+    outline: 3px solid rgba(13, 52, 116, 0.5);
+    outline-offset: 2px;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Laptop (1200px - 1439px) */
+@media (max-width: 1439px) {
+    .korix-interior-hero__title {
+        font-size: 2.6rem;
+    }
+}
+
+/* Tablet (<= 1199px): el menú lateral pasa a horizontal/compacto */
+@media (max-width: 1199px) {
+
+    .korix-interior__layout {
+        display: block;
+        padding-top: 36px;
+        padding-bottom: 36px;
+    }
+
+    .korix-interior__sidebar {
+        position: static;
+        margin-bottom: 32px;
+    }
+
+    .korix-interior__panel {
+        padding: 8px;
+    }
+
+    .korix-interior__panel-title {
+        display: none;
+    }
+
+    .korix-interior__panel .korix-interior__nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+        overflow-x: auto;
+    }
+
+    .korix-interior__nav .korix-interior__nav {
+        display: contents;
+        padding: 0;
+    }
+
+    .korix-interior__nav-link {
+        border-left: none;
+        padding: 9px 14px;
+        white-space: nowrap;
+        border-radius: 999px;
+    }
+
+    .korix-values__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .korix-interior-hero__title {
+        font-size: 2.4rem;
+    }
+}
+
+/* Móvil (<= 767px) */
+@media (max-width: 767px) {
+
+    .korix-interior-hero__content {
+        min-height: 320px;
+        padding-top: 56px;
+        padding-bottom: 32px;
+    }
+
+    .korix-interior-hero__title {
+        font-size: 2rem;
+    }
+
+    .korix-interior-hero__desc {
+        font-size: 1rem;
+    }
+
+    .korix-mv__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .korix-values__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .korix-interior-cta__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .korix-interior-cta__btn a {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .korix-interior__content > .paragraph {
+        margin-bottom: 44px;
+    }
+}
+
+/* Móvil pequeño (<= 480px) */
+@media (max-width: 480px) {
+
+    .korix-mv__card {
+        padding: 26px 20px;
+    }
+
+    .korix-interior-cta__inner {
+        padding: 20px;
+    }
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .korix-interior *,
+    .korix-interior *::before,
+    .korix-interior *::after,
+    .korix-interior-cta__btn a::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

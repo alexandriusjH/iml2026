@@ -1,0 +1,20 @@
+uuid: 7a4dbdaa-108e-4470-b0a1-c6eaf4253681
+langcode: en
+status: true
+dependencies:
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: Oriy5XJNzIU-GZdK-FjVjP3iB7o2EHeMtZi291NrrqE
+id: municipio_loja_page_title
+theme: municipio_loja
+region: content
+weight: -7
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

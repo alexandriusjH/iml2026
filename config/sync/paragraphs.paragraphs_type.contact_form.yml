@@ -1,0 +1,17 @@
+uuid: 7a3c4daf-64d5-411a-a81a-28efd3338681
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: KsHChAjjKhvHyd5JZo2WpUoXaN8953ATEm-9SAn_gqw
+id: contact_form
+label: 'Formulario de contacto'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

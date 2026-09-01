@@ -1,0 +1,23 @@
+uuid: 572bb9db-07be-419e-aee7-682c3f692138
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_order
+    - node.type.tramite
+id: node.tramite.field_order
+field_name: field_order
+entity_type: node
+bundle: tramite
+label: Orden
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

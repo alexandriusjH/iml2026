@@ -1,0 +1,30 @@
+uuid: 8c41add9-4d33-457d-9284-8db7efae7d5d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.blog.field_view
+    - paragraphs.paragraphs_type.blog
+  module:
+    - viewsreference
+_core:
+  default_config_hash: kTD9UXRrgsOPqFm39-p98ZoOqAUvs2u1BJKzUkkVDAE
+id: paragraph.blog.default
+targetEntityType: paragraph
+bundle: blog
+mode: default
+content:
+  field_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        default: default
+        page: '0'
+        block: '0'
+        feed: '0'
+        embed: '0'
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Korix Loja.
+ *
+ * El tema no crea contenido, menús ni bloques automáticamente.
+ * Drupal administra la funcionalidad y el contenido.
+ * Korix Loja controla la presentación visual del sitio.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function korix_loja_install(): void {
+  // No se crean menús, bloques ni contenido automáticamente.
+}

@@ -1,0 +1,10 @@
+uuid: 5cede95e-e0c1-467d-9454-a0dc6c88c1a2
+langcode: en
+status: true
+dependencies: {  }
+id: korix_values
+label: 'Korix — Grupo de valores'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

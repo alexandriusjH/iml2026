@@ -1,0 +1,21 @@
+uuid: 54809dbe-acd4-436a-8945-78fe24308c94
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_photo
+    - taxonomy.vocabulary.departamentos
+id: taxonomy_term.departamentos.field_korix_dept_photo
+field_name: field_korix_dept_photo
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Fotografía del responsable'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings: {  }
+field_type: entity_reference

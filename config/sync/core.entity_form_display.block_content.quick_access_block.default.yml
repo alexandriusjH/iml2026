@@ -1,0 +1,31 @@
+uuid: 29ea94b8-75ca-40fb-bc2b-bca27d62ffc1
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.quick_access_block
+    - field.field.block_content.quick_access_block.field_quick_access_items
+id: block_content.quick_access_block.default
+targetEntityType: block_content
+bundle: quick_access_block
+mode: default
+content:
+  field_quick_access_items:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: 'Buscar acceso rápido...'
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

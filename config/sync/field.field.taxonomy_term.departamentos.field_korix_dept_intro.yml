@@ -1,0 +1,22 @@
+uuid: 4c862ee9-0541-41d2-8406-c6a8703b1403
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_intro
+    - taxonomy.vocabulary.departamentos
+  module:
+    - text
+id: taxonomy_term.departamentos.field_korix_dept_intro
+field_name: field_korix_dept_intro
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Texto de introducción'
+description: 'Texto corto que se muestra en la cabecera, bajo el nombre.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

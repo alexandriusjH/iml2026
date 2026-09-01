@@ -1,0 +1,19 @@
+uuid: f020cdff-2729-46e8-9a06-3e13d244d1c6
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_korix_intro
+field_name: field_korix_intro
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

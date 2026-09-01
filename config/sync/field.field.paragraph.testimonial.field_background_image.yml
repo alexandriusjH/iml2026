@@ -1,0 +1,30 @@
+uuid: 5c50444e-2f23-4a29-ae8b-3470173e7438
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_background_image
+    - media.type.image
+    - paragraphs.paragraphs_type.testimonial
+_core:
+  default_config_hash: 8hPerU_nxO_HohXauCu22aEQ5ll_eesj4eCbmr4zsBM
+id: paragraph.testimonial.field_background_image
+field_name: field_background_image
+entity_type: paragraph
+bundle: testimonial
+label: 'Background image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

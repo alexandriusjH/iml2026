@@ -1,0 +1,94 @@
+{#
+/**
+ * @file
+ * Korix Loja - Front Page.
+ *
+ * Nueva portada institucional del Municipio de Loja.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+<a
+  href="#main-content"
+  class="skip-link visually-hidden-focusable"
+>
+  {{ 'Saltar al contenido principal'|t }}
+</a>
+
+
+{# ============================================================
+   HEADER
+   ============================================================ #}
+
+{% include '@korix_loja/pages/page_header.twig' %}
+
+
+{# ============================================================
+   HERO
+   Región Drupal original: highlighted
+
+   El contenido del Hero se administra mediante
+   un bloque Drupal colocado en esta región.
+   ============================================================ #}
+
+{% if page.highlighted %}
+
+  <section
+    class="korix-highlighted"
+    aria-label="{{ 'Información destacada'|t }}"
+  >
+
+    {{ page.highlighted }}
+
+  </section>
+
+{% endif %}
+
+
+{# ============================================================
+   CONTENIDO DE LA NUEVA PORTADA
+   ============================================================ #}
+
+{# ============================================================
+   MAIN CONTENT (Drupal regions)
+   ============================================================ #}
+
+<main
+  id="main-content"
+  class="site-main"
+  role="main"
+>
+  {% if page.content %}
+    <div class="content-region korix-container">
+      {{ page.content }}
+    </div>
+  {% endif %}
+</main>
+
+{# ============================================================
+   FOOTER DRUPAL — NUEVA PORTADA
+   Región original: footer
+   ============================================================ #}
+
+{% if page.footer %}
+
+  <div class="korix-footer-region">
+
+    {{ page.footer }}
+
+  </div>
+
+{% endif %}
+
+
+{# Scroll to top #}
+<button
+  type="button"
+  class="korix-scroll-top"
+  aria-label="{{ 'Volver arriba'|t }}"
+  data-scroll-top
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>

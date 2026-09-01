@@ -1,0 +1,17 @@
+uuid: 19e61330-21f2-4fef-8f07-b23888df3341
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: wKfdN7VtSYpd7AVtylPBuKn5XZmx-SLZxzXt5OjjimE
+id: blog_latest
+label: 'Blog latest'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

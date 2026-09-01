@@ -1,0 +1,54 @@
+uuid: d967c56e-1586-48e1-9b22-451eee8ec1fe
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_5558
+title: 'Denuncia Taximetro'
+description: null
+categories: {  }
+elements: |-
+  reg_taxi:
+    '#type': textfield
+    '#title': 'Registro Municipal del Taxi'
+    '#description': 'El valor del registro municipal del taxi, el numero que figura en cada unidad de taxi'
+    '#required': true
+  denunciante:
+    '#type': textfield
+    '#title': Denunciante
+    '#description': 'Nombres y Apellidos completos de la persona que denuncia'
+    '#required': true
+  ced_denuncia:
+    '#type': textfield
+    '#title': 'Cédula del Denunciante'
+    '#description': 'Cédula de la persona que realiza la denuncia'
+    '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por comunicarse con la Unidad Municipal de Transporte terrestre, tr&aacute;nsito y seguridad vial.</p>\r\n<p>Su opini&oacute;n es importante para mantener un servicio eficaz y transparente.</p>\r\n<p>&nbsp;</p>\r\n<p>UMTTTSV.</p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers: {  }
+variants: {  }

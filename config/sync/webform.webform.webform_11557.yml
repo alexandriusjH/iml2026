@@ -1,0 +1,119 @@
+uuid: 0dc02484-b27b-4f5d-a11c-c7ae1bf94c4d
+langcode: en
+status: open
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 1
+template: false
+archive: false
+id: webform_11557
+title: 'Inscripción concurso de años viejos 2017'
+description: null
+categories: {  }
+elements: |-
+  tema:
+    '#type': textfield
+    '#title': 'Tema con el que participa'
+    '#description': 'Tema con el que participa para el concurso'
+    '#required': true
+  nombres:
+    '#type': textfield
+    '#title': Nombres
+    '#description': 'Nombres completos'
+    '#required': true
+  apellidos:
+    '#type': textfield
+    '#title': Apellidos
+    '#description': 'Apellidos Completos'
+    '#required': true
+  correo:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  telefono:
+    '#type': textfield
+    '#title': 'Teléfono de contacto'
+    '#required': true
+  barrio:
+    '#type': textfield
+    '#title': Barrio
+    '#description': 'Barrio al cual representa'
+    '#required': true
+  junta:
+    '#type': textfield
+    '#title': 'Junta de Desarrollo'
+    '#required': true
+  direccion:
+    '#type': textfield
+    '#title': Dirección
+    '#description': 'Calle principal e Intersección'
+    '#required': true
+  referencia:
+    '#type': textfield
+    '#title': 'Referencia de ubicación'
+    '#description': 'Referencia de la ubicación (cerca a tienda, cancha, etc)'
+    '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por inscribirse en el concurso a&ntilde;os viejos 2017</p>\r\n<p>&nbsp;</p>\r\n<p><strong>Municipio de Loja</strong></p>\r\n<p><em>&quot;La &uacute;nica definici&oacute;n de lo que somos es lo que hacemos&quot;</em></p>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: dfcarrion@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Concurso de año viejo 2017'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

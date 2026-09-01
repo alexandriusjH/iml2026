@@ -1,0 +1,27 @@
+uuid: e34b0024-47c5-4a7e-8223-5cb4646e6f08
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_general_hero
+    - node.type.page
+    - paragraphs.paragraphs_type.korix_interior_hero
+  module:
+    - entity_reference_revisions
+id: node.page.field_general_hero
+field_name: field_general_hero
+entity_type: node
+bundle: page
+label: 'Hero general'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      korix_interior_hero: korix_interior_hero
+    negate: 0
+field_type: entity_reference_revisions

@@ -1,0 +1,9 @@
+uuid: 258639d2-956d-4759-9273-d398cfdbdd70
+langcode: en
+status: true
+dependencies: {  }
+name: Documento
+vid: documento
+description: 'Tipos de Documentos '
+weight: 0
+new_revision: false

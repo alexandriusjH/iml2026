@@ -1,0 +1,40 @@
+name: 'Korix Loja'
+type: theme
+description: 'Tema Drupal personalizado para el Gobierno Autónomo Descentralizado Municipal de Loja. Diseño, interfaz y experiencia desarrollados por Korix.'
+package: 'Korix'
+
+core_version_requirement: ^10.2
+base theme: false
+
+libraries:
+  - korix_loja/bootstrap
+  - korix_loja/global-styles
+  - korix_loja/hero-script
+  - korix_loja/owl-carousel
+  - korix_loja/carousel-init
+  - korix_loja/korix-animations
+
+regions:
+  header: 'Header'
+  navbar: 'Navbar'
+  primary_menu: 'Primary Menu'
+  secondary_menu: 'Secondary Menu'
+  hero: 'Hero'
+  highlighted: 'Highlighted'
+  breadcrumb: 'Breadcrumb'
+  help: 'Help'
+  seccion_one: 'Section One'
+  seccion_two: 'Section Two'
+  content: 'Content'
+  sidebar_first: 'Sidebar First'
+  sidebar_second: 'Sidebar Second'
+  general_hero: 'General Hero'
+  general_sidebar: 'General Sidebar'
+  news: 'News'
+  seccion_three: 'Section Three'
+  seccion_four: 'Section Four'
+  seccion_five: 'Section Five'
+  multimedia: 'Multimedia'
+  footer: 'Footer'
+
+logo: 'images/escudo-loja.jpg'

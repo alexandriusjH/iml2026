@@ -1,0 +1,71 @@
+uuid: b674b542-aa03-4e62-86eb-b364b4a79c44
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_directory_header
+    - field.field.block_content.korix_directory_header.body
+    - field.field.block_content.korix_directory_header.field_image
+    - field.field.block_content.korix_directory_header.field_korix_description
+    - field.field.block_content.korix_directory_header.field_korix_search_placeholder
+    - field.field.block_content.korix_directory_header.field_korix_title
+    - image.style.thumbnail
+  module:
+    - image
+    - text
+id: block_content.korix_directory_header.default
+targetEntityType: block_content
+bundle: korix_directory_header
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 26
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 5
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_korix_description:
+    type: string_textarea
+    weight: 28
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_search_placeholder:
+    type: string_textfield
+    weight: 29
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_korix_title:
+    type: string_textfield
+    weight: 27
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

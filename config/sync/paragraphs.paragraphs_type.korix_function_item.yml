@@ -1,0 +1,10 @@
+uuid: e1e9b9d8-3dff-437f-83c7-fcf2bf79bb0f
+langcode: es
+status: true
+dependencies: {  }
+id: korix_function_item
+label: 'Función del departamento'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

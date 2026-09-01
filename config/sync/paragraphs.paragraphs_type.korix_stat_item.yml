@@ -1,0 +1,10 @@
+uuid: a28eb1db-14e9-484f-bdfd-cf8f1deeae53
+langcode: es
+status: true
+dependencies: {  }
+id: korix_stat_item
+label: 'Dato estadístico'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

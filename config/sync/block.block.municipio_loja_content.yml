@@ -1,0 +1,22 @@
+uuid: c9f7ecae-3480-4254-b12d-c0bc4c60506e
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: '-kDK1nxKmuvTIV_qqk_Sf1JNwUEzCw84DQdjsw6fOow'
+id: municipio_loja_content
+theme: municipio_loja
+region: content
+weight: -3
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

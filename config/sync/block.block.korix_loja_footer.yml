@@ -1,0 +1,25 @@
+uuid: e661b808-b1b5-4678-93e5-3bf14cc3bfa2
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:footer:e5c902e8-cdba-4c07-afa4-d17ee0665211'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_footer
+theme: korix_loja
+region: footer
+weight: -100
+provider: null
+plugin: 'block_content:e5c902e8-cdba-4c07-afa4-d17ee0665211'
+settings:
+  id: 'block_content:e5c902e8-cdba-4c07-afa4-d17ee0665211'
+  label: 'Footer — Nueva portada Korix'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

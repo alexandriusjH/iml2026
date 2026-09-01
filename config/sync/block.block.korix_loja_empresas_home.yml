@@ -1,0 +1,29 @@
+uuid: 14b5aded-d983-43fc-a387-ca03cd1f155d
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.empresas_home
+  module:
+    - system
+    - views
+  theme:
+    - korix_loja
+id: korix_loja_empresas_home
+theme: korix_loja
+region: content
+weight: -40
+provider: null
+plugin: 'views_block:empresas_home-block'
+settings:
+  id: 'views_block:empresas_home-block'
+  label: 'Empresas municipales'
+  label_display: ''
+  provider: views
+  views_label: 'Empresas municipales'
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,19 @@
+uuid: abd248a4-77ec-4b66-8755-162657390132
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_directory_header
+    - field.storage.block_content.field_korix_search_placeholder
+id: block_content.korix_directory_header.field_korix_search_placeholder
+field_name: field_korix_search_placeholder
+entity_type: block_content
+bundle: korix_directory_header
+label: 'Texto del buscador'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

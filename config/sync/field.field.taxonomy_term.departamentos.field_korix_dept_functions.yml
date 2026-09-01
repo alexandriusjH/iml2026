@@ -1,0 +1,23 @@
+uuid: bfeee64b-7c74-4c8d-abc6-32de7b8d2496
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_functions
+    - taxonomy.vocabulary.departamentos
+  module:
+    - entity_reference_revisions
+id: taxonomy_term.departamentos.field_korix_dept_functions
+field_name: field_korix_dept_functions
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Funciones del departamento'
+description: 'Funciones o competencias. Se ordenan con el campo "Orden".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings: {  }
+field_type: entity_reference_revisions

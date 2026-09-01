@@ -1,0 +1,26 @@
+uuid: dba722f0-18c1-4d03-a197-1f44fcc1b048
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.post_type_gallery.field_images
+    - paragraphs.paragraphs_type.post_type_gallery
+  module:
+    - media
+_core:
+  default_config_hash: nlC8McS6euVmnMwyKNxl4_ECu_8xzBWts65pG5rBRhk
+id: paragraph.post_type_gallery.default
+targetEntityType: paragraph
+bundle: post_type_gallery
+mode: default
+content:
+  field_images:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,17 @@
+uuid: caec3205-8c3a-40a3-816b-3d210fb32c21
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: 1XaJSKGLIdCNWVOeSFnQtN21Y-GzAVWP0B5i2eMioUM
+id: slider_text_bottom
+label: 'Slider text bottom'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

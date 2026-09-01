@@ -1,0 +1,56 @@
+uuid: ba7edaab-0d69-414f-b564-c5b96daf2c64
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.team_item.field_image
+    - field.field.paragraph.team_item.field_name
+    - field.field.paragraph.team_item.field_position
+    - field.field.paragraph.team_item.field_socials
+    - image.style.team
+    - paragraphs.paragraphs_type.team_item
+  module:
+    - entity_reference_revisions
+    - media
+_core:
+  default_config_hash: FCZ1wux1aviMbLkmJwhyGmYexi4LZkKgtEUBQBYFZRc
+id: paragraph.team_item.default
+targetEntityType: paragraph
+bundle: team_item
+mode: default
+content:
+  field_image:
+    type: media_thumbnail
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: team
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_position:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_socials:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

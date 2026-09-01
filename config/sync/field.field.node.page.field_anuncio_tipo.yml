@@ -1,0 +1,28 @@
+uuid: f3079007-5cad-4566-a20c-10eb25fab34b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_anuncio_tipo
+    - node.type.page
+    - taxonomy.vocabulary.anuncios
+id: node.page.field_anuncio_tipo
+field_name: field_anuncio_tipo
+entity_type: node
+bundle: page
+label: 'Tipo de anuncio'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      anuncios: anuncios
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

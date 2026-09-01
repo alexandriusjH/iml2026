@@ -1,0 +1,20 @@
+uuid: c72d1808-1a20-42a2-b3c7-c412686ec9b2
+langcode: es
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: _cRhf_G0J-vwyAhqolKrs3OZGtW2gzJp1uaG5mo4yzA
+id: paragraph.field_number_yellow
+field_name: field_number_yellow
+entity_type: paragraph
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

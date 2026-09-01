@@ -1,0 +1,30 @@
+uuid: 8f1f4f9c-7324-4fc9-9a14-fe7ad5ce030a
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.team_item
+_core:
+  default_config_hash: Z_fR77YQ7IRFiJ1_AkTm9e-jJmfh2UfPa8ZT-3PYm0c
+id: paragraph.team_item.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: team_item
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

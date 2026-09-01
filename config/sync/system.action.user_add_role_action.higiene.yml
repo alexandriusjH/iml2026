@@ -1,0 +1,14 @@
+uuid: 3e572e7e-11b3-4239-bb9b-d308d75a7b03
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.higiene
+  module:
+    - user
+id: user_add_role_action.higiene
+label: 'Add the higiene role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: higiene

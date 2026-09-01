@@ -1,0 +1,21 @@
+uuid: 727181d1-6c2b-493e-8a1e-e87ee9e82220
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - captcha
+    - node
+    - search
+    - system
+id: multimedia
+label: multimedia
+weight: 0
+is_admin: null
+permissions:
+  - 'access administration pages'
+  - 'edit own page content'
+  - 'search content'
+  - 'skip CAPTCHA'
+  - 'view the administration theme'

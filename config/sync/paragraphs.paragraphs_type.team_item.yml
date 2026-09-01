@@ -1,0 +1,17 @@
+uuid: c902c2ef-40aa-467f-a66d-6d33565268b9
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: bmDP2zNwe1FDAiP6Fdil3Dv9QwDKNw6xhGjVTDrdY2w
+id: team_item
+label: 'Team item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

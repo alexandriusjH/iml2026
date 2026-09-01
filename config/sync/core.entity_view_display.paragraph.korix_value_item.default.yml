@@ -1,0 +1,41 @@
+uuid: cb891ca8-606a-4ef3-94f3-c0f5db53b034
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.korix_value_item.field_korix_icon
+    - field.field.paragraph.korix_value_item.field_korix_title
+    - field.field.paragraph.korix_value_item.field_korix_value_description
+    - paragraphs.paragraphs_type.korix_value_item
+  module:
+    - options
+    - text
+id: paragraph.korix_value_item.default
+targetEntityType: paragraph
+bundle: korix_value_item
+mode: default
+content:
+  field_korix_icon:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_korix_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_value_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_korix_description: true

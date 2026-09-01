@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Filas de Noticias Home.
+ */
+#}
+
+{% for row in rows %}
+
+  <div
+    {{ row.attributes.addClass(
+      'noticia-card-wrapper'
+    ) }}
+  >
+
+    {{ row.content }}
+
+  </div>
+
+{% endfor %}

@@ -1,0 +1,23 @@
+uuid: 01e5b899-6008-41b0-a8f9-1dff75e5aadb
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_order.commerce_order_item_type.impuestos_ot
+    - field.storage.commerce_order_item.field_monto
+id: commerce_order_item.impuestos_ot.field_monto
+field_name: field_monto
+entity_type: commerce_order_item
+bundle: impuestos_ot
+label: Monto
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: decimal

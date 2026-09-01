@@ -1,0 +1,29 @@
+uuid: 74585009-f0cc-41a5-b3cf-9fd29d3422bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.tramites
+  module:
+    - system
+    - views
+  theme:
+    - korix_loja
+id: korix_loja_tramites
+theme: korix_loja
+region: content
+weight: -80
+provider: null
+plugin: 'views_block:tramites-block'
+settings:
+  id: 'views_block:tramites-block'
+  label: 'Guía de trámites'
+  label_display: ''
+  provider: views
+  views_label: 'Guía de trámites'
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

@@ -1,0 +1,84 @@
+uuid: 85b3bde4-4178-4dd4-b8dd-abcbb714d932
+langcode: en
+status: true
+dependencies: {  }
+id: upgrade_commerce1_product_impuesto
+class: Drupal\migrate\Plugin\Migration
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - 'Drupal 7'
+  - Commerce
+  - Content
+migration_group: migrate_drupal_7
+label: 'Commerce product (impuesto)'
+source:
+  plugin: commerce1_product_display
+  product_type: impuesto
+process:
+  product_id:
+    -
+      plugin: get
+      source: nid
+  title:
+    -
+      plugin: get
+      source: title
+  type:
+    -
+      plugin: migration_lookup
+      migration: upgrade_commerce1_product_type
+      source: type
+  uid:
+    -
+      plugin: get
+      source: uid
+  body:
+    -
+      plugin: get
+      source: body
+  status:
+    -
+      plugin: get
+      source: status
+  created:
+    -
+      plugin: get
+      source: created
+  changed:
+    -
+      plugin: get
+      source: changed
+  path:
+    -
+      plugin: get
+      source: path
+  variations:
+    -
+      plugin: migration_lookup
+      migration: upgrade_commerce1_product_variation_product
+      source: variations_field
+  field_impuesto:
+    -
+      plugin: sub_process
+      source: field_impuesto
+      process:
+        target_id: product_id
+  field_metatag:
+    -
+      plugin: d7_metatag_entities
+      source: pseudo_metatag_entities
+destination:
+  plugin: 'entity:commerce_product'
+  destination_module: commerce_product
+  default_bundle: impuesto
+migration_dependencies:
+  required:
+    - upgrade_commerce1_store
+    - upgrade_commerce1_product_variation_product
+    - upgrade_commerce1_product_type
+  optional:
+    - upgrade_d7_field_instance
+    - upgrade_commerce1_product_type
+    - upgrade_commerce1_product_variation_product
+    - upgrade_commerce1_product_variation_product

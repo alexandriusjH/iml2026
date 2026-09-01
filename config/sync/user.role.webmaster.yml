@@ -1,0 +1,35 @@
+uuid: 24b011a9-3598-4750-9d43-a8cbeccaefae
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - block
+    - captcha
+    - contact
+    - node
+    - path
+    - pathauto
+    - search
+    - system
+    - taxonomy
+id: webmaster
+label: webmaster
+weight: 0
+is_admin: null
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access site-wide contact form'
+  - 'administer blocks'
+  - 'administer nodes'
+  - 'administer pathauto'
+  - 'administer taxonomy'
+  - 'administer url aliases'
+  - 'create url aliases'
+  - 'edit own page content'
+  - 'notify of path changes'
+  - 'search content'
+  - 'skip CAPTCHA'
+  - 'view the administration theme'

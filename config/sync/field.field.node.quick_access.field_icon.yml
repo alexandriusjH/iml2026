@@ -1,0 +1,19 @@
+uuid: 7565f8b4-6f57-4d9d-921c-e5ba73240cd7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_icon
+    - node.type.quick_access
+id: node.quick_access.field_icon
+field_name: field_icon
+entity_type: node
+bundle: quick_access
+label: Icono
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

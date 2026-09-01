@@ -1,0 +1,21 @@
+uuid: 1095591c-014f-4849-851f-5a5016f58720
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tiempo_respuesta
+    - node.type.tramite
+  module:
+    - options
+id: node.tramite.field_tiempo_respuesta
+field_name: field_tiempo_respuesta
+entity_type: node
+bundle: tramite
+label: 'Tiempo de respuesta'
+description: 'Plazo estimado para la atención del trámite (por ejemplo: 48 horas, 15 días hábiles).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

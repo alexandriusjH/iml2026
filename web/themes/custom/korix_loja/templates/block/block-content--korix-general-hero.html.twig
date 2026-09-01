@@ -1,0 +1,32 @@
+{#
+  Korix — Hero general.
+  Contenido completamente administrado por Drupal.
+#}
+
+<article{{ attributes.addClass('korix-general-hero-block', 'contextual-region') }}
+  {% if korix_general_hero_bg %}
+    style="--korix-general-hero-bg:url('{{ korix_general_hero_bg|escape('html_attr') }}');"
+  {% endif %}
+>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="korix-general-hero-block__shade" aria-hidden="true"></div>
+
+  <div class="korix-general-hero-block__content">
+
+    {% if content.field_korix_title|render|trim %}
+      <h1 class="korix-general-hero-block__title">
+        {{ content.field_korix_title|render|striptags|trim }}
+      </h1>
+    {% endif %}
+
+    {% if content.field_korix_description|render|trim %}
+      <p class="korix-general-hero-block__description">
+        {{ content.field_korix_description|render|striptags|trim }}
+      </p>
+    {% endif %}
+
+  </div>
+
+</article>

@@ -1,0 +1,57 @@
+uuid: db1da2b4-f603-4035-971e-45238494ab46
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.featured
+    - field.field.node.korix_authority.field_korix_authority_role
+    - field.field.node.korix_authority.field_korix_description
+    - field.field.node.korix_authority.field_korix_email
+    - field.field.node.korix_authority.field_korix_image
+    - field.field.node.korix_authority.field_korix_office_link
+    - field.field.node.korix_authority.field_korix_order
+    - field.field.node.korix_authority.field_korix_period
+    - field.field.node.korix_authority.field_korix_phone
+    - field.field.node.korix_authority.field_korix_position
+    - field.field.node.korix_authority.field_korix_profile_link
+    - field.field.node.korix_authority.field_korix_schedule
+    - node.type.korix_authority
+  module:
+    - user
+id: node.korix_authority.featured
+targetEntityType: node
+bundle: korix_authority
+mode: featured
+content:
+  field_korix_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_position:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_korix_authority_role: true
+  field_korix_description: true
+  field_korix_email: true
+  field_korix_office_link: true
+  field_korix_order: true
+  field_korix_period: true
+  field_korix_phone: true
+  field_korix_profile_link: true
+  field_korix_schedule: true

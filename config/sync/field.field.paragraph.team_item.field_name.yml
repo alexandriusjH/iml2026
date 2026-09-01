@@ -1,0 +1,21 @@
+uuid: a25b33c7-1496-4714-9bc4-2c938e93d50b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_name
+    - paragraphs.paragraphs_type.team_item
+_core:
+  default_config_hash: e8dR0RKX6OcHNCG1A8ua98G_zXo84EPR3ZYHiS9UU6M
+id: paragraph.team_item.field_name
+field_name: field_name
+entity_type: paragraph
+bundle: team_item
+label: Nombre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

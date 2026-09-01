@@ -1,0 +1,116 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Empresa municipal.
+ *
+ * Drupal administra:
+ * - nombre
+ * - logo
+ * - enlace
+ * - gradiente
+ * - orden
+ */
+#}
+
+
+{% set empresa_url =
+  node.field_link is not empty
+    ? node.field_link.0.url
+    : path(
+        'entity.node.canonical',
+        {'node': node.id}
+      )
+%}
+
+
+{% set empresa_gradient =
+  node.field_empresa_gradient.value
+    |default(
+      'linear-gradient(135deg,#1769f4,#5ac8fa)'
+    )
+%}
+
+
+<article
+  {{ attributes.addClass(
+    'empresa-card'
+  ) }}
+>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+
+  <a
+    href="{{ empresa_url }}"
+    class="empresa-card__link"
+  >
+
+    <div
+      class="empresa-card__surface"
+      style="background: {{ empresa_gradient }};"
+    >
+
+
+      {% if node.field_image is not empty %}
+
+        {% set logo_uri =
+          node.field_image.entity.fileuri
+        %}
+
+        {% set logo_url =
+          file_url(logo_uri)
+        %}
+
+        <img
+          src="{{ logo_url }}"
+          alt="{{ node.field_image.alt|default(node.label) }}"
+          class="empresa-card__logo"
+          loading="lazy"
+        >
+
+
+      {% else %}
+
+        <span class="empresa-card__name">
+          {{ node.label }}
+        </span>
+
+      {% endif %}
+
+
+      <span
+        class="empresa-card__arrow"
+        aria-hidden="true"
+      >
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line
+            x1="5"
+            y1="12"
+            x2="19"
+            y2="12"
+          />
+
+          <polyline
+            points="12 5 19 12 12 19"
+          />
+        </svg>
+
+      </span>
+
+    </div>
+
+  </a>
+
+</article>

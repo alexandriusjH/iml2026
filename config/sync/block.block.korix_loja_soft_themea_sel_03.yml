@@ -1,0 +1,25 @@
+uuid: 6157cc05-4884-454e-94f6-3a62b9afcb8d
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:13d979dc-9af5-4a9a-ad58-7d9626f4d579'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_sel_03
+theme: korix_loja
+region: content
+weight: 2
+provider: null
+plugin: 'block_content:13d979dc-9af5-4a9a-ad58-7d9626f4d579'
+settings:
+  id: 'block_content:13d979dc-9af5-4a9a-ad58-7d9626f4d579'
+  label: 'Servicio en línea: Documentos Digitales'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

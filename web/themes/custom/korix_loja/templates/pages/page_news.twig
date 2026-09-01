@@ -1,0 +1,21 @@
+{#
+  Región: News
+  Noticias editables desde Drupal.
+  El tema controla la apariencia del carrusel.
+#}
+
+{% if page.news %}
+
+<div class="block block--news">
+  <div class="news-section">
+    <div class="container">
+
+      <div class="news-carousel owl-carousel owl-theme">
+        {{ page.news }}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endif %}

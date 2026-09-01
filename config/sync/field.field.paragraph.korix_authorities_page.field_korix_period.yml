@@ -1,0 +1,19 @@
+uuid: 4cecfeec-e47a-4b4e-bcc0-2356bf9e2274
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_period
+    - paragraphs.paragraphs_type.korix_authorities_page
+id: paragraph.korix_authorities_page.field_korix_period
+field_name: field_korix_period
+entity_type: paragraph
+bundle: korix_authorities_page
+label: 'Período (etiqueta)'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

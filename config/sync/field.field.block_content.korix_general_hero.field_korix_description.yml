@@ -1,0 +1,19 @@
+uuid: 638ae301-169d-4867-8893-373fa4118103
+langcode: es
+status: true
+dependencies:
+  config:
+    - block_content.type.korix_general_hero
+    - field.storage.block_content.field_korix_description
+id: block_content.korix_general_hero.field_korix_description
+field_name: field_korix_description
+entity_type: block_content
+bundle: korix_general_hero
+label: Subtítulo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

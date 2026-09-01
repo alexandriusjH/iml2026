@@ -1,0 +1,22 @@
+uuid: a561c923-3fbd-49a3-8f53-21b1e3f2c8e5
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_dept_about
+    - taxonomy.vocabulary.departamentos
+  module:
+    - text
+id: taxonomy_term.departamentos.field_korix_dept_about
+field_name: field_korix_dept_about
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Descripción general'
+description: 'Descripción amplia del departamento para la sección "Información general".'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

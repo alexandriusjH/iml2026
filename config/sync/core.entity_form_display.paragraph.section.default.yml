@@ -1,0 +1,16 @@
+uuid: 9827304a-f9d2-4af6-b546-c52add233f77
+langcode: es
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.section
+_core:
+  default_config_hash: dcD3_lNyLE9NOk3Nw2IlYZ7LiYU4MqL83j-_tzliKdM
+id: paragraph.section.default
+targetEntityType: paragraph
+bundle: section
+mode: default
+content: {  }
+hidden:
+  created: true
+  status: true

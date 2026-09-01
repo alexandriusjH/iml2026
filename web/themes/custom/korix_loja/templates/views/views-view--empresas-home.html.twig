@@ -1,0 +1,63 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * View: empresas_home
+ *
+ * Empresas municipales.
+ */
+#}
+
+<section
+  class="korix-section korix-empresas"
+  aria-label="{{ 'Empresas municipales'|t }}"
+>
+
+  <div class="korix-empresas__panel">
+
+    <div class="korix-section__header">
+
+      <div class="korix-section__heading">
+
+        <span
+          class="korix-section__title-bar"
+          aria-hidden="true"
+        ></span>
+
+        <div>
+
+          <h2 class="korix-section__title">
+            {{ 'Empresas municipales'|t }}
+          </h2>
+
+          <p class="korix-section__subtitle">
+            {{ 'Conoce las empresas e instituciones que trabajan por Loja.'|t }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    {% if rows %}
+
+      <div class="empresas-grid empresas-carousel owl-carousel owl-theme">
+        {{ rows }}
+      </div>
+
+    {% endif %}
+
+
+    {% if empty %}
+
+      <div class="korix-view-empty">
+        {{ empty }}
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>

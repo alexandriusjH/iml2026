@@ -1,0 +1,19 @@
+uuid: 2be07061-9ec2-4703-b478-c76f4a600731
+langcode: en
+status: true
+dependencies: {  }
+id: place2pay_ec
+label: place2pay_ec
+weight: null
+plugin: manual
+configuration:
+  display_label: Manual
+  mode: n/a
+  payment_method_types:
+    - credit_card
+  collect_billing_information: true
+  instructions:
+    value: ''
+    format: plain_text
+conditions: {  }
+conditionOperator: AND

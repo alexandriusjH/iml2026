@@ -1,0 +1,9 @@
+uuid: 7d784f3f-6da2-4ee3-a036-e4ca95bd64fc
+langcode: es
+status: true
+dependencies: {  }
+name: null
+vid: categorias_tramites
+description: 'Categorías generales utilizadas para clasificar los trámites de la Guía de trámites.'
+weight: 0
+new_revision: false

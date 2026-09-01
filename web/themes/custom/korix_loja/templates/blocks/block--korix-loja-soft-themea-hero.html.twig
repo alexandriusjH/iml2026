@@ -1,0 +1,52 @@
+{#
+/**
+ * @file
+ * Korix Loja - Hero Slider.
+ *
+ * Autor: Alexander Herrera
+ * Marca: Korix
+ */
+#}
+
+<section
+  class="korix-hero"
+  aria-label="{{ 'Información destacada'|t }}"
+>
+
+  <div class="hero-slider">
+
+    {{ content }}
+
+    <div class="hero-navigation">
+
+      <div class="hero-counter">
+        <span class="hero-counter-current">01</span>
+        <span class="hero-counter-separator">/</span>
+        <span class="hero-counter-total">04</span>
+      </div>
+
+      <div class="hero-arrows">
+
+        <button
+          type="button"
+          class="hero-arrow hero-arrow-prev"
+          aria-label="{{ 'Anterior'|t }}"
+        >
+          ←
+        </button>
+
+        <button
+          type="button"
+          class="hero-arrow hero-arrow-next"
+          aria-label="{{ 'Siguiente'|t }}"
+        >
+          →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

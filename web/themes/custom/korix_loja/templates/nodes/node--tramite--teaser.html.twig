@@ -1,0 +1,90 @@
+{#
+  @file
+  Tarjeta de un trámite dentro de la guía de trámites (/tramites).
+
+  Campos administrables desde Drupal:
+  - field_icon        icono (clases Bootstrap Icons)
+  - field_color       color de acento (Azul, Verde, Morado, Naranja)
+  - field_korix_dept  departamento responsable (taxonomía)
+  - field_description descripción breve
+  - field_modalidad   En línea / Presencial / Mixta
+  - field_costo       Gratuito / Con costo
+  - field_tiempo_respuesta
+#}
+{% set icono = node.field_icon.value ? node.field_icon.value : 'bi bi-file-earmark-text' %}
+{% set presets_color = {
+  'blue': '#075bd8',
+  'green': '#1a9e5c',
+  'purple': '#7c5cff',
+  'orange': '#f06a2a',
+} %}
+{% set color = node.field_color.value|default('blue') %}
+{% set modalidad_descripciones = node.field_modalidad.fieldDefinition.getSetting('allowed_values') %}
+{% set costo_descripciones = node.field_costo.fieldDefinition.getSetting('allowed_values') %}
+{% set modalidad = node.field_modalidad.value|default('') %}
+{% set costo = node.field_costo.value|default('') %}
+{% set tiempo = node.field_tiempo_respuesta.value|default('') %}
+
+<article{{ attributes.addClass('tramite-card') }}
+  data-accent="{{ color }}">
+
+  <div class="tramite-card-icon"
+       style="--tramite-accent: {{ presets_color[color]|default(presets_color['blue']) }}">
+    <i class="{{ icono }}"></i>
+  </div>
+
+  <div class="tramite-card-main">
+
+    <h2 class="tramite-card-title">
+      <a href="{{ url }}">{{ node.label }}</a>
+    </h2>
+
+    {% if content.field_korix_dept|render|trim %}
+      <div class="tramite-card-department">
+        {{ content.field_korix_dept }}
+      </div>
+    {% endif %}
+
+    {% if node.field_description.value %}
+      <div class="tramite-card-description">
+        {{ node.field_description.value }}
+      </div>
+    {% endif %}
+
+  </div>
+
+  {% if modalidad or costo or tiempo %}
+    <div class="tramite-card-meta">
+
+      {% if modalidad %}
+        <div class="tramite-meta-item tramite-modalidad">
+          <i class="bi bi-check-circle"></i>
+          <span>{{ modalidad_descripciones[modalidad] ?? modalidad }}</span>
+        </div>
+      {% endif %}
+
+      {% if costo %}
+        <div class="tramite-meta-item">
+          <i class="bi bi-coin"></i>
+          <span>{{ costo_descripciones[costo] ?? costo }}</span>
+        </div>
+      {% endif %}
+
+      {% if tiempo %}
+        <div class="tramite-meta-item">
+          <i class="bi bi-clock"></i>
+          <span>{{ tiempo }}</span>
+        </div>
+      {% endif %}
+
+    </div>
+  {% endif %}
+
+  <div class="tramite-card-action">
+    <a href="{{ url }}">
+      Ver trámite
+      <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+
+</article>

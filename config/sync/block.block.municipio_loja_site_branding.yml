@@ -1,0 +1,25 @@
+uuid: 723ff91f-34fa-425c-80d8-188ea9154958
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: Zme0YeHWtNEomyXyQpufkBdGhFJDaTEH4Uh50kCG3vk
+id: municipio_loja_site_branding
+theme: municipio_loja
+region: header
+weight: -7
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

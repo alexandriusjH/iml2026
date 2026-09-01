@@ -1,0 +1,45 @@
+uuid: caa8a0ec-a87e-4611-b9bc-4d91affb39bb
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_view
+    - paragraphs.paragraphs_type.project
+  module:
+    - viewsreference
+_core:
+  default_config_hash: iI8KBjGeuzEa6q6Y0J22qk7cIH1R4KmexwKymvmimZs
+id: paragraph.project.field_view
+field_name: field_view
+entity_type: paragraph
+bundle: project
+label: Ver
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    target_uuid: 1816d001-9ed9-402a-9656-daf218497151
+    display_id: default
+    data: null
+    options:
+      title: 0
+      argument: ''
+    argument: null
+    title: 0
+default_value_callback: ''
+settings:
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+  plugin_types:
+    default: default
+  preselect_views:
+    project_carousel: project_carousel
+    project_grid: project_grid
+    project_masonry: project_masonry
+  enabled_settings:
+    argument: argument
+    title: '1'
+field_type: viewsreference

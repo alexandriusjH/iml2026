@@ -1,0 +1,38 @@
+uuid: afd66ca3-ff85-4566-9aba-90e2a971a19b
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_general_hero_image
+    - node.type.page
+  module:
+    - image
+id: node.page.field_general_hero_image
+field_name: field_general_hero_image
+entity_type: node
+bundle: page
+label: 'Imagen del Hero general'
+description: 'Imagen de fondo utilizada por el molde general Korix.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: korix/general-hero
+  file_extensions: 'png gif jpg jpeg webp'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

@@ -1,0 +1,23 @@
+uuid: 8a570383-a3aa-4407-9927-b120b959543d
+langcode: en
+status: false
+dependencies:
+  module:
+    - search
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: PLAuPPRB8BKBcYqyfeliR5pmJKgTJfjq5hdsR7JtG8g
+id: municipio_loja_search_form_wide
+theme: municipio_loja
+region: topbar
+weight: -7
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

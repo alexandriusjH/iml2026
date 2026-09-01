@@ -1,0 +1,23 @@
+uuid: 0ca826b8-a697-470c-82e5-f75859b42233
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_order
+    - node.type.quick_access
+id: node.quick_access.field_order
+field_name: field_order
+entity_type: node
+bundle: quick_access
+label: Orden
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

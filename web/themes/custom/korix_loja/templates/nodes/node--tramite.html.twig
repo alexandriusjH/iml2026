@@ -1,0 +1,182 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Tarjeta de trámite.
+ */
+#}
+
+{% set tramite_color =
+  node.field_color.value|default('blue')
+%}
+
+{% set tramite_icon =
+  node.field_icon.value|default('document')
+%}
+
+{% set tramite_url =
+  node.field_link is not empty
+    ? node.field_link.0.url
+    : path('entity.node.canonical', {'node': node.id})
+%}
+
+
+<article
+  {{ attributes.addClass(
+    'tramite-card',
+    'tramite-card--' ~ tramite_color
+  ) }}
+>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+
+  <div
+    class="
+      tramite-card__icon
+      tramite-card__icon--{{ tramite_color }}
+    "
+  >
+
+    {% if tramite_icon == 'building' %}
+
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 21h18"/>
+        <path d="M6 21V9l6-4 6 4v12"/>
+        <path d="M9 21v-6h6v6"/>
+      </svg>
+
+    {% elseif tramite_icon == 'construction' %}
+
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 20h16"/>
+        <path d="M6 20V8h12v12"/>
+        <path d="M8 8l4-4 4 4"/>
+        <path d="M10 12h4"/>
+      </svg>
+
+    {% elseif tramite_icon == 'map' %}
+
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="1 6 8 2 16 6 23 2 23 18 16 22 8 18 1 22 1 6"/>
+        <line x1="8" y1="2" x2="8" y2="18"/>
+        <line x1="16" y1="6" x2="16" y2="22"/>
+      </svg>
+
+    {% else %}
+
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="14" y2="17"/>
+      </svg>
+
+    {% endif %}
+
+  </div>
+
+
+  <div class="tramite-card__content">
+
+    {% if label %}
+
+      <h3
+        {{ title_attributes.addClass(
+          'tramite-card__title'
+        ) }}
+      >
+        {{ label }}
+      </h3>
+
+    {% endif %}
+
+
+    {% if node.field_description is not empty %}
+
+      <p class="tramite-card__description">
+        {{ node.field_description.value }}
+      </p>
+
+    {% endif %}
+
+  </div>
+
+
+  <a
+    href="{{ tramite_url }}"
+    class="tramite-card__link"
+    aria-label="{{ 'Ver trámite'|t }} {{ label }}"
+  >
+
+    <span>
+      {{ 'Ver trámite'|t }}
+    </span>
+
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <line
+        x1="5"
+        y1="12"
+        x2="19"
+        y2="12"
+      />
+
+      <polyline
+        points="12 5 19 12 12 19"
+      />
+    </svg>
+
+  </a>
+
+</article>

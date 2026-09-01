@@ -1,0 +1,17 @@
+uuid: e20dd499-2522-4a04-af0b-1d8301a947e4
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: 8CHHpmVkK-0UJwSSUxUr8SqjIOVKzOr0LrvuExUl7GE
+id: post_type_gallery
+label: 'Post type - gallery'
+icon_uuid: null
+icon_default: null
+description: 'For blog'
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

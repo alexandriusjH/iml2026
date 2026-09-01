@@ -1,0 +1,25 @@
+uuid: 7dd89f60-1b03-4b94-a62f-b71fe94920e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_order
+    - node.type.korix_commission
+id: node.korix_commission.field_korix_order
+field_name: field_korix_order
+entity_type: node
+bundle: korix_commission
+label: Orden
+description: ''
+required: true
+translatable: true
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

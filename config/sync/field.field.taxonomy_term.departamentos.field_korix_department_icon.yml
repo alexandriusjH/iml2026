@@ -1,0 +1,23 @@
+uuid: 8f7d295a-ca9c-49bf-a4e2-e692e68dd7db
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_korix_department_icon
+    - taxonomy.vocabulary.departamentos
+  module:
+    - options
+id: taxonomy_term.departamentos.field_korix_department_icon
+field_name: field_korix_department_icon
+entity_type: taxonomy_term
+bundle: departamentos
+label: 'Icono del departamento'
+description: 'Seleccione el icono que representará al departamento.'
+required: false
+translatable: true
+default_value:
+  -
+    value: building
+default_value_callback: ''
+settings: {  }
+field_type: list_string

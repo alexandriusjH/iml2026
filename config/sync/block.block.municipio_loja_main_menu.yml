@@ -1,0 +1,27 @@
+uuid: 85c1fcaf-1556-410d-817d-71fb539814d2
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - municipio_loja
+_core:
+  default_config_hash: d8EMlUe8K5NYb53WfSCeNcOWvHAxvyjFPR_Bf5dryqA
+id: municipio_loja_main_menu
+theme: municipio_loja
+region: primary_menu
+weight: -6
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: true
+visibility: {  }

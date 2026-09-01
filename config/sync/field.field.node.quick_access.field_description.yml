@@ -1,0 +1,19 @@
+uuid: 29ef3747-4b71-4d9e-a141-6fea8291a496
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_description
+    - node.type.quick_access
+id: node.quick_access.field_description
+field_name: field_description
+entity_type: node
+bundle: quick_access
+label: Descripción
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

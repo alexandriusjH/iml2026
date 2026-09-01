@@ -1,0 +1,35 @@
+uuid: b0bf7c66-581c-4dde-91e3-3f508ad00484
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.impuesto_pv
+  module:
+    - commerce_price
+id: commerce_product_variation.impuesto_pv.default
+targetEntityType: commerce_product_variation
+bundle: impuesto_pv
+mode: default
+content:
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  product_id: true
+  sku: true
+  title: true

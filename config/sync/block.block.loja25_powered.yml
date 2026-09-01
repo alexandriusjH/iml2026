@@ -1,0 +1,22 @@
+uuid: e09ef247-b291-42eb-a8f0-72057014d250
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: JyqcTw7oc23dk0M6PRHPIziwK2mAdawwYOEvKlalPGM
+id: loja25_powered
+theme: loja25
+region: footer_fifth
+weight: -7
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

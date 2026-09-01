@@ -1,0 +1,21 @@
+uuid: a0b2871a-1f2b-42c6-89f5-f73c71978606
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hilite_black
+    - paragraphs.paragraphs_type.testimonial
+_core:
+  default_config_hash: r9_ho0_mUI0x4QRqPXBiCfVMzvpjdWPnfQpWUL5hlUI
+id: paragraph.testimonial.field_hilite_black
+field_name: field_hilite_black
+entity_type: paragraph
+bundle: testimonial
+label: 'Hilite black'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,30 @@
+uuid: 8018f202-b72f-4c88-9f16-07926aac2cb0
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project.field_view
+    - paragraphs.paragraphs_type.project
+  module:
+    - viewsreference
+_core:
+  default_config_hash: 7cOubTklKWfQsuZjmMNoAE9YIvf8l8rWaVsKaRX5qZE
+id: paragraph.project.default
+targetEntityType: paragraph
+bundle: project
+mode: default
+content:
+  field_view:
+    type: viewsreference_formatter
+    label: hidden
+    settings:
+      plugin_types:
+        default: default
+        page: '0'
+        block: '0'
+        feed: '0'
+        embed: '0'
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

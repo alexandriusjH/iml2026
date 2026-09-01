@@ -1,0 +1,14 @@
+uuid: 0088952c-1efc-4974-8fb1-5cc98cca45e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.cabildo
+  module:
+    - user
+id: user_add_role_action.cabildo
+label: 'Add the cabildo role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: cabildo

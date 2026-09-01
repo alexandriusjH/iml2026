@@ -1,0 +1,38 @@
+uuid: 08acdb89-52f4-4594-abde-16751ec603ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_image
+    - node.type.empresa_municipal
+  module:
+    - image
+id: node.empresa_municipal.field_image
+field_name: field_image
+entity_type: node
+bundle: empresa_municipal
+label: Logo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: korix/empresas
+  file_extensions: 'png jpg jpeg webp svg'
+  max_filesize: ''
+  max_resolution: ''
+  min_resolution: ''
+  alt_field: true
+  alt_field_required: false
+  title_field: false
+  title_field_required: false
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+field_type: image

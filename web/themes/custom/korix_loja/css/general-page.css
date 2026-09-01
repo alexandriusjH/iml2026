@@ -1,0 +1,3066 @@
+/* ============================================================
+   KORIX LOJA
+   Plantilla general reutilizable
+   ============================================================ */
+
+.korix-general-page {
+  background: #f5f8fc;
+  color: #102447;
+}
+
+.korix-general-page .korix-container {
+  width: min(100% - 32px, 1280px);
+  margin-inline: auto;
+}
+
+.korix-general-page__breadcrumb {
+  padding: 18px 0 12px;
+  background: #f5f8fc;
+}
+
+.korix-general-page__breadcrumb .breadcrumb {
+  margin: 0;
+  font-size: 14px;
+}
+
+.korix-general-page__hero {
+  margin: 0 auto;
+  width: min(100% - 32px, 1280px);
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255,255,255,.12), transparent 26%),
+    radial-gradient(circle at 90% 75%, rgba(255,255,255,.08), transparent 20%),
+    linear-gradient(120deg, #0c4fc9 0%, #1670df 55%, #24a4dd 100%);
+  box-shadow: 0 18px 45px rgba(15, 42, 85, .12);
+}
+
+.korix-general-page__hero > .korix-container {
+  width: 100%;
+  padding: 42px 52px;
+}
+
+.korix-general-page__title h1,
+.korix-general-page__title .page-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+
+.korix-general-page__help {
+  margin-top: 24px;
+}
+
+.korix-general-page__main {
+  padding: 22px 0 56px;
+}
+
+.korix-general-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 22px;
+  align-items: start;
+}
+
+.korix-general-page__layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.korix-general-page__content {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #dce6f2;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 35px rgba(15, 42, 85, .06);
+}
+
+.korix-general-page__content h2,
+.korix-general-page__content h3 {
+  position: relative;
+  margin-top: 0;
+  color: #102447;
+}
+
+.korix-general-page__content h2 {
+  padding-left: 18px;
+}
+
+.korix-general-page__content h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .12em;
+  width: 4px;
+  height: 1.1em;
+  border-radius: 999px;
+  background: #1767e8;
+}
+
+.korix-general-page__content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.korix-general-page__content table {
+  width: 100%;
+  max-width: 100%;
+}
+
+.korix-general-page__content a {
+  color: #0e62df;
+}
+
+.korix-general-page__sidebar {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.korix-general-page__sidebar > * {
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-page__sidebar h2,
+.korix-general-page__sidebar h3 {
+  position: relative;
+  margin: 0 0 16px;
+  padding-left: 14px;
+  color: #102447;
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+.korix-general-page__sidebar h2::before,
+.korix-general-page__sidebar h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .08em;
+  width: 4px;
+  height: 1.15em;
+  border-radius: 999px;
+  background: #1767e8;
+}
+
+/* Listados del sidebar: pequeñas cards reutilizables. */
+.korix-general-page__sidebar ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.korix-general-page__sidebar li {
+  margin: 0;
+}
+
+.korix-general-page__sidebar li > a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #dce6f2;
+  border-radius: 12px;
+  background: #fff;
+  color: #19345d;
+  text-decoration: none;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.korix-general-page__sidebar li > a:hover {
+  transform: translateY(-2px);
+  border-color: #8ab7f4;
+  box-shadow: 0 8px 18px rgba(23, 103, 232, .09);
+}
+
+/* Botones generados por bloques/Views dentro del sidebar. */
+.korix-general-page__sidebar .button,
+.korix-general-page__sidebar .btn,
+.korix-general-page__sidebar .more-link a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #1767e8;
+  border-radius: 11px;
+  background: #1767e8;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.korix-general-page__sidebar .more-link {
+  margin-top: 12px;
+  text-align: center;
+}
+
+@media (max-width: 980px) {
+  .korix-general-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .korix-general-page__sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .korix-general-page .korix-container,
+  .korix-general-page__hero {
+    width: min(100% - 20px, 1280px);
+  }
+
+  .korix-general-page__hero {
+    min-height: 155px;
+    border-radius: 16px;
+  }
+
+  .korix-general-page__hero > .korix-container {
+    padding: 30px 22px;
+  }
+
+  .korix-general-page__main {
+    padding-bottom: 34px;
+  }
+
+  .korix-general-page__content {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .korix-general-page__sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Breadcrumb exclusivo de la plantilla general Korix */
+.korix-general-page__breadcrumb ol,
+.korix-general-page__breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.korix-general-page__breadcrumb li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.korix-general-page__breadcrumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+  color: #8da0ba;
+}
+
+.korix-general-page__breadcrumb a {
+  color: #315b92;
+  text-decoration: none;
+}
+
+.korix-general-page__breadcrumb a:hover {
+  color: #1767e8;
+}
+
+/* ============================================================
+   Sidebar general Korix
+   Solo afecta a la plantilla general.
+   ============================================================ */
+
+.korix-general-page__services,
+.korix-general-page__sidebar-extra {
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-page__sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.korix-general-page__sidebar-heading h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.05rem;
+  color: #102447;
+}
+
+.korix-general-page__sidebar-heading h2::before {
+  display: none;
+}
+
+.korix-general-page__sidebar-line {
+  width: 4px;
+  height: 22px;
+  flex: 0 0 4px;
+  border-radius: 999px;
+  background: #1767e8;
+}
+
+.korix-general-page__services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Cada bloque Drupal se comporta como card pequeña. */
+.korix-general-page__services-grid > * {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid #dce6f2;
+  border-radius: 13px;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.korix-general-page__services-grid > *:hover {
+  transform: translateY(-2px);
+  border-color: #8ab7f4;
+  box-shadow: 0 8px 18px rgba(23, 103, 232, .09);
+}
+
+.korix-general-page__services-grid img,
+.korix-general-page__services-grid svg {
+  max-width: 42px;
+  max-height: 42px;
+}
+
+.korix-general-page__services-grid a {
+  text-decoration: none;
+}
+
+/* Convocatorias y cualquier bloque real colocado en sidebar. */
+.korix-general-page__sidebar-extra {
+  margin-top: 0;
+}
+
+.korix-general-page__sidebar-extra > * {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .korix-general-page__services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   SERVICIOS EN LÍNEA
+   Presentación compacta exclusiva del sidebar general.
+   ============================================================ */
+
+.korix-general-page__layout {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.korix-general-page__sidebar {
+  width: 100%;
+  max-width: 360px;
+  justify-self: end;
+}
+
+.korix-general-services-sidebar {
+  width: 100%;
+}
+
+.korix-general-services-sidebar__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Rows reales de Drupal Views. */
+.korix-general-services-sidebar__grid .views-row {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Moldes de servicio existentes dentro de la variante compacta. */
+.korix-general-services-sidebar__grid article,
+.korix-general-services-sidebar__grid .service-card,
+.korix-general-services-sidebar__grid .servicio-card {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 116px;
+  margin: 0;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #dce6f2;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: none;
+  text-align: center;
+  overflow: hidden;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.korix-general-services-sidebar__grid article:hover,
+.korix-general-services-sidebar__grid .service-card:hover,
+.korix-general-services-sidebar__grid .servicio-card:hover {
+  transform: translateY(-2px);
+  border-color: #8ab7f4;
+  box-shadow: 0 8px 18px rgba(23, 103, 232, .09);
+}
+
+.korix-general-services-sidebar__grid img,
+.korix-general-services-sidebar__grid svg {
+  width: auto;
+  max-width: 42px;
+  max-height: 42px;
+}
+
+.korix-general-services-sidebar__grid h2,
+.korix-general-services-sidebar__grid h3,
+.korix-general-services-sidebar__grid h4,
+.korix-general-services-sidebar__grid a,
+.korix-general-services-sidebar__grid p {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.korix-general-services-sidebar__grid a {
+  text-decoration: none;
+}
+
+/* Botón real producido por Drupal Views. */
+.korix-general-services-sidebar__more {
+  margin-top: 10px;
+}
+
+.korix-general-services-sidebar__more .more-link {
+  margin: 0;
+}
+
+.korix-general-services-sidebar__more .more-link a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid #bcd3f5;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #1767e8;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+.korix-general-services-sidebar__more .more-link a:hover {
+  background: #1767e8;
+  border-color: #1767e8;
+  color: #fff;
+}
+
+@media (max-width: 980px) {
+  .korix-general-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .korix-general-page__sidebar {
+    max-width: none;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 520px) {
+  .korix-general-services-sidebar__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   FIX DEFINITIVO — Servicios del sidebar general.
+   El grid debe aplicarse al wrapper real generado por Views.
+   ============================================================ */
+
+.korix-general-services-sidebar__grid {
+  display: block;
+  width: 100%;
+}
+
+.korix-general-services-sidebar__grid .views-view-unformatted {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.korix-general-services-sidebar__grid .views-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.korix-general-services-sidebar__grid .views-row > * {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.korix-general-services-sidebar__grid .servicio-card-wrapper {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.korix-general-services-sidebar__grid .servicio-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 150px;
+  padding: 14px 10px 12px;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 9px;
+  flex-basis: 48px;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__title {
+  width: 100%;
+  margin-bottom: 5px;
+  font-size: 14px;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__description {
+  width: 100%;
+  margin-bottom: 9px;
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__arrow {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+}
+
+@media (max-width: 520px) {
+  .korix-general-services-sidebar__grid .views-view-unformatted {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   FIX GRID — Sidebar Servicios
+   Solo plantilla general Korix.
+   ============================================================ */
+
+.korix-general-services-sidebar__grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+/* Los wrappers técnicos de Drupal no deben crear columnas propias. */
+.korix-general-services-sidebar__grid > .views-element-container,
+.korix-general-services-sidebar__grid > .view,
+.korix-general-services-sidebar__grid > .view-content,
+.korix-general-services-sidebar__grid > .views-view-unformatted,
+.korix-general-services-sidebar__grid .views-element-container,
+.korix-general-services-sidebar__grid .view,
+.korix-general-services-sidebar__grid .view-content,
+.korix-general-services-sidebar__grid .views-view-unformatted {
+  display: contents !important;
+}
+
+/* Cada resultado real de Drupal ocupa una celda del grid. */
+.korix-general-services-sidebar__grid .views-row {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card-wrapper {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 150px !important;
+}
+
+/* Botón inferior ocupando ambas columnas. */
+.korix-general-services-sidebar__more {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+  .korix-general-services-sidebar__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============================================================
+   KORIX LOJA
+   Servicios en línea — sidebar general
+   Referencia: lista vertical compacta.
+   ============================================================ */
+
+.korix-general-services-sidebar__grid {
+  display: block !important;
+  width: 100% !important;
+}
+
+.korix-general-services-sidebar__grid .views-element-container,
+.korix-general-services-sidebar__grid .view,
+.korix-general-services-sidebar__grid .view-content,
+.korix-general-services-sidebar__grid .views-view-unformatted {
+  display: block !important;
+  width: 100% !important;
+}
+
+.korix-general-services-sidebar__grid .views-row {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 8px !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card-wrapper {
+  display: block !important;
+  width: 100% !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card {
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) 28px !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  width: 100% !important;
+  min-height: 58px !important;
+  padding: 8px 10px !important;
+
+  border: 1px solid #dce6f2 !important;
+  border-radius: 11px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+
+  text-align: left !important;
+  overflow: hidden !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card:hover {
+  transform: translateY(-1px) !important;
+  border-color: #9fc2f3 !important;
+  box-shadow: 0 6px 14px rgba(23, 103, 232, .07) !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__icon {
+  display: grid !important;
+  place-items: center !important;
+
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  flex: none !important;
+
+  border-radius: 10px !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__icon svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__content {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__title {
+  width: 100% !important;
+  margin: 0 !important;
+
+  color: #102447 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+
+  text-align: left !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__description {
+  display: none !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__arrow {
+  display: grid !important;
+  place-items: center !important;
+
+  position: static !important;
+  inset: auto !important;
+
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #1767e8 !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__arrow svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+/* Botón inferior como en la referencia. */
+.korix-general-services-sidebar__more {
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+
+.korix-general-services-sidebar__more .more-link {
+  margin: 0 !important;
+}
+
+.korix-general-services-sidebar__more .more-link a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+
+  border: 1px solid #bdd3f1 !important;
+  border-radius: 10px !important;
+  background: #f7faff !important;
+
+  color: #1767e8 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.korix-general-services-sidebar__more .more-link a:hover {
+  background: #1767e8 !important;
+  border-color: #1767e8 !important;
+  color: #fff !important;
+}
+
+/* ============================================================
+   CONVOCATORIAS — sidebar general Korix
+   ============================================================ */
+
+.korix-general-page__convocatorias {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-convocatorias {
+  display: grid;
+  gap: 8px;
+}
+
+.korix-general-convocatorias > article,
+.korix-general-convocatorias > .node,
+.korix-general-convocatorias > * {
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.korix-general-convocatorias h2,
+.korix-general-convocatorias h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.korix-general-convocatorias h2::before,
+.korix-general-convocatorias h3::before {
+  display: none;
+}
+
+.korix-general-convocatorias p {
+  margin: 4px 0 0;
+  color: #61728c;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.korix-general-convocatorias a {
+  color: #17345d;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more {
+  margin-top: 10px;
+}
+
+.korix-general-page__sidebar-more a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #bdd3f1;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #1767e8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more a:hover {
+  background: #1767e8;
+  border-color: #1767e8;
+  color: #fff;
+}
+
+/* ============================================================
+   CONVOCATORIAS — sidebar general Korix
+   ============================================================ */
+
+.korix-general-page__convocatorias {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-convocatorias {
+  display: grid;
+  gap: 8px;
+}
+
+.korix-general-convocatorias > article,
+.korix-general-convocatorias > .node,
+.korix-general-convocatorias > * {
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.korix-general-convocatorias h2,
+.korix-general-convocatorias h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.korix-general-convocatorias h2::before,
+.korix-general-convocatorias h3::before {
+  display: none;
+}
+
+.korix-general-convocatorias p {
+  margin: 4px 0 0;
+  color: #61728c;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.korix-general-convocatorias a {
+  color: #17345d;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more {
+  margin-top: 10px;
+}
+
+.korix-general-page__sidebar-more a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #bdd3f1;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #1767e8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more a:hover {
+  background: #1767e8;
+  border-color: #1767e8;
+  color: #fff;
+}
+
+/* ============================================================
+   CONVOCATORIAS — sidebar general Korix
+   ============================================================ */
+
+.korix-general-page__convocatorias {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-convocatorias {
+  display: grid;
+  gap: 8px;
+}
+
+.korix-general-convocatorias > article,
+.korix-general-convocatorias > .node,
+.korix-general-convocatorias > * {
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.korix-general-convocatorias h2,
+.korix-general-convocatorias h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.korix-general-convocatorias h2::before,
+.korix-general-convocatorias h3::before {
+  display: none;
+}
+
+.korix-general-convocatorias p {
+  margin: 4px 0 0;
+  color: #61728c;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.korix-general-convocatorias a {
+  color: #17345d;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more {
+  margin-top: 10px;
+}
+
+.korix-general-page__sidebar-more a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid #bdd3f1;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #1767e8;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.korix-general-page__sidebar-more a:hover {
+  background: #1767e8;
+  border-color: #1767e8;
+  color: #fff;
+}
+
+
+/* KORIX_GENERAL_CONVOCATORIAS_REFERENCE
+   Convocatorias — segundo bloque del sidebar general.
+   ============================================================ */
+
+.korix-general-page__convocatorias {
+  width: 100%;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+.korix-general-convocatorias {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.korix-general-convocatorias > * {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Cada convocatoria como fila compacta. */
+.korix-general-convocatorias article {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 11px 34px 11px 12px;
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.korix-general-convocatorias article:hover {
+  border-color: #9fc2f3;
+  box-shadow: 0 6px 14px rgba(23, 103, 232, .07);
+}
+
+/* Título compacto. */
+.korix-general-convocatorias article h2,
+.korix-general-convocatorias article h3 {
+  margin: 0;
+  padding: 0;
+  color: #18365f;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.korix-general-convocatorias article h2::before,
+.korix-general-convocatorias article h3::before {
+  display: none;
+}
+
+/* Texto secundario, si Drupal lo proporciona. */
+.korix-general-convocatorias article p {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: #667891;
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.korix-general-convocatorias article a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Flecha visual; no altera el enlace real del nodo. */
+.korix-general-convocatorias article::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: #1767e8;
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* El bloque general mantiene Servicios y Convocatorias separados. */
+.korix-general-page__services + .korix-general-page__convocatorias {
+  margin-top: 14px;
+}
+
+/* Evitar contenido administrativo o metadata visual innecesaria
+   dentro del teaser lateral. */
+.korix-general-convocatorias .links,
+.korix-general-convocatorias .node__links {
+  display: none;
+}
+
+
+/* ============================================================
+   KORIX LOJA
+   Proporciones finales del layout general según referencia.
+   ============================================================ */
+
+.korix-general-page__layout {
+  grid-template-columns: minmax(0, 1fr) 360px !important;
+  gap: 20px !important;
+  align-items: start !important;
+}
+
+.korix-general-page__content {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.korix-general-page__sidebar {
+  width: 360px !important;
+  max-width: 360px !important;
+  min-width: 360px !important;
+  justify-self: end !important;
+}
+
+/* Bloques laterales ocupan todo el ancho disponible. */
+.korix-general-page__services,
+.korix-general-page__convocatorias,
+.korix-general-page__sidebar-extra {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Servicios en línea: cada fila ocupa todo el ancho del bloque. */
+.korix-general-services-sidebar,
+.korix-general-services-sidebar__grid,
+.korix-general-services-sidebar__grid .views-row,
+.korix-general-services-sidebar__grid .servicio-card-wrapper,
+.korix-general-services-sidebar__grid .servicio-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card {
+  grid-template-columns: 44px minmax(0, 1fr) 24px !important;
+  min-height: 56px !important;
+  padding: 7px 10px !important;
+  gap: 10px !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__content {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__title {
+  width: 100% !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__description {
+  display: none !important;
+}
+
+.korix-general-services-sidebar__grid .servicio-card__arrow {
+  justify-self: end !important;
+}
+
+/* Botones inferiores ocupan todo el bloque, como la referencia. */
+.korix-general-services-sidebar__more,
+.korix-general-page__sidebar-more {
+  width: 100% !important;
+}
+
+.korix-general-services-sidebar__more .more-link a,
+.korix-general-page__sidebar-more a {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Convocatorias también ocupan el ancho completo. */
+.korix-general-convocatorias,
+.korix-general-convocatorias > * {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 980px) {
+  .korix-general-page__layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .korix-general-page__sidebar {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    justify-self: stretch !important;
+  }
+}
+
+/* ============================================================
+   AJUSTE DE ESTRUCTURA — plantilla general únicamente
+   ============================================================ */
+
+/* La View de servicios debe ocupar TODO el ancho del bloque lateral. */
+.korix-general-page__services-grid {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.korix-general-page__services-grid > * {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* En escritorio, el sidebar pertenece siempre a la columna derecha. */
+.korix-general-page__sidebar {
+  grid-column: 2 !important;
+}
+
+/* Cuando exista contenido principal, este permanece a la izquierda. */
+.korix-general-page__content {
+  grid-column: 1 !important;
+}
+
+@media (max-width: 980px) {
+  .korix-general-page__sidebar,
+  .korix-general-page__content {
+    grid-column: 1 !important;
+  }
+}
+
+/* ============================================================
+   CONVOCATORIAS
+   Card compacta exclusiva del sidebar general Korix.
+   ============================================================ */
+
+.korix-general-convocatorias {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.korix-general-convocatoria-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 58px;
+  padding: 8px 10px;
+
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+
+  color: #17345d;
+  text-decoration: none;
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+.korix-general-convocatoria-card:hover {
+  transform: translateY(-1px);
+  border-color: #9fc2f3;
+  box-shadow: 0 6px 14px rgba(23, 103, 232, .07);
+}
+
+.korix-general-convocatoria-card__icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+
+  border-radius: 10px;
+  background: #edf5ff;
+  color: #1767e8;
+}
+
+.korix-general-convocatoria-card__content {
+  display: block;
+  min-width: 0;
+}
+
+.korix-general-convocatoria-card__title {
+  display: block;
+
+  color: #17345d;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.korix-general-convocatoria-card__description {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+
+  color: #687991;
+  font-size: 10.5px;
+  line-height: 1.3;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.korix-general-convocatoria-card__arrow {
+  justify-self: end;
+  color: #1767e8;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* El botón existente permanece separado al final. */
+.korix-general-page__convocatorias
+.korix-general-page__sidebar-more {
+  margin-top: 10px;
+}
+
+/* ============================================================
+   SIDEBAR GENERAL — referencia Korix Loja
+   Solo presentación. Datos administrados por Drupal.
+   ============================================================ */
+
+/*
+ * region.html.twig agrega un wrapper intermedio.
+ * Cada bloque Drupal debe formar su propio panel independiente.
+ */
+.korix-general-page__sidebar > div {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.korix-general-page__sidebar > div > .views-element-container {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #dce6f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15, 42, 85, .055);
+}
+
+/* Título de cada bloque Drupal. */
+.korix-general-page__sidebar
+> div
+> .views-element-container
+> h2 {
+  position: relative;
+  margin: 0 0 14px;
+  padding-left: 14px;
+
+  color: #102447;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.korix-general-page__sidebar
+> div
+> .views-element-container
+> h2::before {
+  content: "";
+  position: absolute;
+  top: .05em;
+  left: 0;
+
+  width: 4px;
+  height: 1.25em;
+
+  border-radius: 999px;
+  background: #1767e8;
+}
+
+
+/* ============================================================
+   SERVICIOS — filas compactas como la referencia
+   ============================================================ */
+
+.korix-general-page__sidebar .korix-servicios {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.korix-general-page__sidebar .korix-servicios__panel {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+.korix-general-page__sidebar .korix-servicios .korix-section__header {
+  display: none !important;
+}
+
+.korix-general-page__sidebar .servicios-grid {
+  display: grid !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+.korix-general-page__sidebar .owl-stage-outer,
+.korix-general-page__sidebar .owl-stage,
+.korix-general-page__sidebar .owl-item {
+  width: 100% !important;
+  transform: none !important;
+}
+
+.korix-general-page__sidebar .owl-stage {
+  display: grid !important;
+  gap: 8px !important;
+}
+
+.korix-general-page__sidebar .owl-item {
+  margin: 0 !important;
+}
+
+.korix-general-page__sidebar .owl-nav,
+.korix-general-page__sidebar .owl-dots {
+  display: none !important;
+}
+
+.korix-general-page__sidebar .servicio-card {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) 24px !important;
+  align-items: center !important;
+  gap: 10px !important;
+
+  width: 100% !important;
+  min-height: 56px !important;
+  padding: 7px 10px !important;
+
+  border: 1px solid #dce6f2 !important;
+  border-radius: 11px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+
+  text-align: left !important;
+}
+
+.korix-general-page__sidebar .servicio-card__icon {
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  flex-basis: 42px !important;
+  border-radius: 10px !important;
+}
+
+.korix-general-page__sidebar .servicio-card__icon svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+
+.korix-general-page__sidebar .servicio-card__content {
+  min-width: 0 !important;
+}
+
+.korix-general-page__sidebar .servicio-card__title {
+  width: 100% !important;
+  margin: 0 !important;
+
+  font-size: 13px !important;
+  line-height: 1.25 !important;
+  text-align: left !important;
+
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+}
+
+.korix-general-page__sidebar .servicio-card__description {
+  display: none !important;
+}
+
+.korix-general-page__sidebar .servicio-card__arrow {
+  position: static !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #1767e8 !important;
+}
+
+
+/* ============================================================
+   CONVOCATORIAS — bloque separado y filas compactas
+   ============================================================ */
+
+.korix-general-convocatorias-view__rows {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.korix-general-convocatoria-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 34px 10px 12px;
+  box-sizing: border-box;
+
+  border: 1px solid #dce6f2;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.korix-general-convocatoria-row a {
+  color: #17345d;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.korix-general-convocatoria-row::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  color: #1767e8;
+  font-size: 16px;
+}
+
+
+/* ============================================================
+   VER MÁS — generado por Drupal Views
+   ============================================================ */
+
+.korix-general-page__sidebar .more-link,
+.korix-general-services-sidebar__more,
+.korix-general-convocatorias-view__more {
+  margin: 10px 0 0 !important;
+}
+
+.korix-general-page__sidebar .more-link a,
+.korix-general-services-sidebar__more a,
+.korix-general-convocatorias-view__more a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 100% !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
+  box-sizing: border-box !important;
+
+  border: 1px solid #bdd3f1 !important;
+  border-radius: 10px !important;
+  background: #f7faff !important;
+
+  color: #1767e8 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.korix-general-page__sidebar .more-link a:hover,
+.korix-general-services-sidebar__more a:hover,
+.korix-general-convocatorias-view__more a:hover {
+  background: #1767e8 !important;
+  border-color: #1767e8 !important;
+  color: #fff !important;
+}
+
+
+/* ============================================================
+   MORE LINKS — SIDEBAR GENERAL
+   Referencia visual Korix Loja.
+   ============================================================ */
+
+.korix-general-page__sidebar
+.korix-general-services-sidebar__more,
+.korix-general-page__sidebar
+.korix-general-convocatorias-view__more {
+  display: block !important;
+  width: 100% !important;
+  margin: 9px 0 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.korix-general-page__sidebar
+.korix-general-services-sidebar__more
+.more-link,
+.korix-general-page__sidebar
+.korix-general-convocatorias-view__more
+.more-link {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.korix-general-page__sidebar
+.korix-general-services-sidebar__more
+.more-link a,
+.korix-general-page__sidebar
+.korix-general-convocatorias-view__more
+.more-link a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box !important;
+
+  border: 1px solid #cbdcf3 !important;
+  border-radius: 9px !important;
+  background: #f7faff !important;
+  box-shadow: none !important;
+
+  color: #1767e8 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+}
+
+.korix-general-page__sidebar
+.korix-general-services-sidebar__more
+.more-link a::after,
+.korix-general-page__sidebar
+.korix-general-convocatorias-view__more
+.more-link a::after {
+  content: "→";
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.korix-general-page__sidebar
+.korix-general-services-sidebar__more
+.more-link a:hover,
+.korix-general-page__sidebar
+.korix-general-convocatorias-view__more
+.more-link a:hover {
+  border-color: #1767e8 !important;
+  background: #eef5ff !important;
+  color: #0d5bd7 !important;
+}
+
+/* ============================================================
+   HERO GENERAL — imagen editable desde Drupal
+   ============================================================ */
+
+.korix-general-page__hero {
+  position: relative;
+
+  background:
+    linear-gradient(
+      105deg,
+      rgba(8, 72, 184, .94) 0%,
+      rgba(15, 99, 211, .86) 45%,
+      rgba(32, 157, 218, .62) 100%
+    ),
+    var(
+      --korix-general-hero-image,
+      linear-gradient(
+        120deg,
+        #0c4fc9 0%,
+        #1670df 55%,
+        #24a4dd 100%
+      )
+    );
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* El contenido permanece por encima de la imagen. */
+.korix-general-page__hero > .korix-container {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* KORIX GENERAL HERO PARAGRAPH */
+
+.korix-general-page__hero--drupal {
+  position: relative;
+  display: block;
+  min-height: 260px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0c4fc9;
+}
+
+.korix-general-page__hero--drupal > .paragraph {
+  position: relative;
+  width: 100%;
+  min-height: 260px;
+  padding: 46px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-image .field__item,
+.korix-general-page__hero--drupal .field--name-field-korix-image article,
+.korix-general-page__hero--drupal .field--name-field-korix-image .media {
+  width: 100%;
+  height: 100%;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.korix-general-page__hero--drupal > .paragraph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 58, 150, .74) 0%,
+    rgba(7, 87, 188, .42) 38%,
+    rgba(10, 113, 209, .12) 67%,
+    rgba(10, 113, 209, 0) 100%
+  );
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-title {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-description {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin-top: 12px;
+  color: rgba(255,255,255,.94);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.korix-general-page__hero--drupal .contextual {
+  z-index: 20;
+}
+
+@media (max-width: 680px) {
+  .korix-general-page__hero--drupal,
+  .korix-general-page__hero--drupal > .paragraph {
+    min-height: 190px;
+  }
+
+  .korix-general-page__hero--drupal > .paragraph {
+    padding: 32px 22px;
+  }
+
+  .korix-general-page__hero--drupal .field--name-field-korix-image img {
+    min-height: 190px;
+  }
+}
+
+/* ==========================================================
+   KORIX — HERO GENERAL / AJUSTE A REFERENCIA
+   ========================================================== */
+
+.korix-general-page__hero--drupal {
+  position: relative !important;
+  width: min(100% - 32px, 1280px) !important;
+  height: 190px !important;
+  min-height: 190px !important;
+  margin: 0 auto !important;
+  display: block !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  background: #075bc7 !important;
+  isolation: isolate;
+}
+
+.korix-general-page__hero--drupal .paragraph,
+.korix-general-page__hero--drupal .paragraph--type--korix-interior-hero {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  overflow: hidden !important;
+}
+
+/* La imagen Media ocupa TODO el Hero. */
+.korix-general-page__hero--drupal .field--name-field-korix-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: -2 !important;
+  overflow: hidden !important;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-image .field__item,
+.korix-general-page__hero--drupal .field--name-field-korix-image article,
+.korix-general-page__hero--drupal .field--name-field-korix-image .media,
+.korix-general-page__hero--drupal .field--name-field-korix-image picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-image img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  object-fit: fill !important;
+  object-position: center !important;
+}
+
+/* Oscurecimiento suave únicamente detrás del texto. */
+.korix-general-page__hero--drupal .paragraph::after,
+.korix-general-page__hero--drupal .paragraph--type--korix-interior-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 49, 135, .42) 0%,
+    rgba(0, 67, 157, .20) 36%,
+    rgba(0, 84, 188, 0) 64%
+  ) !important;
+}
+
+/* Texto como en la referencia. */
+.korix-general-page__hero--drupal .field--name-field-korix-title {
+  position: relative !important;
+  z-index: 3 !important;
+  width: auto !important;
+  max-width: 620px !important;
+  margin: 0 0 0 48px !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-size: clamp(2rem, 3.2vw, 3rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.025em !important;
+  text-shadow: 0 2px 8px rgba(0, 36, 100, .18);
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-description {
+  position: relative !important;
+  z-index: 3 !important;
+  width: auto !important;
+  max-width: 520px !important;
+  margin: 10px 0 0 48px !important;
+  padding: 0 !important;
+  color: rgba(255,255,255,.96) !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+
+.korix-general-page__hero--drupal .field--name-field-korix-description:empty {
+  display: none !important;
+}
+
+/* El lápiz contextual sigue por encima del Hero. */
+.korix-general-page__hero--drupal .contextual {
+  position: absolute;
+  z-index: 30 !important;
+}
+
+/* Tablet. */
+@media (max-width: 900px) {
+  .korix-general-page__hero--drupal {
+    height: 180px !important;
+    min-height: 180px !important;
+  }
+
+  .korix-general-page__hero--drupal .paragraph,
+  .korix-general-page__hero--drupal .paragraph--type--korix-interior-hero {
+    min-height: 180px !important;
+  }
+
+  .korix-general-page__hero--drupal .field--name-field-korix-title,
+  .korix-general-page__hero--drupal .field--name-field-korix-description {
+    margin-left: 34px !important;
+    max-width: 48% !important;
+  }
+}
+
+/* Móvil. */
+@media (max-width: 680px) {
+  .korix-general-page__hero--drupal {
+    width: min(100% - 20px, 1280px) !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+  }
+
+  .korix-general-page__hero--drupal .paragraph,
+  .korix-general-page__hero--drupal .paragraph--type--korix-interior-hero {
+    min-height: 165px !important;
+  }
+
+  .korix-general-page__hero--drupal .field--name-field-korix-title {
+    margin-left: 22px !important;
+    max-width: 55% !important;
+    font-size: clamp(1.75rem, 8vw, 2.3rem) !important;
+  }
+
+  .korix-general-page__hero--drupal .field--name-field-korix-description {
+    margin: 8px 0 0 22px !important;
+    max-width: 52% !important;
+    font-size: .88rem !important;
+  }
+}
+
+
+/* ==========================================================
+   KORIX — HERO GENERAL
+   Corrección según estructura REAL del Paragraph
+   ========================================================== */
+
+.korix-general-page__hero--drupal {
+  position: relative !important;
+  width: min(100% - 32px, 1280px) !important;
+  height: 190px !important;
+  min-height: 190px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  background: #075bc7 !important;
+}
+
+/* Visual real del Paragraph. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Field Media. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.field--name-field-korix-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Toda la cadena Media debe llenar el Hero. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.field--name-field-korix-image
+.field__item,
+
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.field--name-field-korix-image
+article,
+
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.field--name-field-korix-image
+.media,
+
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.field--name-field-korix-image
+picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Imagen completa como fondo. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+img {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Sombra incluida en el propio Paragraph. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual
+.korix-interior-hero__shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 43, 130, .55) 0%,
+    rgba(0, 65, 165, .28) 38%,
+    rgba(0, 85, 195, .05) 65%,
+    rgba(0, 85, 195, 0) 100%
+  ) !important;
+}
+
+/* Contenido real del Paragraph. */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__content {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 48px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+
+  pointer-events: none;
+}
+
+/* Título. */
+.korix-general-page__hero--drupal
+.korix-interior-hero__title {
+  margin: 0 !important;
+  max-width: 620px !important;
+  color: #fff !important;
+  font-size: clamp(2rem, 3.2vw, 3rem) !important;
+  line-height: 1.08 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.025em !important;
+  text-shadow: 0 2px 8px rgba(0, 35, 90, .22) !important;
+}
+
+/* Descripción. */
+.korix-general-page__hero--drupal
+.korix-interior-hero__desc {
+  margin: 10px 0 0 !important;
+  max-width: 520px !important;
+  color: rgba(255,255,255,.96) !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Mantener contextual edit por encima. */
+.korix-general-page__hero--drupal .contextual {
+  z-index: 50 !important;
+  pointer-events: auto !important;
+}
+
+@media (max-width: 680px) {
+
+  .korix-general-page__hero--drupal {
+    width: min(100% - 20px, 1280px) !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+  }
+
+  .korix-general-page__hero--drupal
+  > .korix-interior-hero__content {
+    padding: 0 22px !important;
+  }
+
+  .korix-general-page__hero--drupal
+  .korix-interior-hero__title {
+    max-width: 55% !important;
+    font-size: clamp(1.7rem, 7vw, 2.25rem) !important;
+  }
+
+  .korix-general-page__hero--drupal
+  .korix-interior-hero__desc {
+    max-width: 52% !important;
+    font-size: .88rem !important;
+  }
+}
+
+
+/* KORIX — restaurar edición contextual del Hero general */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__content {
+  pointer-events: auto !important;
+}
+
+.korix-general-page__hero--drupal {
+  overflow: visible !important;
+}
+
+.korix-general-page__hero--drupal
+.contextual-region {
+  position: relative !important;
+}
+
+.korix-general-page__hero--drupal
+.contextual {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  z-index: 999 !important;
+  pointer-events: auto !important;
+}
+
+/* Conservamos el recorte visual redondeado sin ocultar el lápiz */
+.korix-general-page__hero--drupal
+> .korix-interior-hero__visual {
+  border-radius: inherit !important;
+}
+
+
+/* KORIX — botón de edición Drupal del Hero general */
+.korix-general-page__hero-edit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 999;
+}
+
+.korix-general-page__hero-edit a {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.korix-general-page__hero-edit a:hover {
+  transform: scale(1.05);
+}
+
+
+/* KORIX — corrección final de capas del Hero general */
+.korix-general-page__hero--drupal
+.korix-interior-hero__visual
+.field--name-field-korix-image {
+  z-index: 0 !important;
+}
+
+.korix-general-page__hero--drupal
+.korix-interior-hero__visual {
+  z-index: 1 !important;
+}
+
+.korix-general-page__hero--drupal
+.korix-interior-hero__shade {
+  z-index: 2 !important;
+}
+
+.korix-general-page__hero--drupal
+.korix-interior-hero__content {
+  z-index: 3 !important;
+}
+
+.korix-general-page__hero-edit {
+  z-index: 50 !important;
+}
+
+/* Mostrar el lápiz aunque Bootstrap Icons no lo dibuje */
+.korix-general-page__hero-edit a::before {
+  content: "✎";
+  font-size: 20px;
+  line-height: 1;
+  color: #333;
+}
+
+.korix-general-page__hero-edit a i {
+  display: none !important;
+}
+
+
+/* KORIX — Hero general con background administrado desde Drupal */
+.korix-general-page__hero--drupal {
+  background-image: var(--korix-general-hero-bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Ocultamos únicamente el render visual duplicado del campo Media */
+.korix-general-page__hero--drupal
+.korix-interior-hero__visual {
+  display: none !important;
+}
+
+/* El contenido permanece encima del background */
+.korix-general-page__hero--drupal
+.korix-interior-hero__content {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  padding: 0 48px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* Capa suave para legibilidad */
+.korix-general-page__hero--drupal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 45, 135, .42) 0%,
+    rgba(0, 65, 165, .18) 40%,
+    rgba(0, 85, 195, 0) 70%
+  );
+}
+
+.korix-general-page__hero-edit {
+  z-index: 50 !important;
+}
+
+
+/* ==========================================================
+   KORIX — LIMPIEZA VISUAL HERO GENERAL
+   ========================================================== */
+
+/* Sin filos, outline ni borde blanco del contextual/focus. */
+.korix-general-page__hero--drupal,
+.korix-general-page__hero--drupal.contextual-region,
+.korix-general-page__hero--drupal.contextual-region.focus {
+  border: 0 !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+/* Mantener correctamente el radio del Hero. */
+.korix-general-page__hero--drupal::before {
+  border-radius: inherit !important;
+}
+
+/* Eliminar el lápiz/botón que agregamos manualmente.
+   No se dibuja ni se sustituye por otro icono. */
+.korix-general-page__hero-edit {
+  display: none !important;
+}
+
+/* Anular el símbolo ✎ que habíamos creado manualmente. */
+.korix-general-page__hero-edit a::before {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* ==========================================================
+   KORIX — HERO NATIVO DRUPAL
+   Fondo fijo / título y subtítulo editables
+   ========================================================== */
+
+.korix-general-page__native-hero {
+  position: relative;
+  width: min(100% - 32px, 1280px);
+  height: 190px;
+  min-height: 190px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 48, 140, .40) 0%,
+      rgba(0, 70, 175, .13) 42%,
+      rgba(0, 100, 210, 0) 70%
+    ),
+    url("../images/general-hero-fixed.png") center / cover no-repeat;
+}
+
+.korix-general-page__native-hero > .block {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.korix-general-page__native-hero > .block > .content {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+}
+
+.korix-general-hero-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  padding: 0 48px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.korix-general-hero-content__title {
+  margin: 0;
+  max-width: 620px;
+  color: #fff;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.korix-general-hero-content__subtitle {
+  margin: 10px 0 0;
+  max-width: 520px;
+  color: rgba(255,255,255,.96);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/*
+ * No se crea ningún lápiz.
+ * Drupal conserva el contextual del bloque colocado.
+ */
+.korix-general-page__native-hero .contextual {
+  z-index: 100;
+}
+
+@media (max-width: 680px) {
+  .korix-general-page__native-hero {
+    width: min(100% - 20px, 1280px);
+    height: 165px;
+    min-height: 165px;
+    border-radius: 16px;
+  }
+
+  .korix-general-page__native-hero > .block,
+  .korix-general-page__native-hero > .block > .content,
+  .korix-general-hero-content {
+    min-height: 165px;
+  }
+
+  .korix-general-hero-content {
+    padding: 0 22px;
+  }
+}
+
+
+/* ==========================================================
+   KORIX — AJUSTE VISUAL FINAL HERO CASMUL
+   Solo apariencia. No modifica edición Drupal.
+   ========================================================== */
+
+.korix-general-page__native-hero {
+  position: relative !important;
+  width: min(100% - 32px, 1280px) !important;
+  height: 190px !important;
+  min-height: 190px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  outline: 0 !important;
+  box-shadow: 0 16px 40px rgba(15, 42, 85, .10) !important;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 46, 135, .42) 0%,
+      rgba(0, 66, 170, .16) 40%,
+      rgba(0, 96, 205, 0) 70%
+    ),
+    url("../images/general-hero-fixed.png") center / cover no-repeat !important;
+}
+
+/* Bloque Drupal ocupa todo el Hero */
+.korix-general-page__native-hero > .block,
+.korix-general-page__native-hero > .block > .content,
+.korix-general-page__native-hero .korix-general-hero-content {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Contenido centrado verticalmente como la referencia */
+.korix-general-page__native-hero .korix-general-hero-content {
+  z-index: 2 !important;
+  padding: 0 48px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+/* TÍTULO */
+.korix-general-page__native-hero
+.korix-general-hero-content__title,
+.korix-general-page__native-hero
+.field--name-field-korix-title {
+  position: relative !important;
+  z-index: 3 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 580px !important;
+
+  color: #ffffff !important;
+  font-size: clamp(2.15rem, 3.3vw, 3.15rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+
+  text-shadow: 0 2px 10px rgba(0, 42, 110, .18) !important;
+}
+
+/* SUBTÍTULO */
+.korix-general-page__native-hero
+.korix-general-hero-content__subtitle,
+.korix-general-page__native-hero
+.field--name-field-korix-description {
+  position: relative !important;
+  z-index: 3 !important;
+
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  max-width: 520px !important;
+
+  color: rgba(255,255,255,.96) !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+}
+
+/* Quitar estilos de campo que puedan deformar el texto */
+.korix-general-page__native-hero .field,
+.korix-general-page__native-hero .field__item {
+  border: 0 !important;
+}
+
+/* Mantener el lápiz NATIVO de Drupal */
+.korix-general-page__native-hero .contextual {
+  z-index: 100 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .korix-general-page__native-hero,
+  .korix-general-page__native-hero > .block,
+  .korix-general-page__native-hero > .block > .content,
+  .korix-general-page__native-hero .korix-general-hero-content {
+    height: 180px !important;
+    min-height: 180px !important;
+  }
+
+  .korix-general-page__native-hero .korix-general-hero-content {
+    padding: 0 34px !important;
+  }
+}
+
+/* Móvil */
+@media (max-width: 680px) {
+  .korix-general-page__native-hero {
+    width: min(100% - 20px, 1280px) !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+  }
+
+  .korix-general-page__native-hero > .block,
+  .korix-general-page__native-hero > .block > .content,
+  .korix-general-page__native-hero .korix-general-hero-content {
+    height: 165px !important;
+    min-height: 165px !important;
+  }
+
+  .korix-general-page__native-hero .korix-general-hero-content {
+    padding: 0 22px !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-content__title,
+  .korix-general-page__native-hero
+  .field--name-field-korix-title {
+    max-width: 55% !important;
+    font-size: clamp(1.8rem, 7vw, 2.3rem) !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-content__subtitle,
+  .korix-general-page__native-hero
+  .field--name-field-korix-description {
+    max-width: 52% !important;
+    font-size: .88rem !important;
+  }
+}
+
+
+/* ==========================================================
+   KORIX — AJUSTE VISUAL FINAL HERO CASMUL
+   Solo apariencia. No modifica edición Drupal.
+   ========================================================== */
+
+.korix-general-page__native-hero {
+  position: relative !important;
+  width: min(100% - 32px, 1280px) !important;
+  height: 190px !important;
+  min-height: 190px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  outline: 0 !important;
+  box-shadow: 0 16px 40px rgba(15, 42, 85, .10) !important;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 46, 135, .42) 0%,
+      rgba(0, 66, 170, .16) 40%,
+      rgba(0, 96, 205, 0) 70%
+    ),
+    url("../images/general-hero-fixed.png") center / cover no-repeat !important;
+}
+
+/* Bloque Drupal ocupa todo el Hero */
+.korix-general-page__native-hero > .block,
+.korix-general-page__native-hero > .block > .content,
+.korix-general-page__native-hero .korix-general-hero-content {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Contenido centrado verticalmente como la referencia */
+.korix-general-page__native-hero .korix-general-hero-content {
+  z-index: 2 !important;
+  padding: 0 48px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+/* TÍTULO */
+.korix-general-page__native-hero
+.korix-general-hero-content__title,
+.korix-general-page__native-hero
+.field--name-field-korix-title {
+  position: relative !important;
+  z-index: 3 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 580px !important;
+
+  color: #ffffff !important;
+  font-size: clamp(2.15rem, 3.3vw, 3.15rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+
+  text-shadow: 0 2px 10px rgba(0, 42, 110, .18) !important;
+}
+
+/* SUBTÍTULO */
+.korix-general-page__native-hero
+.korix-general-hero-content__subtitle,
+.korix-general-page__native-hero
+.field--name-field-korix-description {
+  position: relative !important;
+  z-index: 3 !important;
+
+  margin: 10px 0 0 !important;
+  padding: 0 !important;
+  max-width: 520px !important;
+
+  color: rgba(255,255,255,.96) !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+}
+
+/* Quitar estilos de campo que puedan deformar el texto */
+.korix-general-page__native-hero .field,
+.korix-general-page__native-hero .field__item {
+  border: 0 !important;
+}
+
+/* Mantener el lápiz NATIVO de Drupal */
+.korix-general-page__native-hero .contextual {
+  z-index: 100 !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .korix-general-page__native-hero,
+  .korix-general-page__native-hero > .block,
+  .korix-general-page__native-hero > .block > .content,
+  .korix-general-page__native-hero .korix-general-hero-content {
+    height: 180px !important;
+    min-height: 180px !important;
+  }
+
+  .korix-general-page__native-hero .korix-general-hero-content {
+    padding: 0 34px !important;
+  }
+}
+
+/* Móvil */
+@media (max-width: 680px) {
+  .korix-general-page__native-hero {
+    width: min(100% - 20px, 1280px) !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+  }
+
+  .korix-general-page__native-hero > .block,
+  .korix-general-page__native-hero > .block > .content,
+  .korix-general-page__native-hero .korix-general-hero-content {
+    height: 165px !important;
+    min-height: 165px !important;
+  }
+
+  .korix-general-page__native-hero .korix-general-hero-content {
+    padding: 0 22px !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-content__title,
+  .korix-general-page__native-hero
+  .field--name-field-korix-title {
+    max-width: 55% !important;
+    font-size: clamp(1.8rem, 7vw, 2.3rem) !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-content__subtitle,
+  .korix-general-page__native-hero
+  .field--name-field-korix-description {
+    max-width: 52% !important;
+    font-size: .88rem !important;
+  }
+}
+
+
+/* ==========================================================
+   KORIX — HERO GENERAL REAL
+   Estructura confirmada por Drupal
+   ========================================================== */
+
+.korix-general-page__native-hero {
+  position: relative !important;
+  width: min(100% - 32px, 1280px) !important;
+  height: 190px !important;
+  min-height: 190px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  border-radius: 20px !important;
+  border: 0 !important;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 47, 137, .38) 0%,
+      rgba(0, 68, 170, .12) 42%,
+      rgba(0, 95, 205, 0) 72%
+    ),
+    url("../images/general-hero-fixed.png") center / cover no-repeat !important;
+}
+
+.korix-general-page__native-hero > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.korix-general-page__native-hero
+.korix-general-hero-block {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 190px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.korix-general-page__native-hero
+.korix-general-hero-block__content {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  height: 190px !important;
+  padding: 0 48px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
+.korix-general-page__native-hero
+.korix-general-hero-block__title {
+  margin: 0 !important;
+  max-width: 580px !important;
+
+  color: #fff !important;
+  font-size: clamp(2.15rem, 3.3vw, 3.15rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 750 !important;
+  letter-spacing: -.03em !important;
+
+  text-shadow: 0 2px 10px rgba(0, 40, 100, .20) !important;
+}
+
+.korix-general-page__native-hero
+.korix-general-hero-block__subtitle {
+  margin: 10px 0 0 !important;
+  max-width: 520px !important;
+
+  color: rgba(255,255,255,.96) !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Mantener únicamente el contextual NATIVO de Drupal */
+.korix-general-page__native-hero .contextual {
+  z-index: 100 !important;
+}
+
+@media (max-width: 680px) {
+
+  .korix-general-page__native-hero {
+    width: min(100% - 20px, 1280px) !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    border-radius: 16px !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-block,
+  .korix-general-page__native-hero
+  .korix-general-hero-block__content {
+    height: 165px !important;
+    min-height: 165px !important;
+  }
+
+  .korix-general-page__native-hero
+  .korix-general-hero-block__content {
+    padding: 0 22px !important;
+  }
+}
+
+
+/* ==========================================================
+   KORIX — CONTENIDO GENERAL REUTILIZABLE
+   ========================================================== */
+
+.korix-general-page__content .korix-page-content-section {
+  padding: 28px;
+  border: 1px solid rgba(16, 74, 150, .10);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 42, 85, .06);
+}
+
+.korix-page-content-section__header {
+  margin-bottom: 24px;
+}
+
+.korix-page-content-section__header h2 {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 15px;
+  color: #0c2e5d;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  font-weight: 750;
+}
+
+.korix-page-content-section__header h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .15em;
+  width: 4px;
+  height: 1.1em;
+  border-radius: 10px;
+  background: #1670df;
+}
+
+.korix-page-content-section__header p {
+  max-width: 780px;
+  margin: 0;
+  color: #526276;
+  line-height: 1.7;
+}
+
+.korix-page-content-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.korix-page-content-card {
+  padding: 20px;
+  border: 1px solid #e1eaf5;
+  border-radius: 14px;
+  background: #f9fbfe;
+}
+
+.korix-page-content-card h3 {
+  margin: 0 0 9px;
+  color: #12396c;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.korix-page-content-card p {
+  margin: 0;
+  color: #5b6878;
+  font-size: .94rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .korix-general-page__content .korix-page-content-section {
+    padding: 20px;
+    border-radius: 15px;
+  }
+}
+
+/* KORIX — STORY CARD GENERAL REUTILIZABLE */
+.korix-general-page__content:has(.korix-story-card) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.korix-story-card {
+  width: 100%;
+  background: #fff;
+}
+
+.korix-story-card__media {
+  width: 100%;
+  height: clamp(240px, 30vw, 390px);
+  margin: 0;
+  overflow: hidden;
+  background: #eaf1f8;
+}
+
+.korix-story-card__media .field,
+.korix-story-card__media .field__item,
+.korix-story-card__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.korix-story-card__media img {
+  display: block;
+  object-fit: cover;
+}
+
+.korix-story-card__content {
+  padding: 28px 30px 32px;
+}
+
+.korix-story-card__eyebrow {
+  margin: 0 0 8px;
+  color: #1767e8;
+  font-size: .82rem;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.korix-story-card__title {
+  margin: 0 0 16px !important;
+  padding-left: 16px;
+  color: #102447;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 800;
+}
+
+.korix-story-card__body {
+  color: #344968;
+  font-size: .98rem;
+  line-height: 1.72;
+}
+
+.korix-story-card__body p {
+  margin: 0 0 14px;
+}
+
+.korix-story-card__body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .korix-story-card__media {
+    height: 220px;
+  }
+
+  .korix-story-card__content {
+    padding: 22px 20px 26px;
+  }
+}

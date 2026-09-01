@@ -1,0 +1,25 @@
+uuid: ed1d9204-09f7-4765-8aa6-b9e64f37c983
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:92ed0dea-02c0-4841-97c2-e4ee95578ada'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_emp_03
+theme: korix_loja
+region: content
+weight: 2
+provider: null
+plugin: 'block_content:92ed0dea-02c0-4841-97c2-e4ee95578ada'
+settings:
+  id: 'block_content:92ed0dea-02c0-4841-97c2-e4ee95578ada'
+  label: 'Empresa: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,74 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * Tarjeta de proyecto municipal.
+ *
+ * Editable desde Drupal (content type korix_project).
+ */
+#}
+
+<a class="korix-project-card" href="{{ project_link }}">
+
+  <span class="korix-project-card__media">
+    {% if project_image_url %}
+      <img
+        src="{{ project_image_url }}"
+        alt="{{ node.label }}"
+        loading="lazy"
+      >
+    {% else %}
+      <span class="korix-project-card__placeholder" aria-hidden="true">
+        <i class="bi bi-building" aria-hidden="true"></i>
+      </span>
+    {% endif %}
+  </span>
+
+  <span class="korix-project-card__body">
+    {% if node.field_korix_project_status.value %}
+      <span class="korix-project-card__status korix-project-card__status--{{ node.field_korix_project_status.value }}">
+        {{ project_status_label }}
+      </span>
+    {% endif %}
+
+    <span class="korix-project-card__title">{{ node.label }}</span>
+
+    {% if project_date %}
+      <span class="korix-project-card__date">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        {{ project_date }}
+      </span>
+    {% endif %}
+
+    {% if node.field_korix_location.value %}
+      <span class="korix-project-card__loc">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        {{ node.field_korix_location.value }}
+      </span>
+    {% endif %}
+
+    {% if node.body is not empty %}
+      {% if node.body.summary %}
+        <span class="korix-project-card__desc">{{ node.body.summary|striptags }}</span>
+      {% else %}
+        {% set korix_desc = node.body.value|striptags|replace({'&nbsp;': ' '})|trim %}
+        {% if korix_desc %}
+          <span class="korix-project-card__desc">
+            {{ korix_desc|slice(0, 120) }}
+            {% if korix_desc|length > 120 %}…{% endif %}
+          </span>
+        {% endif %}
+      {% endif %}
+    {% endif %}
+
+    {% if node.field_korix_progress.value > 0 %}
+      <span class="korix-project-card__meters">
+        <span>
+          <span class="korix-project-card__meter" style="width: {{ node.field_korix_progress.value }}%;"></span>
+        </span>
+        <span class="korix-project-card__meterlabel">{{ node.field_korix_progress.value }}%</span>
+      </span>
+    {% endif %}
+  </span>
+
+</a>

@@ -1,0 +1,20 @@
+uuid: 4a737b0e-93b6-441f-8424-ddd33d5b5864
+langcode: es
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_korix_departamento
+field_name: field_korix_departamento
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

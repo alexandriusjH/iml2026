@@ -1,0 +1,23 @@
+uuid: 48523a99-2cca-464e-bb62-b478ced7646e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_order
+    - node.type.empresa_municipal
+id: node.empresa_municipal.field_order
+field_name: field_order
+entity_type: node
+bundle: empresa_municipal
+label: Orden
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

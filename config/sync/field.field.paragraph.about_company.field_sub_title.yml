@@ -1,0 +1,21 @@
+uuid: 3c1c0988-dd52-4c4c-8c8f-8bd4fdd684f3
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sub_title
+    - paragraphs.paragraphs_type.about_company
+_core:
+  default_config_hash: DJ7zECuaql0EysgjpYaVBQa6McJcL6vIPMWiBYhTI1U
+id: paragraph.about_company.field_sub_title
+field_name: field_sub_title
+entity_type: paragraph
+bundle: about_company
+label: 'Sub title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

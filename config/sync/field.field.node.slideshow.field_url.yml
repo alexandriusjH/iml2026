@@ -1,0 +1,23 @@
+uuid: 66662ec4-b442-40cf-916f-77ad72c06cc2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_url
+    - node.type.slideshow
+  module:
+    - link
+id: node.slideshow.field_url
+field_name: field_url
+entity_type: node
+bundle: slideshow
+label: URL
+description: 'Permite agregar  un enlace o URL a la imagen del slide'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

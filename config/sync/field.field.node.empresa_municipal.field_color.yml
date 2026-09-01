@@ -1,0 +1,21 @@
+uuid: 744557a0-20bd-4e2c-a01a-c47147664b3b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_color
+    - node.type.empresa_municipal
+  module:
+    - options
+id: node.empresa_municipal.field_color
+field_name: field_color
+entity_type: node
+bundle: empresa_municipal
+label: 'Color / Gradiente'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

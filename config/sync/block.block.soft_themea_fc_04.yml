@@ -1,0 +1,25 @@
+uuid: 18087339-1129-43ab-bdb2-9e93d58842b6
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+  module:
+    - block_content
+  theme:
+    - soft_themeA
+id: soft_themea_fc_04
+theme: soft_themeA
+region: footer
+weight: 3
+provider: null
+plugin: 'block_content:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+settings:
+  id: 'block_content:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+  label: 'Contacto: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

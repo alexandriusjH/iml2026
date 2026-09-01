@@ -1,0 +1,181 @@
+uuid: f88a2ef4-9f1d-425e-ba8b-92ffa4bcfa88
+langcode: en
+status: closed
+dependencies: {  }
+weight: 0
+open: null
+close: null
+uid: 12833
+template: false
+archive: false
+id: webform_17691
+title: 'Mes del estudiante “Emiliano Ortega Espinosa” '
+description: null
+categories: {  }
+elements: |-
+  institucion_educativa:
+    '#type': textfield
+    '#title': 'Institución Educativa'
+    '#description': 'Institución Educativa a la que pertenece'
+    '#required': true
+  codigo_amie:
+    '#type': textfield
+    '#title': 'Código AMIE'
+    '#required': true
+  ano_de_educacion:
+    '#type': textfield
+    '#title': 'Año de Educación'
+    '#required': true
+  nombres_participante:
+    '#type': textfield
+    '#title': 'Nombres completos del participante'
+    '#description': 'Nombres completos del participante'
+    '#required': true
+  concurso_a_participar:
+    '#type': select
+    '#options':
+      'Oratoria ': ' Oratoria'
+      'Historias Tradicionales ': ' Historias Tradicionales'
+      'Artes Escénicas ': ' Artes Escénicas'
+      'Gastronomía ': ' Gastronomía'
+      'Arte Digital ': ' Arte Digital'
+      'El Estudiante y su visión turística ': ' El Estudiante y su visión turística'
+    '#title': 'Concurso a participar'
+    '#required': true
+  certificado_matricula:
+    '#type': managed_file
+    '#max_filesize': 2.0
+    '#file_extensions': 'gif jpg jpeg png pdf'
+    '#title': 'Certificado de matricula'
+    '#required': true
+  cedula_de_identidad:
+    '#type': textfield
+    '#size': 20
+    '#unique': true
+    '#title': 'Cedula de identidad'
+    '#description': 'Cédula de identidad'
+    '#required': true
+  adjunto_cedula:
+    '#type': managed_file
+    '#max_filesize': 2.0
+    '#file_extensions': 'jpg jpeg png pdf'
+    '#title': 'Cedula de identidad Adjunto'
+    '#required': true
+  edad:
+    '#type': textfield
+    '#size': 20
+    '#unique': false
+    '#title': Edad
+    '#description': 'Edad del estudiante'
+    '#required': true
+  correo_electronico:
+    '#type': email
+    '#size': 20
+    '#title': 'Correo Electrónico'
+    '#required': true
+  detalles_del_representante_legal:
+    '#type': processed_text
+    '#format': full_html
+    '#text': '<h2>Detalles del reprentante legal</h2>'
+  nombres_representante_legal:
+    '#type': textfield
+    '#title': 'Nombres y Apellidos'
+    '#description': 'Nombres completos del representante legal'
+    '#required': true
+  cedula_de_identidad_repre:
+    '#type': textfield
+    '#size': 20
+    '#unique': false
+    '#title': 'Cedula de identidad'
+    '#description': 'Cédula de identidad del representante legal'
+    '#required': true
+  autorizo:
+    '#type': select
+    '#options':
+      'Si ': ' Si'
+      'No ': ' No'
+    '#title': Autorizó
+    '#description': 'Esta de acuerdo que su hijo participe en forma semipresencial'
+    '#required': true
+  delegado:
+    '#type': processed_text
+    '#format': full_html
+    '#text': '<h2>Delegado de la instituci&oacute;n educativa</h2>'
+  nombre_de_director:
+    '#type': textfield
+    '#title': 'Nombre de director / rector'
+    '#description': 'Nombre del director o rector'
+    '#required': true
+  cedula_de_rector_dir:
+    '#type': textfield
+    '#size': 20
+    '#unique': false
+    '#title': 'Cedula de identidad'
+    '#description': 'Cédula de identidad de director o rector'
+    '#required': true
+  contacto_telefonico:
+    '#type': textfield
+    '#title': 'Contácto Telefónico'
+    '#description': 'Contácto telefónico del Director o Rector'
+    '#required': true
+css: ''
+javascript: ''
+settings:
+  page: true
+  page_submit_path: ''
+  page_confirm_path: ''
+  wizard_progress_bar: true
+  preview: 0
+  draft: '0'
+  draft_auto_save: false
+  confirmation_type: page
+  confirmation_url: ''
+  confirmation_message: "<p>Gracias por inscribirse en el&nbsp;Mes del estudiante &ldquo;Emiliano Ortega Espinosa&rdquo;</p>\r\n<p>&nbsp;</p>\r\n<h2>Municipio de Loja</h2>\r\n"
+  limit_total: null
+  limit_user: null
+access:
+  create:
+    roles:
+      - anonymous
+      - authenticated
+    users: {  }
+    permissions: {  }
+handlers:
+  email_1:
+    id: email
+    handler_id: email_1
+    label: 'Email 1'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 1
+    settings:
+      states:
+        - completed
+      to_mail: mesdelestudiante@loja.gob.ec
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: 'Mes del estudiante “Emiliano Ortega Espinosa”'
+      body: _default
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: true
+      attachments: false
+      twig: false
+      theme_name: ''
+      parameters: {  }
+      debug: false
+variants: {  }

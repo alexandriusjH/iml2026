@@ -1,0 +1,29 @@
+uuid: 0339e461-9fd2-4a5c-9b5e-1ce5d801f392
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.departamentos
+  module:
+    - system
+    - views
+  theme:
+    - korix_loja
+id: korix_loja_departamentos
+theme: korix_loja
+region: content
+weight: -60
+provider: null
+plugin: 'views_block:departamentos-block'
+settings:
+  id: 'views_block:departamentos-block'
+  label: Departamentos
+  label_display: ''
+  provider: views
+  views_label: Departamentos
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

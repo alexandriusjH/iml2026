@@ -1,0 +1,22 @@
+uuid: 9c67a55d-ffa5-4ee3-842f-9fc42a18722a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: uHGQeXpjudF5HkwGniQ_zzUngqcc3iAzzE7fdjWJiyA
+id: soft_themeA_powered
+theme: soft_themeA
+region: topbar
+weight: -7
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

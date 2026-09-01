@@ -1,0 +1,23 @@
+uuid: 62998e60-74c1-4020-8785-14e26c38cbed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_korix_resolutions_link
+    - paragraphs.paragraphs_type.korix_authorities_page
+  module:
+    - link
+id: paragraph.korix_authorities_page.field_korix_resolutions_link
+field_name: field_korix_resolutions_link
+entity_type: paragraph
+bundle: korix_authorities_page
+label: 'Enlace — Resoluciones'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

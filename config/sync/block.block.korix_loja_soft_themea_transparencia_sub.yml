@@ -1,0 +1,25 @@
+uuid: 3c7b3a87-8ec8-4af7-9f7b-891a9ed43ccc
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_transparencia_sub
+theme: korix_loja
+region: content
+weight: 10
+provider: null
+plugin: 'block_content:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+settings:
+  id: 'block_content:049b2f4e-9caa-4e9b-a51c-87aea426c3c5'
+  label: 'Transparencia subsecciones'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

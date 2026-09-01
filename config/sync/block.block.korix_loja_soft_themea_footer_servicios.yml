@@ -1,0 +1,25 @@
+uuid: cc9de49a-9781-4378-a0aa-91fa297bc3cb
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:7e321af1-2511-4a87-bc13-a0c22c888c39'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_footer_servicios
+theme: korix_loja
+region: footer
+weight: 12
+provider: null
+plugin: 'block_content:7e321af1-2511-4a87-bc13-a0c22c888c39'
+settings:
+  id: 'block_content:7e321af1-2511-4a87-bc13-a0c22c888c39'
+  label: 'Footer: Servicios links'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

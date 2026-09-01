@@ -1,0 +1,30 @@
+uuid: 94a9c0cb-757f-4480-8846-7dd1bdd0de30
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.testimonial_item
+_core:
+  default_config_hash: Hpmvx8vUnWu-c4lZ-5F8a6nwpCn8hNOiX_xNhESBwSE
+id: paragraph.testimonial_item.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: testimonial_item
+label: Imagen
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

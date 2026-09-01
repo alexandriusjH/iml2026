@@ -1,0 +1,17 @@
+uuid: 08912de8-a3c1-4c62-8f80-ba6443b49f60
+langcode: es
+status: true
+dependencies:
+  module:
+    - layout_paragraphs
+_core:
+  default_config_hash: UVx-u4HDR-Ok-j2PKYlIXtsDZSe4h1aA8_buuOO-Z_A
+id: slider_text_item
+label: 'Slider text item'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  layout_paragraphs:
+    enabled: false
+    available_layouts: {  }

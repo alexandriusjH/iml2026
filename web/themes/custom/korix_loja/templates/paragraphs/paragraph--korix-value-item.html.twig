@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * KORIX LOJA - Tarjeta de valor.
+ *
+ * Icono, título y descripción. El icono se resuelve por el valor del
+ * campo field_korix_icon (no por posición). Editable desde Drupal.
+ *
+ * Marca: Korix
+ */
+#}
+
+{% set value_icons = {
+  'shield': 'bi-shield-check',
+  'hand_heart': 'bi-heart',
+  'lightbulb': 'bi-lightbulb',
+  'people': 'bi-people',
+  'target': 'bi-bullseye',
+  'leaf': 'bi-leaf',
+  'balance': 'bi-bank',
+  'star': 'bi-star'
+} %}
+
+{% set icon_class = value_icons[korix_icon]|default('bi-circle') %}
+
+<div{{ attributes.addClass('korix-value-card') }}>
+
+  {% if korix_icon %}
+    <span class="korix-value-card__icon" aria-hidden="true">
+      <i class="bi {{ icon_class }}"></i>
+    </span>
+  {% endif %}
+
+  {% if content.field_korix_title|render|trim %}
+    <h3 class="korix-value-card__title">
+      {{ content.field_korix_title|render|striptags|trim }}
+    </h3>
+  {% endif %}
+
+  {% if content.field_korix_value_description|render|trim %}
+    <div class="korix-value-card__desc">
+      {{ content.field_korix_value_description }}
+    </div>
+  {% endif %}
+
+</div>

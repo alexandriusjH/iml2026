@@ -1,0 +1,25 @@
+uuid: 12871cf0-42a6-4678-a62a-7cc85ed74afe
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link
+    - paragraphs.paragraphs_type.slider_text_item
+  module:
+    - link
+_core:
+  default_config_hash: Ia4L_jLfKReXSIpnNW0CMmR9Vjv1uZ7MBfoPn2nAa-A
+id: paragraph.slider_text_item.field_link
+field_name: field_link
+entity_type: paragraph
+bundle: slider_text_item
+label: Enlace
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

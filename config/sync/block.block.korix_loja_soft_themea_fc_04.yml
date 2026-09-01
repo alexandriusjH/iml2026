@@ -1,0 +1,25 @@
+uuid: a173da9a-c496-4616-a1ca-8a84bc9a58c4
+langcode: en
+status: false
+dependencies:
+  content:
+    - 'block_content:basic:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+  module:
+    - block_content
+  theme:
+    - korix_loja
+id: korix_loja_soft_themea_fc_04
+theme: korix_loja
+region: footer
+weight: 3
+provider: null
+plugin: 'block_content:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+settings:
+  id: 'block_content:65879327-dfb6-4df7-8e8c-ef6c92ae2ea7'
+  label: 'Contacto: Item'
+  label_display: ''
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

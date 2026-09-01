@@ -1,0 +1,25 @@
+uuid: a3e06b25-0c4d-4fc2-a20a-79233d81cb9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_korix_image
+    - media.type.image
+    - node.type.korix_authority
+id: node.korix_authority.field_korix_image
+field_name: field_korix_image
+entity_type: node
+bundle: korix_authority
+label: Fotografía
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      - image
+    auto_create: false
+field_type: entity_reference

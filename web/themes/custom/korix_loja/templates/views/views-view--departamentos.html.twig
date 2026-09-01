@@ -1,0 +1,131 @@
+{#
+/**
+ * @file
+ * KORIX LOJA
+ * View: departamentos
+ */
+#}
+
+<section
+  class="korix-section korix-departamentos"
+  aria-label="{{ 'Departamentos'|t }}"
+>
+
+  <div class="korix-departamentos__panel">
+
+    <div class="korix-section__header">
+
+      <div class="korix-section__heading">
+
+        <span
+          class="korix-section__title-bar"
+          aria-hidden="true"
+        ></span>
+
+        <div>
+
+          <h2 class="korix-section__title">
+            {{ 'Departamentos'|t }}
+          </h2>
+
+          <p class="korix-section__subtitle">
+            {{ 'Encuentra rápidamente las dependencias municipales.'|t }}
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <a
+        href="/departamentos"
+        class="korix-section__link"
+      >
+
+        {{ 'Ver todos los departamentos'|t }}
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line
+            x1="5"
+            y1="12"
+            x2="19"
+            y2="12"
+          />
+
+          <polyline
+            points="12 5 19 12 12 19"
+          />
+        </svg>
+
+      </a>
+
+    </div>
+
+
+    <div class="korix-departamentos__search">
+
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle
+          cx="11"
+          cy="11"
+          r="8"
+        />
+
+        <line
+          x1="21"
+          y1="21"
+          x2="16.65"
+          y2="16.65"
+        />
+      </svg>
+
+      <input
+        type="search"
+        class="korix-search__input"
+        placeholder="{{ 'Buscar departamento...'|t }}"
+        aria-label="{{ 'Buscar departamento'|t }}"
+      >
+
+    </div>
+
+
+    {% if rows %}
+
+      <div class="departamentos-grid">
+        {{ rows }}
+      </div>
+
+    {% endif %}
+
+
+    {% if empty %}
+
+      <div class="korix-view-empty">
+        {{ empty }}
+      </div>
+
+    {% endif %}
+
+  </div>
+
+</section>

@@ -1,0 +1,61 @@
+uuid: ffe5645b-8565-4d73-a980-a4b590a6be2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.korix_commission.field_korix_description
+    - field.field.node.korix_commission.field_korix_icon
+    - field.field.node.korix_commission.field_korix_link
+    - field.field.node.korix_commission.field_korix_members
+    - field.field.node.korix_commission.field_korix_order
+    - node.type.korix_commission
+  module:
+    - link
+    - options
+    - text
+    - user
+id: node.korix_commission.default
+targetEntityType: node
+bundle: korix_commission
+mode: default
+content:
+  field_korix_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_icon:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_korix_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_korix_members:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_korix_order: true

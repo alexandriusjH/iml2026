@@ -1,0 +1,17 @@
+uuid: 3b5c1f6c-33b5-4fcc-9ff0-d1b3fabd8c52
+langcode: es
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: bmsaG8GUoN52j-g5bU8Z74_rgSc7G-2mLgDJNcye8lU
+name: team
+label: 'Team (577x700)'
+effects:
+  d6c25734-441d-4fdf-9b02-a611c87c3d15:
+    uuid: d6c25734-441d-4fdf-9b02-a611c87c3d15
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 577
+      height: 700
+      anchor: center-center

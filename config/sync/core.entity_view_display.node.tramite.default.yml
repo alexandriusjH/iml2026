@@ -1,0 +1,128 @@
+uuid: 572c1c76-c111-4023-8e88-668fe09f4b84
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.field.node.tramite.field_categoria_tramite
+    - field.field.node.tramite.field_color
+    - field.field.node.tramite.field_costo
+    - field.field.node.tramite.field_description
+    - field.field.node.tramite.field_disponibilidad
+    - field.field.node.tramite.field_icon
+    - field.field.node.tramite.field_korix_dept
+    - field.field.node.tramite.field_link
+    - field.field.node.tramite.field_modalidad
+    - field.field.node.tramite.field_order
+    - field.field.node.tramite.field_tiempo_respuesta
+    - field.field.node.tramite.field_tipo_costo
+    - node.type.tramite
+  module:
+    - link
+    - options
+    - user
+id: node.tramite.default
+targetEntityType: node
+bundle: tramite
+mode: default
+content:
+  field_categoria_tramite:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_color:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_costo:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_description:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_disponibilidad:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_icon:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_korix_dept:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_modalidad:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_order:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_tiempo_respuesta:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_tipo_costo:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden: {  }

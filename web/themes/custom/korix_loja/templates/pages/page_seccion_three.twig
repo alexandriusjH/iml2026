@@ -1,0 +1,22 @@
+{#
+Región: Section Three
+Contenido editable desde Drupal.
+El tema controla únicamente la estructura y apariencia.
+#}
+
+{% if page.seccion_three %}
+
+<div class="block block--section-three">
+    <div class="section-three">
+        <div class="container">
+        <div class="services-title">
+            <h2>
+            {{ 'Transparencia'|t }}
+            </h2>
+        </div>
+        {{ page.seccion_three }}
+        </div>
+    </div>
+</div>
+
+{% endif %}

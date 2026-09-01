@@ -1,0 +1,49 @@
+{
+  "name": "municipio-loja/soft-theme-a",
+  "type": "drupal-theme",
+  "description": "Tema personalizado para el sitio web institucional del GAD Municipal de Loja",
+  "keywords": ["drupal", "theme", "municipio", "loja", "bootstrap"],
+  "license": "proprietary",
+  "require": {
+    "drupal/paragraphs": "^1.17",
+    "drupal/webform": "^6.2"
+  },
+  "require-dev": {
+    "drupal/core-dev": "^10.2",
+    "phpunit/phpunit": "^9.6"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "drupal/core-composer-scaffold": true,
+      "drupal/core-apply-patches": true
+    },
+    "sort-packages": true
+  },
+  "extra": {
+    "installer-paths": {
+      "web/core": ["type:drupal-core"],
+      "web/libraries/{$name}": ["type:drupal-library"],
+      "web/modules/contrib": ["type:drupal-module"],
+      "web/profiles/contrib": ["type:drupal-profile"],
+      "web/themes/contrib": ["type:drupal-theme"],
+      "web/private": ["path:web/private"],
+      "web/private/themes": ["path:web/private/themes"]
+    },
+    "drupal-scaffold": {
+      "locations": {
+        "web-root": "web/"
+      }
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "@Drupal\\Composer\\Drupal\\Scripts::ensureComposerIsConfigured"
+    ],
+    "post-update-cmd": [
+      "@Drupal\\Composer\\Drupal\\Scripts::ensureComposerIsConfigured"
+    ]
+  }
+}

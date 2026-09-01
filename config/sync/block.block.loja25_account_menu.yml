@@ -1,0 +1,27 @@
+uuid: 6df27392-c6b3-41f4-991b-823950482e3b
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+  theme:
+    - loja25
+_core:
+  default_config_hash: VouCWMr63gTixNAxyNt2agjqyb3ISQXJTmlabHeDq7k
+id: loja25_account_menu
+theme: loja25
+region: secondary_menu
+weight: -7
+provider: null
+plugin: 'system_menu_block:account'
+settings:
+  id: 'system_menu_block:account'
+  label: 'User account menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

@@ -1,0 +1,147 @@
+uuid: d57a63f0-942a-4cbf-9e97-535e80fd935d
+langcode: es
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.story
+    - paragraphs.paragraphs_type.story_item
+  module:
+    - entity_reference_revisions
+_core:
+  default_config_hash: Ju3heBfMPigWfLaA-0UH0S48c6o8CmAz5VzttiOr65A
+id: paragraph.story.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: story
+label: Elementos
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      story_item: story_item
+    negate: 0
+    target_bundles_drag_drop:
+      about_company:
+        weight: 40
+        enabled: false
+      blog:
+        weight: 41
+        enabled: false
+      blog_latest:
+        weight: 42
+        enabled: false
+      contact_form:
+        weight: 43
+        enabled: false
+      contact_info:
+        weight: 44
+        enabled: false
+      counter:
+        weight: 45
+        enabled: false
+      counter_item:
+        weight: 46
+        enabled: false
+      heading:
+        weight: 47
+        enabled: false
+      map:
+        weight: 48
+        enabled: false
+      partner:
+        weight: 49
+        enabled: false
+      partner_background:
+        weight: 50
+        enabled: false
+      partner_item:
+        weight: 51
+        enabled: false
+      partner_with_testimonial:
+        weight: 52
+        enabled: false
+      post_type_gallery:
+        weight: 53
+        enabled: false
+      post_type_image:
+        weight: 54
+        enabled: false
+      post_type_video:
+        weight: 55
+        enabled: false
+      project:
+        weight: 56
+        enabled: false
+      project_hover:
+        weight: 57
+        enabled: false
+      project_latest_card:
+        weight: 58
+        enabled: false
+      project_latest_slick:
+        weight: 59
+        enabled: false
+      section:
+        weight: 60
+        enabled: false
+      service:
+        weight: 61
+        enabled: false
+      service_item:
+        weight: 62
+        enabled: false
+      slider_background:
+        weight: 63
+        enabled: false
+      slider_bullet_dot:
+        weight: 64
+        enabled: false
+      slider_bullet_number:
+        weight: 65
+        enabled: false
+      slider_force:
+        weight: 66
+        enabled: false
+      slider_item:
+        weight: 67
+        enabled: false
+      slider_mouse:
+        weight: 68
+        enabled: false
+      socials:
+        weight: 69
+        enabled: false
+      statistic_item:
+        weight: 70
+        enabled: false
+      statistic_with_content:
+        weight: 71
+        enabled: false
+      story:
+        weight: 72
+        enabled: false
+      story_item:
+        weight: 73
+        enabled: true
+      team:
+        weight: 74
+        enabled: false
+      team_item:
+        weight: 75
+        enabled: false
+      testimonial:
+        weight: 76
+        enabled: false
+      testimonial_item:
+        weight: 77
+        enabled: false
+      views:
+        weight: 78
+        enabled: false
+field_type: entity_reference_revisions

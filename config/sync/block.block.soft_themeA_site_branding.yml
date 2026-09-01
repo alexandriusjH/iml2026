@@ -1,0 +1,25 @@
+uuid: aaa59b67-3d76-4902-9e98-9e2094a824b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - soft_themeA
+_core:
+  default_config_hash: lE5hyDUbMWVcRxvlVMAwguAJFBiZH2Xf-59wmBIq9co
+id: soft_themeA_site_branding
+theme: soft_themeA
+region: topbar
+weight: -7
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }
